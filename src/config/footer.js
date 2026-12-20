@@ -6,7 +6,7 @@ export const footerSocials = [
   },
   {
     name: '联系我们',
-    url: '/contact',
+    url: '/company/contact/',
     icon: "mdi:email-outline",
   },
 ]
@@ -33,7 +33,7 @@ export const footerLists = [
 		title: '关于我们',
 		items: [
 			{ title: '关于本站', slug: '/company/about' },
-			{ title: '联系我们', slug: '/contact' },
+			{ title: '联系我们', slug: '/company/contact/' },
 		],
 	},
 ];
