@@ -18,7 +18,15 @@ const seo = {
 				<div class="contact-info">
 					<p>📞 <a href="tel:4001234567">400-123-4567</a>（工作日 9:00-18:00）</p>
 					<p>✉️ <a href="mailto:sales@example.com">sales@example.com</a></p>
+					<p>💬 QQ邮箱：<a href="mailto:1134852614@qq.com">1134852614@qq.com</a></p>
 					<p>📍 示例地址：某工业园区 88 号（示范站信息）</p>
+				</div>
+				<div class="wechat-card">
+					<img src="/images/wechat-qr.jpg" alt="微信二维码，扫码添加好友获取B2B网站SEO诊断与报价" loading="lazy" width="150" height="137" />
+					<div class="wechat-card__text">
+						<strong>微信扫码添加</strong>
+						<span>扫描二维码添加好友，随时沟通 SEO 需求、方案与报价，1 个工作日内回复。</span>
+					</div>
 				</div>
 				<p class="tip">提示：本页为 SEO 教程示范站，表单不会真实提交数据。</p>
 			</div>
@@ -45,8 +53,32 @@ const seo = {
 		border-radius: var(--theme-shape-radius);
 	}
 	.contact-info { margin: 1rem 0; line-height: 2; }
-	.contact-info a { text-decoration: none; }
+	.contact-info a { text-decoration: none; color: var(--theme-primary, #2563eb); }
+	.wechat-card {
+		display: flex;
+		align-items: center;
+		gap: 1.2rem;
+		margin: 1.2rem 0;
+		padding: 1.1rem;
+		background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(14, 165, 233, 0.04));
+		border: 1px solid rgba(37, 99, 235, 0.18);
+		border-radius: 14px;
+	}
+	.wechat-card img {
+		width: 150px;
+		height: auto;
+		flex-shrink: 0;
+		border-radius: 10px;
+		background: #fff;
+		box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+	}
+	.wechat-card__text { display: flex; flex-direction: column; gap: 0.4rem; }
+	.wechat-card__text strong { font-size: 1.05rem; color: var(--theme-primary, #2563eb); }
+	.wechat-card__text span { font-size: 0.9rem; line-height: 1.7; opacity: 0.85; }
 	.tip { font-size: 0.85em; opacity: 0.7; }
 	.col-2__container { display: flex; flex-direction: column; justify-content: center; }
-	@media (max-width: 768px) { .contact-hero__section { grid-template-columns: 1fr; } }
+	@media (max-width: 768px) {
+		.contact-hero__section { grid-template-columns: 1fr; }
+		.wechat-card { flex-direction: column; text-align: center; }
+	}
 </style>
