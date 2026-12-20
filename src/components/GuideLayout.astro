@@ -8,9 +8,10 @@ export interface Props {
   description: string;
   date: string;
   slug: string;
+  faq?: { question: string; answer: string }[];
 }
 
-const { title, description, date, slug } = Astro.props;
+const { title, description, date, slug, faq } = Astro.props;
 const canonical = `${settings.url}/guides/${slug}`;
 
 // 教程页：全站级 Schema + Article + BreadcrumbList
@@ -35,6 +36,17 @@ const schema = [
     ],
   },
 ];
+
+if (faq && faq.length) {
+  schema.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
 
 const seo = { title: `${title} | B2B SEO 建站教程`, description, schema };
 ---

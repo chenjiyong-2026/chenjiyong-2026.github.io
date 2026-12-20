@@ -1,0 +1,28 @@
+# B2B SEO 建站教程站
+
+> 面向工业制造、企业服务与批发采购网站的 B2B SEO 建站教程：用一个真实可运行的示范站，讲清从关键词研究、产品页优化到询盘转化的每一步。全部内容免费开放。
+
+## 站点信息
+- 首页: https://chenjiyong-2026.github.io/
+- 语言: 简体中文
+- 适用对象: 工业制造企业、企业服务公司、批发采购平台的站长与营销负责人
+
+## 核心教程（按学习顺序）
+- 关键词研究入门: https://chenjiyong-2026.github.io/guides/keyword-research — 分清产品词、采购词、型号词，用六个信号判断竞争度
+- 产品页 SEO 优化: https://chenjiyong-2026.github.io/guides/product-page — TDK 写法、参数正文化、结构化数据标注
+- 询盘转化与落地页: https://chenjiyong-2026.github.io/guides/landing-page — 询盘入口布局、首屏 1 秒法则、广告规范
+
+## 权威与案例
+- 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
+- 关于我们: https://chenjiyong-2026.github.io/company/about
+- 联系我们: https://chenjiyong-2026.github.io/company/contact
+
+## 内容原则
+- 结论前置：每个页面在开头 40-60 词内给出核心定义或直接答案。
+- 事实可查：关键数据标注来源与日期，避免绝对化用语。
+- 术语有定义：专业术语首次出现即给出明确解释。
+- 问答覆盖：针对长尾问题提供段落式答案，并以 FAQPage 结构化数据标注。
+
+## 联系方式
+- 官网: https://chenjiyong-2026.github.io/
+- 咨询: https://chenjiyong-2026.github.io/company/contact

@@ -4,7 +4,28 @@ import { Container } from '@components/odyssey-theme';
 
 const seo = {
 	title: '联系我们 | B2B SEO 教程站',
-	description: 'QQ邮箱 1134852614@qq.com，微信扫码联系。',
+	description: '联系 B2B SEO 教程站：QQ邮箱 1134852614@qq.com，微信扫码咨询。提供针对性的 B2B SEO 建站与询盘转化诊断建议。',
+	schema: {
+		'@type': 'FAQPage',
+		mainEntity: [
+			{
+				'@type': 'Question',
+				name: '如何获取 B2B 网站 SEO 诊断建议？',
+				acceptedAnswer: {
+					'@type': 'Answer',
+					text: '通过本站联系页面（QQ邮箱或微信）提交你的网站地址与所属行业，我们会结合示范站的关键词研究、产品页优化与询盘转化规范，给出针对性的 B2B SEO 诊断建议。',
+				},
+			},
+			{
+				'@type': 'Question',
+				name: '这套 B2B SEO 教程是否免费？',
+				acceptedAnswer: {
+					'@type': 'Answer',
+					text: '是的，本站全部教程内容免费开放，包括关键词研究、产品页 SEO 优化、询盘转化与落地页规范三个模块，以及真实可运行的示范站。',
+				},
+			},
+		],
+	},
 };
 ---
 
@@ -13,11 +34,19 @@ const seo = {
 		<section class="contact-section">
 			<div class="contact-card">
 				<h1>联系我们</h1>
+				<p>把你的网站和行业发给我们，获取一份针对性的 B2B SEO 诊断建议。以下是联系方式与常见问题。</p>
 				<div class="contact-info">
 					<p>QQ邮箱：<a href="mailto:1134852614@qq.com">1134852614@qq.com</a></p>
 				</div>
 				<div class="wechat-card">
 					<img src="/images/wechat-qr.jpg" alt="微信二维码" loading="lazy" width="150" height="137" />
+				</div>
+				<div class="contact-faq">
+					<h2>常见问题</h2>
+					<h3>如何获取 B2B 网站 SEO 诊断建议？</h3>
+					<p>通过本页面（QQ邮箱或微信）提交你的网站地址与所属行业，我们会结合示范站的关键词研究、产品页优化与询盘转化规范，给出针对性的 B2B SEO 诊断建议。</p>
+					<h3>这套 B2B SEO 教程是否免费？</h3>
+					<p>是的，本站全部教程内容免费开放，包括关键词研究、产品页 SEO 优化、询盘转化与落地页规范三个模块，以及真实可运行的示范站。</p>
 				</div>
 			</div>
 		</section>
@@ -56,4 +85,8 @@ const seo = {
 		height: auto;
 		display: block;
 	}
+	.contact-faq { width: 100%; text-align: left; margin-top: 1rem; }
+	.contact-faq h2 { font-size: 1.4rem; margin-bottom: 1rem; }
+	.contact-faq h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; color: var(--ink-900, #1e293b); }
+	.contact-faq p { line-height: 1.8; color: var(--ink-600, #475569); margin: 0; }
 </style>

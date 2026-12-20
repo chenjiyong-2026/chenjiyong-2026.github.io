@@ -10,6 +10,49 @@ import CtaCardSection from '../components/sections/CtaCardSection.astro';
 const seo = {
   title: 'B2B网站SEO建站教程 | 工业制造企业搜索获客完全指南',
   description: '面向工业制造、企业服务、批发采购的B2B SEO建站教程：从关键词研究、产品页优化到询盘转化与百度算法合规，用真实示范站讲透每一步。免费查看完整教程。',
+  schema: [
+    {
+      '@type': 'Service',
+      name: 'B2B 网站 SEO 建站教程',
+      serviceType: '搜索引擎优化（SEO）与生成式引擎优化（GEO）教程',
+      provider: { '@id': 'https://chenjiyong-2026.github.io/#organization' },
+      areaServed: '全国',
+      audience: {
+        '@type': 'Audience',
+        audienceType: '工业制造、企业服务与批发采购企业的站长及营销负责人',
+      },
+      description: '用一个真实可运行的示范站，讲清百度 SEO 从关键词研究、产品页优化到询盘转化的每一步。',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'B2B 网站 SEO 建站教程适合谁？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '这套教程面向工业制造、企业服务与批发采购类网站，适合希望从搜索引擎和 AI 搜索获取精准询盘的站长与营销负责人。内容覆盖关键词研究、产品页优化、询盘转化与百度算法合规。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '这套 B2B SEO 教程包含哪些内容？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '教程按"先研究、再建站、后转化"的顺序分为三个模块：关键词研究入门、产品页 SEO 优化、询盘转化与落地页规范。每个模块都对应示范站里的真实页面，可免费查看。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'B2B 网站做 SEO 需要多久见效？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'B2B 领域关键词竞争度较低、意图精准，但搜索引擎收录与排名通常需要数周到数月。建议先把技术底座（sitemap、结构化数据、可抓取性）做对，再持续产出覆盖采购决策问题的内容。',
+          },
+        },
+      ],
+    },
+  ],
 };
 
 // 课程卡片数据
@@ -99,6 +142,17 @@ const stats = [
         </li>
       ))}
     </ul>
+  </TextSection>
+
+  <!-- 常见问题：问答式 H2/H3 + 段落式答案，配 FAQPage Schema -->
+  <TextSection>
+    <h2>常见问题</h2>
+    <h3>B2B 网站 SEO 建站教程适合谁？</h3>
+    <p>这套教程面向工业制造、企业服务与批发采购类网站，适合希望从搜索引擎和 AI 搜索获取精准询盘的站长与营销负责人。内容覆盖关键词研究、产品页优化、询盘转化与百度算法合规。</p>
+    <h3>这套 B2B SEO 教程包含哪些内容？</h3>
+    <p>教程按"先研究、再建站、后转化"的顺序分为三个模块：关键词研究入门、产品页 SEO 优化、询盘转化与落地页规范。每个模块都对应示范站里的真实页面，可免费查看。</p>
+    <h3>B2B 网站做 SEO 需要多久见效？</h3>
+    <p>B2B 领域关键词竞争度较低、意图精准，但搜索引擎收录与排名通常需要数周到数月。建议先把技术底座（sitemap、结构化数据、可抓取性）做对，再持续产出覆盖采购决策问题的内容。</p>
   </TextSection>
 
   <!-- 询盘转化 CTA -->
