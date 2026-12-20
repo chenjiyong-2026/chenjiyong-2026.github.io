@@ -1,0 +1,25 @@
+---
+// 兼容旧链接 /contact：自动跳转到实际联系页，避免缓存的旧入口造成 404
+const seo = {
+	title: '联系我们 | B2B SEO 教程站',
+	description: 'QQ邮箱 1134852614@qq.com，微信扫码联系。',
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta http-equiv="refresh" content="0;url=/company/contact/" />
+		<link rel="canonical" href="https://chenjiyong-2026.github.io/company/contact/" />
+		<title>{seo.title}</title>
+		<meta name="description" content={seo.description} />
+		<script is:inline>
+			location.replace('/company/contact/');
+		</script>
+	</head>
+	<body>
+		<p>正在跳转到<a href="/company/contact/">联系我们</a>页面…</p>
+	</body>
+</html>
