@@ -1,0 +1,121 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'JSON-LD vs 微数据：B2B 网站结构化数据怎么选';
+const description = 'JSON-LD 与微数据是两种主流结构化数据标记格式。本文用六维对照表、搜索引擎官方口径与百度合规红线，帮工业制造与企业服务站点判断该选哪种，兼顾收录与询盘转化。';
+const date = '2026-12-20';
+const faq = [
+  { question: 'JSON-LD 和微数据哪个对 SEO 更好？', answer: '按 Google 搜索中心口径，只要标记有效且按功能文档正确实现，两种格式在搜索结果中没有优劣之分。Google 推荐 JSON-LD，理由是更易实现与维护，而非排名加成更高。' },
+  { question: '百度支持 JSON-LD 吗？', answer: '支持。百度搜索资源平台在时间因子规范、搜索结果出图等说明中均以 JSON-LD 作为示例格式，并要求代码放在 body 内、字段与页面可见内容一致。来源：百度搜索资源平台学院，查阅日期 2026-12-20。' },
+  { question: '一个页面能同时用两种格式吗？', answer: '技术上可行，但通常没有必要。两种格式描述同一实体，容易被校验工具判为重复标记，增加维护成本。建议单一页面选用一种格式并保持一致。' },
+  { question: '结构化数据会直接提高排名吗？', answer: '不会。结构化数据的作用是帮助搜索引擎理解页面语义、争取富媒体展示机会，并非排名加权项。Google 明确指出，结构化数据问题可能导致人工处置，但不影响网页在搜索中的排名。' },
+  { question: 'B2B 产品页优先标注哪类字段？', answer: '优先标注与采购决策直接相关的字段：产品名称、型号、品牌、价格区间、供应范围，以及 FAQ 问答。字段须与页面可见内容一致，避免为不可见内容加标记。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="json-ld-vs-microdata" {faq}>
+  <p>JSON-LD 与微数据是结构化数据标记格式，为搜索引擎理解页面信息提供统一语法。结论：B2B 站优先选 JSON-LD，更易维护、与代码解耦；微数据适合模板难改的存量站。</p>
+
+  <p>对工业制造、企业服务与批发采购网站而言，结构化数据的价值不在"炫技"，而在让产品型号、价格区间、常见问答被机器准确识别。选对格式，能降低长期维护成本，减少标记出错带来的合规风险。</p>
+
+  <div class="term-box">
+    <strong>定义框｜先统一三个术语</strong>
+    <ul>
+      <li><strong>结构化数据（Structured Data）</strong>：一种标准化格式，用于向搜索引擎说明页面含义，让结果页有机会展示更丰富的信息。业界通用词表是 <strong>schema.org</strong>。</li>
+      <li><strong>JSON-LD</strong>：全称 JavaScript Object Notation for Linked Data，以一段 JSON 脚本描述页面实体，独立于页面可见 HTML。</li>
+      <li><strong>微数据（Microdata）</strong>：直接把语义属性（如 itemscope、itemprop）写在 HTML 标签上的内联标记方式。</li>
+    </ul>
+  </div>
+
+  <h2>一、什么是结构化数据，B2B 站为什么需要它？</h2>
+  <p>想象一位采购经理搜索"立式加工中心 价格"。如果页面只用普通文字，搜索引擎需要自行猜测这段数字是报价还是参数；如果页面附带结构化数据，机器就能明确知道"这是产品、这是价格、这是问答"。结构化数据不替代页面内容，而是给内容加一层可被机器读取的说明。</p>
+  <p>对 B2B 站，它主要解决三件事：让产品与型号被正确归类；让常见问答有机会以问答摘要形式展示；让报价、供货范围等采购关键信息更易被匹配。它的定位是"辅助理解"，不是排名开关。</p>
+
+  <h2>二、JSON-LD 是什么，微数据又是什么？</h2>
+  <h3>JSON-LD 长什么样？</h3>
+  <p>JSON-LD 把实体信息放进独立的脚本块，页面正文无需改动结构。本站教程页的 FAQ 结构化数据正是用这一方式生成：</p>
+  <pre><code>&lt;script type="application/ld+json"&gt;
+&#123;
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [ ... ]
+&#125;
+&lt;/script&gt;</code></pre>
+  <h3>微数据长什么样？</h3>
+  <p>微数据把语义直接嵌进标签，改动一个字段就要动 HTML 结构：</p>
+  <pre><code>&lt;div itemscope itemtype="https://schema.org/Product"&gt;
+  &lt;span itemprop="name"&gt;立式加工中心 VMC-850&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  <p>两者的根本差别在于<strong>是否与控制页面显示的 HTML 耦合</strong>：JSON-LD 是"贴上去的一层说明"，微数据是"写进骨架里的说明"。这一点决定了后面的维护成本差异。</p>
+
+  <h2>三、JSON-LD vs 微数据：六个维度怎么比？</h2>
+  <p>下表从 B2B 站实际运维角度对比两种格式。<span class="tag tag-opinion">观点</span>列为基于公开规范与工程实践的判断，供参考。</p>
+  <table>
+    <thead><tr><th>对比维度</th><th>JSON-LD</th><th>微数据</th></tr></thead>
+    <tbody>
+      <tr><td>写法位置</td><td>独立脚本块，可与正文分离</td><td>内联在 HTML 标签属性上</td></tr>
+      <tr><td>与页面结构耦合</td><td>低，改版不易破坏标记</td><td>高，调整结构易遗漏属性</td></tr>
+      <tr><td>可读与维护</td><td>集中管理，适合批量生成</td><td>分散在各标签，排查成本高</td></tr>
+      <tr><td>搜索引擎支持</td><td>Google、百度均支持并用于示例</td><td>Google 明确支持</td></tr>
+      <tr><td>校验工具</td><td>富媒体测试、网址检查工具</td><td>同样可用主流校验工具</td></tr>
+      <tr><td>适用场景</td><td>新站、模板可控、需频繁迭代</td><td>存量站、模板改动成本高</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag tag-fact">事实</span>Google 搜索中心列出三种受支持格式——JSON-LD、微数据、RDFa，并将 JSON-LD 标注为"推荐"。来源：Google Search Central《结构化数据标记简介》《结构化数据常规指南》，查阅日期 2026-12-20。</p>
+
+  <h2>四、搜索引擎真的"偏爱"某一种格式吗？</h2>
+  <p>这是最容易被误读的一点。官方口径其实相当克制：</p>
+  <p><span class="tag tag-fact">事实</span>Google 表示，一般而言建议使用最易实现和维护的格式（多数情况下为 JSON-LD）；只要标记有效且按功能文档正确实现，三种格式对 Google 并无优劣之别。来源：Google Search Central《结构化数据标记简介》，查阅日期 2026-12-20。</p>
+  <p><span class="tag tag-fact">事实</span>百度搜索资源平台在时间因子规范、搜索结果出图、官方号页面等说明中均以 JSON-LD 作为示例，并要求代码放在 body 内、时间字段用 T 分隔、图片数量为 0/1/3 张。来源：百度搜索资源平台学院，查阅日期 2026-12-20。</p>
+  <p><span class="tag tag-opinion">观点</span>把两条口径合起来看：格式本身不是排名权重，"推荐"更多出于工程可维护性。对 B2B 站，选格式的决策应以团队维护能力和模板可控程度为准，而非迷信某一种格式能带来额外加权。</p>
+
+  <h2>五、百度算法合规：结构化数据有哪些红线？</h2>
+  <p>结构化数据受内容政策约束。以下按"事实 / 观点 / UGC"三区分治标注，便于读者判断每条信息的性质。</p>
+  <p><span class="tag tag-fact">事实</span>Google 要求标记内容真实体现页面内容，不得为页面读者看不到的内容加标记，不得标记虚假评价或误导性内容；结构化数据问题可能导致人工处置，但不影响网页排名。来源：Google Search Central《结构化数据常规指南》，查阅日期 2026-12-20。</p>
+  <p><span class="tag tag-fact">事实</span>百度对搜索结果出图有明确字段规范，图片数量不符将无法正常出图；时间因子需按页面类型提交。来源：百度搜索资源平台学院，查阅日期 2026-12-20。</p>
+  <p><span class="tag tag-opinion">观点</span>因此，产品页标注前应自问：页面正文是否真的写明了这个价格、型号或问答？若答案是否定的，宁可不标。标记与可见内容一致，是规避合规风险的基本线。</p>
+  <p><span class="tag tag-ugc">UGC / 社区经验</span>部分站长社区反馈，富媒体展示存在波动，同一标记在不同站点效果不同。这类经验未经平台确认，仅作参考，不应作为决策依据。</p>
+
+  <h2>六、B2B 站该选哪种？三步决策法</h2>
+  <ol>
+    <li><strong>第一步：看模板是否可控。</strong>能自由在页面 head/body 注入脚本、或由 CMS 统一输出，选 JSON-LD；模板锁定、只能改 HTML 属性，考虑微数据。</li>
+    <li><strong>第二步：看更新频率。</strong>产品参数、价格区间经常变动的场景，集中式 JSON-LD 更易批量维护；几乎不变的静态展示页，两种格式差别不大。</li>
+    <li><strong>第三步：验证与监控。</strong>开发期用富媒体搜索结果测试校验，上线后用搜索资源平台的状态报告监控。无论选哪种，字段完整性比格式选择更影响展示效果。</li>
+  </ol>
+  <p>做决定的关键不是"哪个更厉害"，而是"哪个团队能长期维护正确"。格式选错可以换，标记长期失准才会持续损害信任。</p>
+
+  <h2>七、常见问题解答</h2>
+  <h3>JSON-LD 和微数据哪个对 SEO 更好？</h3>
+  <p>按 Google 搜索中心口径，只要标记有效且按功能文档正确实现，两种格式在搜索结果中没有优劣之分。Google 推荐 JSON-LD，理由是更易实现与维护，而非排名加成更高。</p>
+  <h3>百度支持 JSON-LD 吗？</h3>
+  <p>支持。百度搜索资源平台在时间因子规范、搜索结果出图等说明中均以 JSON-LD 作为示例格式，并要求代码放在 body 内、字段与页面可见内容一致。来源：百度搜索资源平台学院，查阅日期 2026-12-20。</p>
+  <h3>一个页面能同时用两种格式吗？</h3>
+  <p>技术上可行，但通常没有必要。两种格式描述同一实体，容易被校验工具判为重复标记，增加维护成本。建议单一页面选用一种格式并保持一致。</p>
+  <h3>结构化数据会直接提高排名吗？</h3>
+  <p>不会。结构化数据的作用是帮助搜索引擎理解页面语义、争取富媒体展示机会，并非排名加权项。Google 明确指出，结构化数据问题可能导致人工处置，但不影响网页在搜索中的排名。</p>
+  <h3>B2B 产品页优先标注哪类字段？</h3>
+  <p>优先标注与采购决策直接相关的字段：产品名称、型号、品牌、价格区间、供应范围，以及 FAQ 问答。字段须与页面可见内容一致，避免为不可见内容加标记。</p>
+
+  <h2>八、作者、资料来源与内容说明</h2>
+  <p><strong>作者署名：</strong>B2B SEO 教程站编辑部。<strong>资质说明：</strong>本站为面向工业制造、企业服务与批发采购网站的 SEO/GEO 示范站，教程内容基于公开搜索平台文档与本站实测整理，供建站实践参考。</p>
+  <p><strong>AI 辅助说明：</strong>本文由 AI 辅助起草，事实性陈述已对照公开来源核验，结论与观点由编辑部把关。</p>
+  <p><strong>资料来源与查阅日期：</strong></p>
+  <ol>
+    <li>Google Search Central《Google 搜索中的结构化数据标记简介》，查阅日期 2026-12-20。</li>
+    <li>Google Search Central《结构化数据常规指南》，查阅日期 2026-12-20。</li>
+    <li>百度搜索资源平台学院《搜索公开课复盘之〈时效性解读〉》《熊掌号开通攻略》，查阅日期 2026-12-20。</li>
+  </ol>
+  <p>想继续把结构化数据落到具体页面？可读<a href="/guides/product-page">《产品页 SEO 优化》</a>，了解 TDK 写法与字段标注如何配合。</p>
+
+  <style>
+    .term-box { background: rgba(37, 99, 235, 0.06); border-left: 4px solid var(--brand, #2563eb); padding: 1rem 1.25rem; border-radius: 8px; margin: 1.25rem 0; }
+    .tag { display: inline-block; font-size: 0.8em; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 4px; margin-right: 0.35rem; }
+    .tag-fact { background: #e7f3ff; color: #1d4ed8; }
+    .tag-opinion { background: #fff4e5; color: #b45309; }
+    .tag-ugc { background: #eef2f7; color: #475569; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.95em; }
+    th, td { border: 1px solid #dbe2ea; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: rgba(37, 99, 235, 0.05); }
+    pre { background: #f6f8fb; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+  </style>
+</GuideLayout>
