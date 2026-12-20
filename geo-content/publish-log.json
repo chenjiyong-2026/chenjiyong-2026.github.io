@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-12-20",
+    "title": "JSON-LD vs 微数据：B2B 网站结构化数据怎么选",
+    "slug": "json-ld-vs-microdata",
+    "url": "https://chenjiyong-2026.github.io/guides/json-ld-vs-microdata",
+    "files": [
+      "src/pages/guides/json-ld-vs-microdata.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
+  }
+]
