@@ -21,6 +21,6 @@ export const nav = [
 	},
 	{
 		title: '联系我们',
-		slug: '/contact',
+		slug: '/company/contact/',
 	},
 ];
