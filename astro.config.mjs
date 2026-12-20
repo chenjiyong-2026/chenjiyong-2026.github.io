@@ -10,8 +10,8 @@ export default defineConfig({
   sitemap: true, // Generate sitemap (set to "false" to disable)
   integrations: [
     sitemap({
-      // 排除无需收录的页面（表单成功页），与 robots.txt 保持一致
-      filter: (page) => !page.includes('contact-thank-you'),
+      // 排除无需收录的页面（表单成功页、兼容跳转页），与 robots.txt 保持一致
+      filter: (page) => !page.includes('contact-thank-you') && page !== 'https://chenjiyong-2026.github.io/contact/',
     }),
     mdx(),
     lit(),
