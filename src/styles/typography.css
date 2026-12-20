@@ -1,0 +1,98 @@
+/* ============================================================
+   排版系统 · 现代无衬线 / 中文优先 / 精细字距
+   ============================================================ */
+
+:root {
+  --font-size-xs: clamp(12px, 0.05vw + 11.8px, 13px);
+  --font-size-sm: clamp(13.5px, 0.1vw + 13.2px, 14.5px);
+  --font-size-base: clamp(15px, 0.2vw + 14.5px, 16.5px);
+  --font-size-md: clamp(18px, 0.35vw + 17px, 20px);
+  --font-size-lg: clamp(21px, 0.6vw + 19.5px, 25px);
+  --font-size-xl: clamp(26px, 1vw + 23px, 34px);
+  --font-size-xxl: clamp(32px, 1.8vw + 26px, 46px);
+  --font-size-xxxl: clamp(40px, 3vw + 30px, 64px);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  line-height: 1.75;
+  font-family: var(--theme-font-family-sans);
+  font-size: var(--font-size-base);
+  color: var(--theme-on-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 标题：现代无衬线，收紧字距，加字重层次 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--theme-font-family-sans);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--ink-900);
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--font-size-xxl); font-weight: 800; letter-spacing: -0.035em; }
+h2 { font-size: var(--font-size-xl); font-weight: 780; }
+h3 { font-size: var(--font-size-lg); font-weight: 720; }
+h4 { font-size: var(--font-size-md); font-weight: 700; }
+h5 { font-size: var(--font-size-base); font-weight: 700; }
+h6 { font-size: var(--font-size-sm); font-weight: 700; }
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0 0 1rem 0;
+}
+
+p {
+  color: var(--ink-600);
+}
+
+strong, b {
+  font-weight: 700;
+  color: var(--ink-800);
+}
+
+a {
+  color: var(--brand);
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+  text-underline-offset: 3px;
+  transition: color var(--theme-transition), text-decoration-color var(--theme-transition);
+}
+
+a:hover {
+  color: var(--brand-deep);
+  text-decoration-color: var(--brand);
+}
+
+/* 引用块：品牌色竖线 + 浅色背景 */
+blockquote {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--brand);
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.06), transparent);
+  border-radius: 0 var(--theme-shape-radius-sm) var(--theme-shape-radius-sm) 0;
+  color: var(--ink-700);
+}
+
+code {
+  font-family: var(--theme-font-mono);
+  font-size: 0.9em;
+  background: var(--ink-100);
+  color: var(--brand-deep);
+  padding: 0.15em 0.45em;
+  border-radius: 5px;
+}
+
+/* 选中文字：品牌色 */
+::selection {
+  background: rgba(37, 99, 235, 0.22);
+  color: var(--ink-900);
+}

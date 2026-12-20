@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Page.astro';
+import HeroSection from '../../components/sections/heros/HeroSection.astro';
+import TextSection from '../../components/sections/TextSection.astro';
+
+const seo = {
+  title: '行业解决方案 | B2B SEO 示范站',
+  description: '按行业组织的B2B解决方案页示范：汽车零部件、模具制造、工程机械三大场景，用行业词+应用词布局，覆盖采购决策链各环节。',
+};
+
+const solutions = [
+  { name: '汽车零部件加工方案', desc: '针对发动机缸体、变速箱壳体等零件的批量加工，提供高刚性设备与稳定的节拍方案。', keywords: '汽车零部件加工设备、缸体加工中心' },
+  { name: '模具制造方案', desc: '面向注塑模、压铸模的精加工，搭配高速主轴与高精度定位，缩短模具交付周期。', keywords: '模具加工中心、高速铣削设备' },
+  { name: '工程机械结构件方案', desc: '为大型结构件提供龙门加工设备，满足重载切削与大面积平面加工需求。', keywords: '龙门加工中心、大型结构件加工' },
+];
+---
+
+<Layout {seo}>
+  <HeroSection>
+    <div slot="text-container">
+      <h1>行业解决方案</h1>
+      <p>解决方案页承接"行业词+应用词"，把产品能力翻译成客户看得懂的场景语言，是 B2B 站承接中长尾词的重要页面。</p>
+    </div>
+    <picture slot="image-container">
+      <img src="/assets/images/home/classic-hero.svg" alt="行业解决方案应用场景" width="1200" height="800" />
+    </picture>
+  </HeroSection>
+
+  <TextSection>
+    <h2>按行业选择方案</h2>
+    <div class="solution-grid">
+      {solutions.map((s) => (
+        <article class="solution-card">
+          <h3>{s.name}</h3>
+          <p>{s.desc}</p>
+          <p class="kw">覆盖关键词：{s.keywords}</p>
+          <a href="/contact">咨询方案 →</a>
+        </article>
+      ))}
+    </div>
+  </TextSection>
+</Layout>
+
+<style>
+  .solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .solution-card {
+    padding: 1.75rem;
+    border: var(--border-subtle);
+    border-radius: var(--theme-shape-radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  }
+  .solution-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(37, 99, 235, 0.3); }
+  .solution-card h3 { margin-top: 0; color: var(--brand-deep); }
+  .kw { font-size: var(--font-size-sm); color: var(--ink-400); background: var(--ink-50); padding: 0.5rem 0.75rem; border-radius: 8px; display: inline-block; }
+</style>

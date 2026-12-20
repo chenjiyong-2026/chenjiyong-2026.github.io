@@ -1,0 +1,50 @@
+---
+---
+
+<div class="brand">
+  <span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 9.5L16 4l10 5.5v13L16 28 6 22.5v-13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M11 19.5V13l5 4 5-4v6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span class="brand-text">B2B SEO <span>教程站</span></span>
+</div>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--gradient-brand);
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.6);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  }
+  .brand-mark svg { width: 21px; height: 21px; }
+  .brand:hover .brand-mark {
+    transform: translateY(-2px) rotate(-6deg);
+    box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.75);
+  }
+  .brand-text {
+    font-size: var(--font-size-md);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink-900);
+    white-space: nowrap;
+  }
+  .brand-text span {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>

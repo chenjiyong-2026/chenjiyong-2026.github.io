@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" fill="none" role="img" aria-label="B2B 增长数据可视化插画">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070F1F"/>
+      <stop offset="0.5" stop-color="#0B1E3A"/>
+      <stop offset="1" stop-color="#0A2745"/>
+    </linearGradient>
+    <linearGradient id="line" x1="60" y1="520" x2="740" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="200" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(600 210) rotate(90) scale(260)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientTransform="translate(180 560) rotate(90) scale(240)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.35"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="24" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="720" rx="28" fill="url(#bg)"/>
+  <rect width="800" height="720" rx="28" fill="url(#grid)"/>
+  <circle cx="600" cy="210" r="260" fill="url(#glow)"/>
+  <circle cx="180" cy="560" r="240" fill="url(#glow2)"/>
+
+  <!-- floating cards -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="120" width="300" height="150" rx="18" fill="#0F2440" fill-opacity="0.9" stroke="#1E4A7A" stroke-width="1.5"/>
+    <rect x="70" y="120" width="300" height="4" rx="2" fill="url(#line)"/>
+    <text x="96" y="166" fill="#94A3B8" font-family="Arial, sans-serif" font-size="16">自然搜索流量</text>
+    <text x="96" y="222" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="44" font-weight="700">+186%</text>
+    <text x="96" y="252" fill="#22D3EE" font-family="Arial, sans-serif" font-size="15">较上季度持续增长 ↗</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="430" y="430" width="300" height="150" rx="18" fill="#0F2440" fill-opacity="0.9" stroke="#1E4A7A" stroke-width="1.5"/>
+    <rect x="430" y="430" width="300" height="4" rx="2" fill="url(#line)"/>
+    <text x="456" y="476" fill="#94A3B8" font-family="Arial, sans-serif" font-size="16">有效询盘线索</text>
+    <text x="456" y="532" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="44" font-weight="700">2,480</text>
+    <text x="456" y="562" fill="#22D3EE" font-family="Arial, sans-serif" font-size="15">转化率稳步提升 ↗</text>
+  </g>
+
+  <!-- main chart card -->
+  <g filter="url(#shadow)">
+    <rect x="140" y="300" width="520" height="220" rx="20" fill="#0C1E38" fill-opacity="0.96" stroke="#24507E" stroke-width="1.5"/>
+    <text x="172" y="344" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="18" font-weight="600">关键词排名趋势</text>
+    <circle cx="628" cy="338" r="5" fill="#22D3EE"/>
+    <text x="596" y="344" fill="#94A3B8" font-family="Arial, sans-serif" font-size="14">近 12 个月</text>
+    <path d="M172 490 C 250 470, 280 430, 350 440 C 420 450, 450 380, 520 390 C 570 398, 600 350, 628 330 L628 496 L172 496 Z" fill="url(#area)"/>
+    <path d="M172 490 C 250 470, 280 430, 350 440 C 420 450, 450 380, 520 390 C 570 398, 600 350, 628 330" stroke="url(#line)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="350" cy="440" r="6" fill="#22D3EE" stroke="#0C1E38" stroke-width="3"/>
+    <circle cx="520" cy="390" r="6" fill="#6366F1" stroke="#0C1E38" stroke-width="3"/>
+    <circle cx="628" cy="330" r="7" fill="#A5B4FC" stroke="#0C1E38" stroke-width="3"/>
+  </g>
+
+  <!-- network nodes -->
+  <g stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.5">
+    <path d="M690 120 L740 90 M690 120 L760 160 M690 120 L720 200"/>
+    <path d="M90 640 L50 680 M90 640 L120 700"/>
+  </g>
+  <circle cx="690" cy="120" r="8" fill="#0EA5E9" stroke="#7DD3FC" stroke-width="2"/>
+  <circle cx="740" cy="90" r="5" fill="#22D3EE"/>
+  <circle cx="760" cy="160" r="5" fill="#22D3EE"/>
+  <circle cx="720" cy="200" r="5" fill="#22D3EE"/>
+  <circle cx="90" cy="640" r="8" fill="#6366F1" stroke="#A5B4FC" stroke-width="2"/>
+
+  <rect x="0.5" y="0.5" width="799" height="719" rx="27.5" stroke="#1E4A7A" stroke-width="1"/>
+</svg>

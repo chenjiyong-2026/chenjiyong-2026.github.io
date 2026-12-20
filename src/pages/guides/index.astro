@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Page.astro';
+import HeroSection from '../../components/sections/heros/HeroSection.astro';
+import TextSection from '../../components/sections/TextSection.astro';
+
+const seo = {
+  title: 'B2B SEO 建站教程总览 | 从关键词到询盘转化',
+  description: '完整的B2B网站SEO建站教程目录：关键词研究、产品页优化、询盘转化落地页、算法合规，配合真实示范站，零基础也能照着做。',
+};
+
+const articles = [
+  { title: '关键词研究入门：找到真正带来询盘的词', desc: '产品词、采购词、型号词、品牌词的分类方法，六个信号判断竞争度，关键词金字塔布局。', href: '/guides/keyword-research', date: '2026-12-19' },
+  { title: '产品页 SEO 优化：让每个产品页都被找到', desc: 'TDK 写法、参数写进正文、结构化数据标注、图片 ALT，让产品页既收录又转化。', href: '/guides/product-page', date: '2026-12-18' },
+  { title: '询盘转化与落地页规范', desc: '表单、电话、在线咨询布局，首屏 1 秒法则，广告规范，把搜索流量变成真实询盘。', href: '/guides/landing-page', date: '2026-12-17' },
+];
+---
+
+<Layout {seo}>
+  <HeroSection>
+    <div slot="text-container">
+      <h1>B2B SEO 建站教程</h1>
+      <p>一套面向工业制造与企业服务的百度 SEO 实操教程。本示范站本身就是教程成果——你看的每一页，都在演示规范做法。</p>
+    </div>
+    <picture slot="image-container">
+      <img src="/assets/images/home/classic-hero.svg" alt="B2B SEO 建站教程" width="1200" height="800" />
+    </picture>
+  </HeroSection>
+
+  <TextSection>
+    <h2>全部教程</h2>
+    <div class="article-list">
+      {articles.map((a) => (
+        <article class="article-item">
+          <time datetime={a.date}>{a.date}</time>
+          <h3><a href={a.href}>{a.title}</a></h3>
+          <p>{a.desc}</p>
+        </article>
+      ))}
+    </div>
+  </TextSection>
+</Layout>
+
+<style>
+  .article-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .article-item {
+    padding: 1.5rem 1.75rem;
+    border: var(--border-subtle);
+    border-radius: var(--theme-shape-radius);
+    background: #fff;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  }
+  .article-item:hover { transform: translateX(6px); box-shadow: var(--shadow-md); border-color: rgba(37, 99, 235, 0.3); }
+  .article-item time { font-size: var(--font-size-sm); color: var(--ink-400); font-family: var(--theme-font-mono); }
+  .article-item h3 { margin: 0.4rem 0; }
+  .article-item h3 a { text-decoration: none; color: var(--ink-900); }
+  .article-item h3 a:hover { color: var(--brand); }
+  .article-item a { text-decoration: none; }
+</style>

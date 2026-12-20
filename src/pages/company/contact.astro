@@ -1,0 +1,52 @@
+---
+import ContactForm from '../../components/forms/ContactForm.astro';
+import Layout from '../../layouts/Page.astro';
+import { Container } from '@components/odyssey-theme';
+
+const seo = {
+	title: '联系我们 - 免费获取B2B SEO诊断与报价 | B2B SEO 教程站',
+	description: '留下您的需求，获取针对性的B2B网站SEO诊断建议、产品报价与技术方案。电话、邮箱、询盘表单多种联系方式。',
+};
+---
+
+<Layout seo={seo}>
+	<Container>
+		<section class="contact-hero__section">
+			<div class="contact-hero__text-section">
+				<h1>联系我们</h1>
+				<p>留下您的需求，我们会在 1 个工作日内回复。B2B 采购决策链长，我们愿意从需求沟通开始，逐步提供方案与报价。</p>
+				<div class="contact-info">
+					<p>📞 <a href="tel:4001234567">400-123-4567</a>（工作日 9:00-18:00）</p>
+					<p>✉️ <a href="mailto:sales@example.com">sales@example.com</a></p>
+					<p>📍 示例地址：某工业园区 88 号（示范站信息）</p>
+				</div>
+				<p class="tip">提示：本页为 SEO 教程示范站，表单不会真实提交数据。</p>
+			</div>
+			<div class="col-2__container">
+				<ContactForm />
+			</div>
+		</section>
+	</Container>
+</Layout>
+
+<style>
+	.contact-hero__section {
+		margin: var(--section-margin) auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+	}
+	.contact-hero__text-section {
+		padding: 2rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		background-color: var(--theme-surface-1);
+		border-radius: var(--theme-shape-radius);
+	}
+	.contact-info { margin: 1rem 0; line-height: 2; }
+	.contact-info a { text-decoration: none; }
+	.tip { font-size: 0.85em; opacity: 0.7; }
+	.col-2__container { display: flex; flex-direction: column; justify-content: center; }
+	@media (max-width: 768px) { .contact-hero__section { grid-template-columns: 1fr; } }
+</style>

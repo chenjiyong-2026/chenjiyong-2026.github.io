@@ -1,0 +1,126 @@
+---
+const { href, unelevated, outlined, customIcon, onPrimary, newTab, arrow } =
+  Astro.props;
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={[
+    'btn',
+    unelevated && 'btn--unelevated',
+    outlined && 'btn--outlined',
+    onPrimary && 'btn--on-primary',
+  ]}
+  href={href}
+  target={`${newTab ? '_blank' : ''}`}
+  rel={`${newTab ? 'noopener noreferrer' : ''}`}
+>
+  <span class="btn-label"><slot /></span>
+  {arrow && <span class="btn-arrow" aria-hidden="true">→</span>}
+  {customIcon && <span class="custom-icon__span"><slot name="icon">custom_icon</slot></span>}
+</Tag>
+
+<style>
+  .btn {
+    width: fit-content;
+    padding: 0.72rem 1.5rem;
+    margin-bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--gradient-brand);
+    background-size: 180% auto;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: var(--theme-button-border-radius);
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-glow);
+    transition: all 0.35s var(--ease-out);
+    cursor: pointer;
+  }
+  /* 光泽扫过 */
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s var(--ease-out);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    background-position: right center;
+    box-shadow: 0 22px 50px -16px rgba(37, 99, 235, 0.7);
+  }
+  .btn:hover::before { left: 140%; }
+  .btn:active { transform: translateY(0); }
+
+  .btn-label { position: relative; z-index: 1; }
+  .btn-arrow {
+    position: relative;
+    z-index: 1;
+    font-size: 1.1em;
+    line-height: 1;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+
+  /* 次要按钮：白底描边 */
+  .btn--outlined {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--brand);
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+  }
+  .btn--outlined::before { display: none; }
+  .btn--outlined:hover {
+    background: #fff;
+    border-color: var(--brand);
+    color: var(--brand-deep);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* 文本按钮 */
+  .btn--unelevated {
+    background: transparent;
+    color: var(--brand);
+    box-shadow: none;
+    padding-inline: 0.5rem;
+  }
+  .btn--unelevated::before { display: none; }
+  .btn--unelevated:hover { background: transparent; box-shadow: none; transform: none; }
+
+  /* 深色底上的按钮 */
+  .btn--on-primary {
+    background: #fff;
+    color: var(--brand-deep);
+  }
+  .btn--on-primary:hover { background: var(--ink-50); }
+
+  .custom-icon__span {
+    margin-left: 0.25rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .custom-icon__span :global(svg) { width: 20px; height: 20px; }
+
+  a.btn { text-decoration: none; }
+  button.btn { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn::before, .btn-arrow { transition: none !important; }
+  }
+</style>

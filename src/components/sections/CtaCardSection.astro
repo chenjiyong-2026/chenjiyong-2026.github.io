@@ -1,0 +1,66 @@
+---
+import Container from '../core/Container.astro';
+
+const { background, color } = Astro.props;
+---
+
+<Container>
+  <section
+    class="cta-card__section"
+    style={background && `--section-bg:${background}; --section-color:${color}`}
+  >
+    <div class="cta-decor" aria-hidden="true">
+      <div class="cta-grid"></div>
+      <div class="cta-orb cta-orb-1"></div>
+      <div class="cta-orb cta-orb-2"></div>
+    </div>
+    <div class="cta-card__container" data-reveal="zoom">
+      <slot></slot>
+    </div>
+  </section>
+</Container>
+
+<style>
+  .cta-card__section {
+    --section-bg: var(--gradient-hero);
+    --section-color: #fff;
+    margin: var(--section-margin) auto;
+    padding: clamp(3rem, 6vw, 5rem) 2rem;
+    background: var(--gradient-hero);
+    color: var(--section-color);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    isolation: isolate;
+  }
+  .cta-decor { position: absolute; inset: 0; z-index: -1; }
+  .cta-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 70%);
+  }
+  .cta-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    animation: pulse-glow 8s var(--ease-in-out) infinite;
+  }
+  .cta-orb-1 { width: 340px; height: 340px; background: rgba(37, 99, 235, 0.5); top: -140px; left: -60px; }
+  .cta-orb-2 { width: 300px; height: 300px; background: rgba(124, 58, 237, 0.45); bottom: -150px; right: -40px; animation-delay: 3s; }
+
+  .cta-card__container {
+    margin: 0 auto;
+    max-width: var(--container-max-width-narrow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .cta-card__container :global(h2) { color: #fff; margin-bottom: 1rem; }
+  .cta-card__container :global(p) { color: #cbd5e1; margin-bottom: 2rem; font-size: var(--font-size-md); }
+</style>

@@ -1,0 +1,168 @@
+---
+import { Icon } from 'astro-icon/components';
+import Container  from '../core/Container.astro';
+import Plug from './Plug.astro';
+
+const { footerSocials, footerLists, copyrightName, background, color, showPlug: showPlug = true } =
+  Astro.props;
+---
+
+<footer
+  style={background && `--footer-bg:${background}; --footer-color:${color}`}
+>
+  <Container>
+    <div class="footer-grid__container">
+      <div class="footer-brand__container">
+        <div>
+          <slot name="logo" />
+        </div>
+        <ul class="footer-socials__list">
+          {
+            footerSocials.map((social) => (
+              <li class="footer-socials__item">
+                <a
+                  href={social.url}
+                  target={social.url.startsWith('http') ? '_blank' : undefined}
+                  rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="footer-socials__link"
+                  title={social.name}
+                  aria-label={social.name}
+                >
+                  <Icon name={social.icon} width={22} height={22} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {
+        footerLists.map((list) => (
+          <div>
+            <p><strong>{list.title}</strong></p>
+            <ul class="footer-link__list">
+              {list.items.map((item) => (
+                <li>
+                  <a href={item.slug}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <div class="footer-copyright__container">
+      {showPlug && <Plug/>}
+      <p>Copyright &copy; {new Date().getFullYear()} {copyrightName}</p>
+    </div>
+
+  </Container>
+</footer>
+
+<style>
+  footer {
+    --footer-bg: var(--gradient-hero);
+    --footer-color: #ffffff;
+    min-height: 40vh;
+    background: var(--footer-bg);
+    color: var(--footer-color);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.6), transparent);
+  }
+  /* 深色底上的 Logo 反相 */
+  footer :global(.brand-text) { color: #fff; }
+  footer :global(.brand-text span) { -webkit-text-fill-color: #93c5fd; }
+  .footer-brand__container :global(p) { color: #fff; }
+
+  .footer-grid__container {
+    padding: clamp(3.5rem, 8vh, 6rem) 0 2rem 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-grid__container :global(p strong) {
+    color: #fff;
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .footer-socials__list {
+    margin: 1.25rem 0 0 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    gap: 0.6rem;
+  }
+  .footer-socials__item { margin-right: 0; }
+  .footer-socials__link {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #bfdbfe;
+    background: rgba(96, 165, 250, 0.1);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    transition: all 0.3s var(--ease-out);
+  }
+  .footer-socials__link:hover {
+    color: #fff;
+    background: rgba(96, 165, 250, 0.25);
+    transform: translateY(-3px);
+  }
+  .footer-link__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-link__list li { margin-bottom: 0.7rem; }
+  .footer-link__list li a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    transition: color 0.25s var(--ease-out), padding-left 0.25s var(--ease-out);
+  }
+  .footer-link__list li a:hover {
+    color: #fff;
+    padding-left: 4px;
+  }
+  .footer-copyright__container {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    padding-top: 1.5rem;
+  }
+  .footer-copyright__container p {
+    font-size: var(--font-size-sm);
+    color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .footer-grid__container :first-child {
+      grid-column: 1/-1;
+    }
+    .footer-grid__container {
+      padding: 5vh 0;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+  @media (max-width: 600px) {
+    .footer-grid__container {
+      padding: 5vh 0;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .footer-copyright__container {
+      flex-direction: column;
+    }
+  }
+</style>

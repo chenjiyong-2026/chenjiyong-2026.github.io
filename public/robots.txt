@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 表单提交成功页无需被收录
+Disallow: /contact-thank-you/
+
+# 站点地图位置
+Sitemap: https://chenjiyong-2026.github.io/sitemap.xml

@@ -1,0 +1,150 @@
+---
+import { Container } from '@components/odyssey-theme';
+---
+
+<section class="hero-wrap">
+  <div class="hero-decor" aria-hidden="true">
+    <div class="grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <Container>
+    <div class="hero-section__section">
+      <div class="hero-section__text" data-reveal="left">
+        <span class="hero-badge" aria-hidden="true">
+          <span class="badge-dot"></span> 百度 SEO · 实战教程
+        </span>
+        <slot name="text-container"></slot>
+      </div>
+      <div class="hero-section__image" data-reveal="right" style="--reveal-delay: 0.12s">
+        <div class="image-frame">
+          <slot name="image-container"></slot>
+          <div class="image-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero-wrap {
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-hero);
+    color: #fff;
+    isolation: isolate;
+  }
+  .hero-decor { position: absolute; inset: 0; z-index: -1; }
+  .hero-decor :global(.grid-bg) { opacity: 0.6; }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: pulse-glow 9s var(--ease-in-out) infinite;
+  }
+  .orb-1 { width: 380px; height: 380px; background: rgba(37, 99, 235, 0.55); top: -120px; left: -80px; }
+  .orb-2 { width: 320px; height: 320px; background: rgba(124, 58, 237, 0.4); bottom: -100px; right: 8%; animation-delay: 2s; }
+  .orb-3 { width: 260px; height: 260px; background: rgba(6, 182, 212, 0.35); top: 30%; left: 45%; animation-delay: 4s; }
+
+  .hero-section__section {
+    margin: 0 auto;
+    padding: clamp(4rem, 9vw, 7rem) 0;
+    min-height: clamp(520px, 78vh, 720px);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-section__text { justify-self: start; max-width: 36rem; min-width: 0; width: 100%; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.4rem 0.95rem;
+    margin-bottom: 1.5rem;
+    border-radius: 100px;
+    color: #bfdbfe;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    backdrop-filter: blur(8px);
+  }
+  .badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.2), 0 0 14px #60a5fa;
+    animation: pulse-glow 2.5s var(--ease-in-out) infinite;
+  }
+
+  /* 深色 hero 内文字反相 */
+  .hero-section__text :global(h1) {
+    color: #fff;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.25rem;
+  }
+  .hero-section__text :global(p) {
+    color: #cbd5e1;
+    font-size: var(--font-size-md);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .hero-section__text :global(strong) { color: #fff; }
+  .hero-btns__container { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .hero-btns__container :global(.btn--outlined) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .hero-btns__container :global(.btn--outlined:hover) {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .hero-section__image { display: flex; min-width: 0; width: 100%; }
+  .image-frame {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    border-radius: 20px;
+    padding: 8px;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.45), rgba(124, 58, 237, 0.35), rgba(6, 182, 212, 0.3));
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), 0 0 60px -20px rgba(37, 99, 235, 0.5);
+    animation: float 7s var(--ease-in-out) infinite;
+  }
+  .hero-section__image :global(img) {
+    width: 100%;
+    height: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+  .image-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: shimmer 5s linear infinite;
+    pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
+    .hero-section__section {
+      grid-template-columns: 1fr;
+      padding: 4rem 0 3rem;
+      gap: 2.5rem;
+    }
+    .hero-section__text { max-width: 100%; }
+    .orb-3 { display: none; }
+  }
+</style>

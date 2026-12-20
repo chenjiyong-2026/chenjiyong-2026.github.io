@@ -1,0 +1,38 @@
+---
+import { TextSection } from '@components/odyssey-theme';
+import Layout from '../../layouts/Page.astro';
+import HeroSection from '../../components/sections/heros/HeroSection.astro';
+
+const seo = {
+	title: '关于本站 - B2B SEO 建站教程示范站',
+	description: '了解这个B2B SEO教程示范站：它是一个真实可运行的网站，用来自证每一个SEO规范点，帮助工业制造与企业服务网站学会百度搜索优化。',
+};
+---
+
+<Layout {seo}>
+	<HeroSection>
+		<div slot="text-container">
+			<h1>关于本站</h1>
+			<p>这不是一个空谈理论的站点，而是<strong>一个真实可运行的 B2B SEO 示范站</strong>——你看到的每一页，都在演示对应的规范做法。</p>
+		</div>
+		<picture slot="image-container">
+			<img src="/assets/images/home/classic-hero.svg" alt="B2B SEO 教程示范站" width="1200" height="800" />
+		</picture>
+	</HeroSection>
+
+	<TextSection narrow>
+		<h2>为什么做这个站</h2>
+		<p>很多 B2B 企业建站时只关注"好看"，忽略了百度能否收录、采购方能否找到、页面能否带来询盘。本站把这些规范逐条落地：从关键词研究、TDK 写法、语义化结构，到结构化数据、sitemap、询盘转化。</p>
+		<p>你可以把它当作一份"活教程"：查看页面源码里的 title、description、JSON-LD 结构化数据，对照教程理解每个细节。</p>
+
+		<h2>适用对象</h2>
+		<ul>
+			<li>工业制造、设备厂家、零部件供应商</li>
+			<li>企业服务、软件/SaaS、解决方案公司</li>
+			<li>批发采购、B2B 平台、外贸独立站</li>
+		</ul>
+
+		<h2>我们的资质</h2>
+		<p>本站为教学示范，资质与案例均为示例内容。真实建站时，请替换为可查证的企业资质、客户授权案例和真实数据——这正是百度优质内容对"权威性"的要求。</p>
+	</TextSection>
+</Layout>

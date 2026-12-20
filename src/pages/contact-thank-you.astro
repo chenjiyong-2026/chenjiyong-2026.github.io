@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Page.astro';
+import TextSection from '../components/sections/TextSection.astro';
+import { Button } from '@components/odyssey-theme';
+
+const seo = {
+  title: '提交成功 - B2B SEO 教程站',
+  description: '您的询盘已提交成功，我们会尽快回复。',
+  schema: { '@type': 'WebPage', name: '提交成功', robots: 'noindex' },
+};
+---
+
+<Layout {seo}>
+  <TextSection narrow>
+    <h1>✓ 提交成功</h1>
+    <p>感谢您的咨询，我们会在 1 个工作日内与您联系。</p>
+    <p>（本页为示范站，表单不会真实提交数据。）</p>
+    <p><Button href="/">返回首页</Button></p>
+  </TextSection>
+</Layout>

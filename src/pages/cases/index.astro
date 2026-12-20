@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Page.astro';
+import HeroSection from '../../components/sections/heros/HeroSection.astro';
+import TextSection from '../../components/sections/TextSection.astro';
+import CustomerQuoteSection from '../../components/sections/CustomerQuoteSection.astro';
+
+const seo = {
+  title: '客户案例与资质背书 | B2B SEO 示范站',
+  description: 'B2B信任背书页示范：真实客户案例、交付数据、资质认证如何呈现，让采购方在长决策链中建立信任，也是百度优质内容"权威性"的体现。',
+};
+
+const cases = [
+  { client: '华东某汽车零部件集团', result: '导入 12 台立式加工中心，单件加工节拍缩短 18%，良品率提升至 99.6%。' },
+  { client: '珠三角精密模具企业', result: '高速加工方案使模具交付周期从 15 天缩短至 10 天，年产能提升 30%。' },
+  { client: '西北工程机械制造商', result: '龙门加工中心完成大型结构件产线升级，通过 ISO9001 体系审核。' },
+];
+---
+
+<Layout {seo}>
+  <HeroSection>
+    <div slot="text-container">
+      <h1>客户案例与资质背书</h1>
+      <p>B2B 采购决策链长，客户会反复查证供应商是否靠谱。<strong>真实案例、可查资质、具体数据</strong>，就是最强的信任背书。</p>
+    </div>
+    <picture slot="image-container">
+      <img src="/assets/images/home/classic-hero.svg" alt="客户案例与资质证书展示" width="1200" height="800" />
+    </picture>
+  </HeroSection>
+
+  <TextSection>
+    <h2>真实交付案例</h2>
+    <div class="case-grid">
+      {cases.map((c) => (
+        <article class="case-card">
+          <h3>{c.client}</h3>
+          <p>{c.result}</p>
+        </article>
+      ))}
+    </div>
+  </TextSection>
+
+  <CustomerQuoteSection
+    quoteText="设备稳定性直接决定我们的交付能力，这家供应商的售后响应和备件速度让我放心。"
+    customerName="华东某汽车零部件集团 · 生产总监"
+  />
+
+  <TextSection narrow>
+    <h2>资质与认证</h2>
+    <ul>
+      <li>ISO9001 质量管理体系认证</li>
+      <li>高新技术企业证书</li>
+      <li>多项数控加工相关发明专利</li>
+    </ul>
+    <p>这些背书让内容满足百度对"权威性"的要求，也是 B2B 站区别于内容农场的关键。</p>
+  </TextSection>
+</Layout>
+
+<style>
+  .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .case-card {
+    padding: 1.75rem;
+    border: var(--border-subtle);
+    border-left: 4px solid var(--brand);
+    background: #fff;
+    border-radius: var(--theme-shape-radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+  .case-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .case-card h3 { margin-top: 0; color: var(--ink-900); }
+</style>

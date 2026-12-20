@@ -1,0 +1,112 @@
+/* ============================================================
+   B2B SEO 教程站 · 高端 ToB 设计系统
+   设计语言：深蓝科技 / 电光蓝 / 玻璃拟态 / 精细排版
+   ============================================================ */
+
+:root {
+  /* ---------- 品牌色板 ---------- */
+  --brand: #2563eb;
+  --brand-bright: #3b82f6;
+  --brand-deep: #1d4ed8;
+  --brand-glow: #60a5fa;
+  --accent: #06b6d4;
+  --accent-soft: #22d3ee;
+  --violet: #7c3aed;
+
+  /* ---------- 中性色板 ---------- */
+  --ink-900: #0b1220;
+  --ink-800: #0f172a;
+  --ink-700: #1e293b;
+  --ink-600: #334155;
+  --ink-500: #475569;
+  --ink-400: #64748b;
+  --ink-300: #94a3b8;
+  --ink-200: #cbd5e1;
+  --ink-100: #e2e8f0;
+  --ink-50: #f1f5f9;
+  --ink-25: #f8fafc;
+
+  /* ---------- 主题语义映射（保持组件兼容） ---------- */
+  --theme-primary: var(--brand);
+  --theme-primary-hover: var(--brand-deep);
+  --theme-on-primary: #ffffff;
+
+  --theme-bg: var(--ink-25);
+  --theme-on-bg: var(--ink-800);
+
+  --theme-surface-1: #ffffff;
+  --theme-on-surface-1: var(--ink-800);
+
+  --theme-surface-2: var(--ink-900);
+  --theme-on-surface-2: #ffffff;
+
+  /* ---------- 形状与阴影 ---------- */
+  --theme-shape-radius: 14px;
+  --theme-shape-radius-sm: 8px;
+  --theme-button-border-radius: 10px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 28px 64px -24px rgba(15, 23, 42, 0.28), 0 8px 20px -8px rgba(15, 23, 42, 0.1);
+  --shadow-glow: 0 18px 44px -16px rgba(37, 99, 235, 0.45);
+
+  --border-subtle: 1px solid rgba(148, 163, 184, 0.22);
+  --border-brand: 1px solid rgba(37, 99, 235, 0.28);
+
+  /* ---------- 渐变 ---------- */
+  --gradient-brand: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+  --gradient-hero: linear-gradient(160deg, #0b1220 0%, #0f1e3d 46%, #102a54 100%);
+  --gradient-text: linear-gradient(120deg, #2563eb 0%, #7c3aed 55%, #06b6d4 100%);
+  --gradient-line: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.5), transparent);
+
+  /* ---------- 缓动与过渡 ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --theme-transition: 0.3s var(--ease-out);
+
+  /* ---------- 布局 ---------- */
+  --section-margin: clamp(4rem, 8vw, 7rem);
+  --theme-grid-gap: 1.5rem;
+  --container-max-width: 1200px;
+  --container-max-width-narrow: 860px;
+  --container-padding: 0 1.5rem;
+  --navbar-height: 72px;
+  --theme-blog-post-header-width: 960px;
+
+  /* ---------- 字体 ---------- */
+  --theme-font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --theme-font-family-serif: var(--theme-font-family-sans);
+  --theme-font-mono: 'SF Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace;
+}
+
+/* 暗色主题（保留切换能力，但默认不开启） */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --theme-primary: var(--brand-bright);
+  --theme-primary-hover: var(--brand);
+  --theme-on-primary: #ffffff;
+  --theme-bg: var(--ink-900);
+  --theme-on-bg: var(--ink-50);
+  --theme-surface-1: var(--ink-800);
+  --theme-on-surface-1: var(--ink-50);
+  --theme-surface-2: #050b18;
+  --theme-on-surface-2: #ffffff;
+  --form-field-input-color: var(--theme-on-bg);
+}
+
+/* 其余主题统一到品牌色系，避免切换后风格割裂 */
+[data-theme='earth'],
+[data-theme='ocean'],
+[data-theme='sand'] {
+  --theme-primary: var(--brand);
+  --theme-primary-hover: var(--brand-deep);
+  --theme-on-primary: #ffffff;
+  --theme-bg: var(--ink-25);
+  --theme-on-bg: var(--ink-800);
+  --theme-surface-1: #ffffff;
+  --theme-on-surface-1: var(--ink-800);
+  --theme-surface-2: var(--ink-900);
+  --theme-on-surface-2: #ffffff;
+}

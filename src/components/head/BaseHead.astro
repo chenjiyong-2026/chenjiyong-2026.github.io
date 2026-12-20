@@ -1,0 +1,77 @@
+---
+import settings from '../../config/settings.js';
+import ThemeProvider from '../theme-switcher/ThemeProvider.astro';
+
+import '../../styles/index.css';
+
+export interface Props {
+	title?: string;
+	description?: string;
+	canonicalURL?: URL | string;
+	image?: string;
+	/** 结构化数据（JSON-LD），页面可传入 Article / Product / BreadcrumbList 等 */
+	schema?: Record<string, any> | Record<string, any>[];
+}
+
+const title = Astro.props.title || settings.title;
+const description = Astro.props.description || settings.description;
+const canonicalURL = Astro.props.canonicalURL || new URL(Astro.url.pathname, Astro.site);
+const image = new URL(Astro.props.image || './social.svg', Astro.site);
+const schema = Astro.props.schema;
+
+// 站点级结构化数据：组织 + 网站（全站注入）
+const siteSchema: Record<string, any> = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': `${settings.url}/#organization`,
+			name: settings.name,
+			url: settings.url,
+			description: settings.description,
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${settings.url}/#website`,
+			url: settings.url,
+			name: settings.name,
+			publisher: { '@id': `${settings.url}/#organization` },
+			inLanguage: 'zh-CN',
+		},
+	],
+};
+const allSchema = schema ? [...siteSchema['@graph'], ...(Array.isArray(schema) ? schema : [schema])] : siteSchema['@graph'];
+---
+
+<!-- 访问统计 -->
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<!-- 全局元信息 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<!-- 核心 TDK -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+<meta name="robots" content="index,follow" />
+<meta name="generator" content={Astro.generator} />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content={settings.name} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<!-- 结构化数据 -->
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': allSchema })} />
+
+{settings.enableThemeSwitcher && <ThemeProvider />}

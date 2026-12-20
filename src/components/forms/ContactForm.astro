@@ -1,0 +1,24 @@
+---
+import { Button, FormInput, FormSelect, FormTextarea } from '@components/odyssey-theme';
+
+const selectOptions = [
+  "数控机床采购",
+  "行业解决方案",
+  "获取报价",
+  "其他咨询",
+]
+---
+
+<form name="B2B询盘表单" method="POST" action="/contact-thank-you">
+  <FormInput type="text" label="姓名 *" name="Name" placeholder="您的称呼" required />
+  <FormInput type="text" label="公司名称 *" name="Company" placeholder="您的企业" required />
+  <FormInput type="tel" label="联系电话 *" name="Phone" placeholder="方便联系您的电话" required />
+  <FormInput type="email" label="邮箱" name="Email" placeholder="hello@company.com" />
+  <FormSelect label="咨询类型" options={selectOptions} />
+  <FormTextarea label="需求描述" name="Message" placeholder="请描述您的采购需求、型号或应用场景" />
+  <Button type="submit">提交询盘</Button>
+</form>
+
+<style>
+  form { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+</style>

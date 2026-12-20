@@ -1,0 +1,73 @@
+---
+import { Container } from '@components/odyssey-theme';
+import Layout from '../../layouts/Page.astro';
+import HeroSection from '../../components/sections/heros/HeroSection.astro';
+import TextSection from '../../components/sections/TextSection.astro';
+
+const seo = {
+  title: '产品中心 - 数控加工设备厂家 | B2B SEO 示范站',
+  description: '示范B2B产品页SEO写法：产品名+核心词+品牌名的标题结构，参数写进正文，结构化数据标注，让产品页既被百度收录又能带来询盘。',
+  schema: {
+    '@type': 'ItemList',
+    name: '产品中心',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '立式加工中心 VMC-850', url: 'https://b2b-seo-guide.app.workbuddy.host/products/#vmc850' },
+      { '@type': 'ListItem', position: 2, name: '数控车床 CK-6140', url: 'https://b2b-seo-guide.app.workbuddy.host/products/#ck6140' },
+      { '@type': 'ListItem', position: 3, name: '龙门加工中心 GMC-2016', url: 'https://b2b-seo-guide.app.workbuddy.host/products/#gmc2016' },
+    ],
+  },
+};
+
+const products = [
+  { id: 'vmc850', name: '立式加工中心 VMC-850', spec: '工作台 1000×500mm · 主轴转速 8000rpm · 定位精度 ±0.008mm', use: '适用于中小型零件批量加工，覆盖汽车零部件、模具行业。' },
+  { id: 'ck6140', name: '数控车床 CK-6140', spec: '最大车削直径 400mm · 主轴功率 11kW · 重复定位精度 ±0.005mm', use: '适合轴类、盘类零件的高精度车削，广泛用于五金与机械制造。' },
+  { id: 'gmc2016', name: '龙门加工中心 GMC-2016', spec: '工作台 2000×1600mm · 三轴行程 2000/1600/800mm · 刚性导轨', use: '面向大型结构件加工，服务航空航天、工程机械等重工业客户。' },
+];
+---
+
+<Layout {seo}>
+  <HeroSection>
+    <div slot="text-container">
+      <h1>产品中心</h1>
+      <p>每一款产品页都遵循 B2B SEO 规范：<strong>独特参数、应用场景、结构化数据</strong>，既让百度读懂，也让采购方看懂。</p>
+    </div>
+    <picture slot="image-container">
+      <img src="/assets/images/home/classic-hero.svg" alt="数控加工设备产品展示" width="1200" height="800" />
+    </picture>
+  </HeroSection>
+
+  <TextSection>
+    <h2>主力产品</h2>
+    <div class="product-grid">
+      {products.map((p) => (
+        <article class="product-card" id={p.id}>
+          <h3>{p.name}</h3>
+          <p><strong>核心参数：</strong>{p.spec}</p>
+          <p><strong>应用场景：</strong>{p.use}</p>
+          <a href="/contact">咨询该产品报价 →</a>
+        </article>
+      ))}
+    </div>
+  </TextSection>
+
+  <TextSection narrow>
+    <h2>为什么这样写产品页？</h2>
+    <p>产品页是 B2B 询盘的转化入口。标题用"产品名+核心词+品牌名"，参数写进 HTML 正文（而非图片或异步加载），并配 Product 结构化数据——这三点决定了页面能否被百度收录、被买家找到、并最终带来询盘。</p>
+    <p>完整写法见 <a href="/guides/product-page">《产品页 SEO 优化》教程</a>。</p>
+  </TextSection>
+</Layout>
+
+<style>
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .product-card {
+    padding: 1.75rem;
+    border: var(--border-subtle);
+    border-radius: var(--theme-shape-radius);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(37, 99, 235, 0.3); }
+  .product-card h3 { margin-top: 0; color: var(--brand-deep); }
+  .product-card a { display: inline-block; margin-top: 0.5rem; font-weight: 700; }
+</style>

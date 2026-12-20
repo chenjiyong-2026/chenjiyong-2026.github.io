@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Page.astro';
+import TextSection from './sections/TextSection.astro';
+import settings from '../config/settings.js';
+
+export interface Props {
+  title: string;
+  description: string;
+  date: string;
+  slug: string;
+}
+
+const { title, description, date, slug } = Astro.props;
+const canonical = `${settings.url}/guides/${slug}`;
+
+// 教程页：全站级 Schema + Article + BreadcrumbList
+const schema = [
+  {
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: canonical,
+    author: { '@type': 'Organization', name: settings.name },
+    publisher: { '@id': `${settings.url}/#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${settings.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'SEO教程', item: `${settings.url}/guides` },
+      { '@type': 'ListItem', position: 3, name: title, item: canonical },
+    ],
+  },
+];
+
+const seo = { title: `${title} | B2B SEO 建站教程`, description, schema };
+---
+
+<Layout {seo}>
+  <TextSection narrow>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a> <span aria-hidden="true">/</span>
+      <a href="/guides">SEO教程</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">{title}</span>
+    </nav>
+    <h1 class="guide-title">{title}</h1>
+    <p class="meta"><time datetime={date}>{date}</time> · 阅读约 6 分钟</p>
+    <hr class="divider-gradient" />
+    <div class="guide-content">
+      <slot />
+    </div>
+    <div class="guide-footer">
+      <span>还有疑问？</span>
+      <a href="/contact">免费咨询 →</a>
+    </div>
+  </TextSection>
+</Layout>
+
+<style>
+  .breadcrumb { font-size: var(--font-size-sm); color: var(--ink-400); margin-bottom: 1.25rem; }
+  .breadcrumb a { text-decoration: none; color: var(--ink-500); }
+  .breadcrumb a:hover { color: var(--brand); }
+  .breadcrumb span { margin: 0 0.4rem; color: var(--ink-300); }
+  .guide-title { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .meta { font-size: var(--font-size-sm); color: var(--ink-400); }
+  .guide-content { margin-top: 2rem; line-height: 1.9; }
+  .guide-content :global(h2) { margin-top: 2.5rem; }
+  .guide-content li { margin: 0.5rem 0; }
+  .guide-footer {
+    margin-top: 3rem;
+    padding: 1.5rem 1.75rem;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(124, 58, 237, 0.05));
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    border-radius: var(--theme-shape-radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .guide-footer span { color: var(--ink-600); font-weight: 600; }
+  .guide-footer a { text-decoration: none; font-weight: 700; }
+</style>

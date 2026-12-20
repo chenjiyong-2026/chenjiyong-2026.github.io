@@ -1,0 +1,39 @@
+---
+
+const {type = "text", label, name, placeholder, required} = Astro.props;
+---
+
+<div class="form-field__container">
+  {label && <label for={name}>{label}</label>}
+  <input type={type} name={name} placeholder={placeholder} required={required}/>
+</div>
+
+<style>
+  .form-field__container label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--ink-700);
+    margin-bottom: 0.4rem;
+  }
+  .form-field__container input[type="text"],
+  .form-field__container input[type="email"],
+  .form-field__container input[type="date"],
+  .form-field__container input[type="tel"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--ink-200);
+    color: var(--ink-800);
+    background: #fff;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+  }
+  .form-field__container input::placeholder { color: var(--ink-300); }
+  .form-field__container input:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+</style>

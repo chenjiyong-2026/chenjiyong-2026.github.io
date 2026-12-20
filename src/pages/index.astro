@@ -1,0 +1,211 @@
+---
+import { Button } from '@components/odyssey-theme';
+import Layout from '../layouts/Page.astro';
+import HeroSection from '../components/sections/heros/HeroSection.astro';
+import TextSection from '../components/sections/TextSection.astro';
+import ThreeColumnTextSection from '../components/sections/ThreeColumnTextSection.astro';
+import CtaCardSection from '../components/sections/CtaCardSection.astro';
+
+// 首页 TDK：核心词前置，说明面向谁、解决什么
+const seo = {
+  title: 'B2B网站SEO建站教程 | 工业制造企业搜索获客完全指南',
+  description: '面向工业制造、企业服务、批发采购的B2B SEO建站教程：从关键词研究、产品页优化到询盘转化与百度算法合规，用真实示范站讲透每一步。免费查看完整教程。',
+};
+
+// 课程卡片数据
+const guides = [
+  { title: '关键词研究入门', desc: '分清产品词、采购词、型号词，用六个信号判断竞争度，搭出B2B关键词金字塔。', href: '/guides/keyword-research', icon: '01', color: 'blue' },
+  { title: '产品页 SEO 优化', desc: 'TDK怎么写、参数如何写进正文、结构化数据怎么标注，让产品页既被收录又能转化。', href: '/guides/product-page', icon: '02', color: 'violet' },
+  { title: '询盘转化与落地页', desc: '表单、电话、在线咨询如何布局，首屏1秒法则与广告规范，把流量变成询盘。', href: '/guides/landing-page', icon: '03', color: 'cyan' },
+];
+
+// 数据指标
+const stats = [
+  { value: 3, suffix: '大', label: '核心教程模块' },
+  { value: 10, suffix: '+', label: 'SEO 规范要点' },
+  { value: 100, suffix: '%', label: '真实可运行示范' },
+  { value: 0, suffix: '元', label: '全部免费开放' },
+];
+---
+
+<Layout {seo}>
+  <!-- 首屏：H1 含核心词，主体内容前置，CTA 明确 -->
+  <HeroSection>
+    <div slot="text-container">
+      <h1>B2B 网站 SEO<br /><span class="text-gradient">建站教程</span></h1>
+      <p>
+        面向工业制造、企业服务与批发采购网站，用<strong>一个真实可运行的示范站</strong>，讲清百度 SEO 从关键词研究、产品页优化到询盘转化的每一步。
+      </p>
+      <div class="hero-btns__container">
+        <Button href="/guides" arrow>开始学习</Button>
+        <Button href="/contact" outlined>免费咨询</Button>
+      </div>
+    </div>
+    <picture slot="image-container">
+      <img
+        src="/assets/images/home/classic-hero.svg"
+        alt="B2B 企业网站 SEO 优化教程示意：产品页与询盘表单"
+        width="1200"
+        height="800"
+      />
+    </picture>
+  </HeroSection>
+
+  <!-- 数据指标条 -->
+  <section class="stats-wrap">
+    <div class="stats-grid">
+      {stats.map((s) => (
+        <div class="stat-item" data-reveal>
+          <div class="stat-value text-gradient" data-count={s.value} data-suffix={s.suffix}>0{s.suffix}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 三支柱：相关性、权威性、实用性 -->
+  <ThreeColumnTextSection>
+    <div slot="column-1-body">
+      <h3>相关性</h3>
+      <p>用采购词、型号词精准匹配买家意图，让对的客户找到你，而不是泛流量。</p>
+    </div>
+    <div slot="column-1-cta"><Button href="/guides/keyword-research" outlined>了解关键词</Button></div>
+    <div slot="column-2-body">
+      <h3>权威性</h3>
+      <p>资质、认证、客户案例真实可查，让采购方在决策链里信任你。</p>
+    </div>
+    <div slot="column-2-cta"><Button href="/cases" outlined>看客户案例</Button></div>
+    <div slot="column-3-body">
+      <h3>实用性</h3>
+      <p>参数完整、加载快、询盘方便，让页面既有价值又能转化。</p>
+    </div>
+    <div slot="column-3-cta"><Button href="/guides/landing-page" outlined>看落地页规范</Button></div>
+  </ThreeColumnTextSection>
+
+  <!-- 教程导航：语义化列表，每个条目直达教程页 -->
+  <TextSection>
+    <span class="eyebrow" data-reveal>学习路径</span>
+    <h2>从零学会 B2B 建站 SEO</h2>
+    <p>这套教程按"先研究、再建站、后转化"的顺序编排，每一步都对应示范站里的真实页面。</p>
+    <ul class="guide-list">
+      {guides.map((g, i) => (
+        <li data-reveal style={`--reveal-delay: ${i * 0.08}s`} class={`guide-card guide-card--${g.color}`}>
+          <span class="guide-num">{g.icon}</span>
+          <div class="guide-body">
+            <a href={g.href}><strong>{g.title}</strong></a>
+            <span>{g.desc}</span>
+          </div>
+          <a class="guide-arrow" href={g.href} aria-label={`阅读${g.title}`}>→</a>
+        </li>
+      ))}
+    </ul>
+  </TextSection>
+
+  <!-- 询盘转化 CTA -->
+  <CtaCardSection>
+    <h2>照着教程做，还是拿不准？</h2>
+    <p>把你的网站和行业发给我们，获取一份针对性的 B2B SEO 诊断建议。</p>
+    <Button href="/contact" arrow>免费获取诊断</Button>
+  </CtaCardSection>
+</Layout>
+
+<style>
+  /* 数据指标条 */
+  .stats-wrap {
+    background: var(--theme-bg);
+    padding: 0 1.5rem;
+  }
+  .stats-grid {
+    max-width: var(--container-max-width);
+    margin: -2.5rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: var(--theme-shape-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    z-index: 2;
+  }
+  .stat-item {
+    background: #fff;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--ink-500);
+    font-weight: 600;
+  }
+
+  /* 教程卡片列表 */
+  .guide-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .guide-card {
+    padding: 1.4rem 1.5rem;
+    border: var(--border-subtle);
+    border-radius: var(--theme-shape-radius);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  }
+  .guide-card:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(37, 99, 235, 0.3);
+  }
+  .guide-num {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: var(--font-size-md);
+    font-weight: 800;
+    font-family: var(--theme-font-mono);
+    color: var(--brand);
+    background: rgba(37, 99, 235, 0.09);
+  }
+  .guide-card--violet .guide-num { color: var(--violet); background: rgba(124, 58, 237, 0.09); }
+  .guide-card--cyan .guide-num { color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+  .guide-body { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+  .guide-body a {
+    font-size: var(--font-size-md);
+    text-decoration: none;
+    color: var(--ink-900);
+  }
+  .guide-body a:hover { color: var(--brand); }
+  .guide-body span { font-size: var(--font-size-sm); color: var(--ink-500); line-height: 1.6; }
+  .guide-arrow {
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    color: var(--ink-300);
+    text-decoration: none;
+    transition: transform 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  }
+  .guide-card:hover .guide-arrow { transform: translateX(4px); color: var(--brand); }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -1.5rem; }
+    .stat-item { padding: 1.5rem 1rem; }
+    .guide-card { gap: 0.9rem; padding: 1.1rem; }
+    .guide-num { width: 44px; height: 44px; font-size: var(--font-size-base); }
+  }
+</style>
