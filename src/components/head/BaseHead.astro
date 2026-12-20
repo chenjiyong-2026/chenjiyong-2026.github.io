@@ -71,7 +71,27 @@ const allSchema = schema ? [...siteSchema['@graph'], ...(Array.isArray(schema) ?
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
 
+<!-- 百度站点验证：拿到平台的验证码后填入 settings.baiduVerification，全站自动生效 -->
+{settings.baiduVerification && <meta name="baidu-site-verification" content={settings.baiduVerification} />}
+
 <!-- 结构化数据 -->
 <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': allSchema })} />
+
+<!-- 百度自动推送：用户访问即向百度提交 URL，加速新站收录（官方标准代码） -->
+{settings.baiduAutoPush && (
+<script is:inline>
+(function(){
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  if (curProtocol === 'https') {
+    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+  } else {
+    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+  }
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+)}
 
 {settings.enableThemeSwitcher && <ThemeProvider />}
