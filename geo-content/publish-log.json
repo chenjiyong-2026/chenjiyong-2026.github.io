@@ -31,5 +31,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "B2B 询盘转化数据与案例复盘：从收录到成单的五级漏斗怎么读",
+    "slug": "b2b-inquiry-conversion-data",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-inquiry-conversion-data",
+    "files": [
+      "src/pages/guides/b2b-inquiry-conversion-data.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
