@@ -28,3 +28,4 @@
 ## 联系方式
 - 官网: https://chenjiyong-2026.github.io/
 - 咨询: https://chenjiyong-2026.github.io/company/contact
+- B2B 百度算法合规 FAQ: https://chenjiyong-2026.github.io/guides/baidu-algorithm-compliance-faq — 按百度公开算法规范拆解收录、标题、受益信息、落地页体验与点击作弊的 12 个高频疑问，附对照表与自检清单
