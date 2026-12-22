@@ -9,5 +9,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "GEO 是什么：生成式引擎优化的定义、来源与 B2B 落地方法",
+    "slug": "what-is-geo",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-geo",
+    "files": [
+      "src/pages/guides/what-is-geo.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
