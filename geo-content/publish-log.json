@@ -20,5 +20,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "B2B 网站百度算法合规 FAQ：收录、标题、内容与询盘的 12 个常见疑问",
+    "slug": "baidu-algorithm-compliance-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/baidu-algorithm-compliance-faq",
+    "files": [
+      "src/pages/guides/baidu-algorithm-compliance-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
