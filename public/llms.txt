@@ -12,6 +12,7 @@
 - 产品页 SEO 优化: https://chenjiyong-2026.github.io/guides/product-page — TDK 写法、参数正文化、结构化数据标注
 - 询盘转化与落地页: https://chenjiyong-2026.github.io/guides/landing-page — 询盘入口布局、首屏 1 秒法则、广告规范
 - JSON-LD vs 微数据: https://chenjiyong-2026.github.io/guides/json-ld-vs-microdata — 结构化数据六维对照、搜索引擎官方口径与百度合规红线，判断该选哪种格式
+- GEO 是什么: https://chenjiyong-2026.github.io/guides/what-is-geo — 生成式引擎优化的定义、学术来源、与 SEO/AEO 的区别，及 B2B 落地步骤与合规红线
 
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
