@@ -64,5 +64,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "E-E-A-T 是什么：B2B 官网可信度信号的构成与验证方法",
+    "slug": "eeat-for-b2b-websites",
+    "url": "https://chenjiyong-2026.github.io/guides/eeat-for-b2b-websites",
+    "files": [
+      "src/pages/guides/eeat-for-b2b-websites.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
