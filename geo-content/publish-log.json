@@ -53,5 +53,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "训练爬虫 vs 检索爬虫：B2B 官网 robots.txt 该怎么放行？",
+    "slug": "robots-txt-training-vs-search-crawlers",
+    "url": "https://chenjiyong-2026.github.io/guides/robots-txt-training-vs-search-crawlers",
+    "files": [
+      "src/pages/guides/robots-txt-training-vs-search-crawlers.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
