@@ -1,0 +1,148 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = '训练爬虫 vs 检索爬虫：B2B 官网 robots.txt 该怎么放行？';
+const description = '用 IETF RFC 9309 与 Google、OpenAI、Anthropic、百度公开文档对照训练爬虫与检索爬虫的用途差异，附产品令牌对照表、三种配置策略、四步排查与合规边界。';
+const date = '2026-12-23';
+
+const faq = [
+  { question: '训练爬虫和检索爬虫有什么区别？', answer: '【事实】训练爬虫采集网页内容用于训练生成式 AI 基础模型，检索爬虫为搜索结果或生成式回答建立索引与链接。OpenAI 官方文档明确 GPTBot（训练）与 OAI-SearchBot（搜索）的设置互相独立；Anthropic 与 Google 也分别提供训练用途的独立令牌。封禁训练类令牌通常不会让页面从搜索或检索答案中消失。' },
+  { question: '在 robots.txt 里封了 GPTBot，网站会从 ChatGPT 搜索里消失吗？', answer: '【事实】按 OpenAI《Overview of OpenAI Crawlers》，GPTBot 用于训练，OAI-SearchBot 用于让网站出现在 ChatGPT 搜索结果中，两者独立控制；选择退出 OAI-SearchBot 的网站不会出现在 ChatGPT 搜索答案中，但仍可能以导航链接形式出现。搜索系统的调整约需 24 小时。' },
+  { question: 'B2B 官网应该放行 Google-Extended 吗？', answer: '【事实】Google 文档说明 Google-Extended 是独立产品令牌，控制抓取内容是否用于 Google 搜索以外的基础模型训练与非搜索接地，不影响网站在 Google 搜索中的收录，也不作为排名衡量因素；Google 搜索生成式 AI 功能（如 AI 概览、AI 模式）的接地另由 Search Console 控制选项管理。【观点】是否放行取决于企业对训练授权与品牌曝光的取舍，不存在统一答案。' },
+  { question: 'robots.txt 能保护报价单和客户资料吗？', answer: '【事实】IETF RFC 9309 明确指出，robots.txt 规则不是一种访问授权机制，它只是向遵守协议的自动化客户端声明抓取偏好。【观点】涉及底价表、图纸、客户名录的 B2B 页面应放在登录后区域并做服务端鉴权，不能只靠 robots.txt 的 Disallow 保护。' },
+  { question: '放行 AI 爬虫后，还需要写 llms.txt 和 FAQPage 吗？', answer: '【事实】Google Search Central《AI features and your website》表示其搜索系统不使用 llms.txt，生成式 AI 搜索也不需要额外添加特殊 schema.org 标记。【观点】robots.txt 解决"允不允许抓取"，llms.txt 与 FAQPage 属于低成本的站点说明与结构化表达，不能替代可核验的产品参数、资质与问答内容。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="robots-txt-training-vs-search-crawlers" {faq}>
+  <p>【定义】训练爬虫是采集网页用于模型训练的自动化程序，检索爬虫是为搜索与生成式回答建立索引的自动化程序；B2B 官网在 robots.txt 中分开授权二者，为采购方保留可被检索的产品事实，同时自主管理训练授权。</p>
+
+  <h2>一、训练爬虫与检索爬虫到底差在哪？</h2>
+  <h3>1. 两类爬虫各自做什么？</h3>
+  <p>【事实】IETF 于 2022 年 9 月发布的 RFC 9309《Robots Exclusion Protocol》将 robots.txt 正式标准化，规定站点通过根目录下的纯文本文件，用 User-agent、Allow、Disallow 等规则声明抓取偏好；标准同时明确，这些规则不是访问授权机制（查阅日期 2026-12-23）。</p>
+  <p>【事实】按用途，自动化访问程序可拆为两类：训练类收集公开网页用于训练或改进生成式 AI 基础模型；检索类抓取并索引页面，使网站有机会出现在搜索结果或生成式回答的来源链接中。OpenAI 在《Overview of OpenAI Crawlers》中明确两类设置互相独立，并给出"允许 OAI-SearchBot 以出现在搜索结果、同时禁止 GPTBot 以表明内容不用于训练"的配置示例（查阅日期 2026-12-23）。</p>
+
+  <h3>2. A vs B：一张表看懂核心差异</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>对比维度</th><th>A：训练爬虫</th><th>B：检索爬虫</th></tr></thead>
+      <tbody>
+        <tr><td>核心用途</td><td>采集内容用于模型训练与能力改进</td><td>建立索引，用于搜索结果与生成式回答的来源展示</td></tr>
+        <tr><td>触发方式</td><td>自动、周期性抓取</td><td>自动、周期性抓取</td></tr>
+        <tr><td>对 B2B 询盘的意义</td><td>影响内容是否进入模型训练语料，不直接决定当前曝光</td><td>影响产品页、参数页能否被检索到并带来点击</td></tr>
+        <tr><td>封禁后的典型后果</td><td>表明未来内容不用于训练；用户仍可能经其他网站提及而看到品牌</td><td>通常降低在对应搜索或检索答案中的可见度</td></tr>
+        <tr><td>控制入口</td><td>robots.txt 中对应训练令牌，部分厂商另有 Search Console 开关</td><td>robots.txt 中对应检索令牌，并需放行官方 IP 范围</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. 用户触发的"获取器"算哪一类？</h3>
+  <p>【事实】还有第三类非自动抓取：用户在 AI 对话中点击或要求读取某个网页时发起的实时访问。OpenAI 的 ChatGPT-User 与 Anthropic 的 Claude-User 均属此类，官方文档均指出这类请求由用户发起，robots.txt 规则未必适用，也不决定内容是否出现在搜索结果中（查阅日期 2026-12-23）。</p>
+
+  <h2>二、B2B 官网的 robots.txt 该怎么写？</h2>
+  <h3>4. 主流平台的产品令牌有哪些？</h3>
+  <div class="def-box">
+    <p><strong>【定义】产品令牌（product token）</strong>：robots.txt 中用于匹配爬虫身份的名称，如 Google-Extended、GPTBot；同一令牌可能只是控制标记，而不代表会独立发出请求的爬虫。</p>
+    <p><strong>【定义】接地（grounding）</strong>：生成式回答在输出时参考检索到的网页内容，以提高真实性与相关性。</p>
+    <p><strong>【定义】三区分治</strong>：将【事实】【观点】【UGC / 待核验】分别标注的写作规范，UGC 指用户生成内容。</p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>平台</th><th>训练类令牌</th><th>检索类令牌</th><th>用户触发令牌 / 备注</th></tr></thead>
+      <tbody>
+        <tr><td>Google</td><td>Google-Extended（控制搜索以外的训练与接地）</td><td>Googlebot（搜索抓取）</td><td>AI 概览与 AI 模式的接地另由 Search Console 控制选项管理</td></tr>
+        <tr><td>OpenAI</td><td>GPTBot</td><td>OAI-SearchBot</td><td>ChatGPT-User；另有 OAI-AdsBot 仅校验广告落地页</td></tr>
+        <tr><td>Anthropic</td><td>ClaudeBot</td><td>Claude-SearchBot</td><td>Claude-User；支持非标准的 Crawl-delay 扩展</td></tr>
+        <tr><td>百度</td><td>未在公开 robots 文档中单列训练令牌</td><td>Baiduspider、Baiduspider-render（渲染抓取）</td><td>禁止 Baiduspider 将使网页无法在百度搜索中被搜到</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】以上令牌与说明分别来自 Google《Google-Extended 令牌概览》、OpenAI《Overview of OpenAI Crawlers》、Anthropic 帮助中心文章 8896518、百度搜索资源平台《Baiduspider 常见问题解答》与《百度 Spider 新增渲染抓取 UA 公告》（2017-03-24），均于 2026-12-23 查阅。</p>
+
+  <h3>5. 放行检索、限制训练怎么配置？</h3>
+  <p>【观点】对希望被采购方检索到、又不愿默认开放训练语料的 B2B 官网，可先采用"放行检索类、单独限制训练类"的策略，并在 CDN 或 WAF 放行厂商公布的官方 IP 范围。以下为规则示意，具体路径与产品范围应按企业授权策略调整：</p>
+  <pre><code>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /private/</code></pre>
+  <p>【事实】Google 于 2026 年 10 月宣布计划支持基于 IETF AIPREF 工作组成果的共享 AI 训练偏好信号，并计划于 2027 年初支持 <code>user-agent: __usage_ai-training</code>；现有 Google-Extended 等公司专属控制将继续并存（Google Search Blog，2026-10，查阅日期 2026-12-23）。</p>
+
+  <h3>6. 三种配置策略怎么选？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>策略</th><th>做法</th><th>适用情形</th><th>主要代价</th></tr></thead>
+      <tbody>
+        <tr><td>全放行</td><td>训练与检索均不限制</td><td>希望扩大品牌与内容曝光的内容站</td><td>内容可能被用于模型训练语料</td></tr>
+        <tr><td>只限训练（推荐先评估）</td><td>放行检索类、禁止训练类</td><td>需保留询盘入口、同时管理语料授权的 B2B 官网</td><td>需按平台逐一维护令牌与 IP 清单</td></tr>
+        <tr><td>全限制</td><td>检索与训练均禁止</td><td>内部系统、会员专区或不希望公开检索的站点</td><td>页面难以在对应搜索或检索答案中被发现</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】"推荐先评估"指优先核对检索类令牌与百度抓取是否正常，而非替企业做授权决定；训练授权涉及内容版权与商业策略，应由站点所有者自行确认。</p>
+
+  <h2>三、配置错了会怎样？三类常见误封对照</h2>
+  <h3>7. "一挡全挡"为什么会让询盘入口消失？</h3>
+  <p>【事实】百度搜索资源平台《Baiduspider 常见问题解答》写明：禁止 Baiduspider 访问将使站点网页在百度搜索引擎及所有百度提供搜索服务的搜索引擎中无法被搜索到。对 B2B 官网而言，这意味着产品页、参数页与案例页失去自然搜索入口。</p>
+  <p>【事实】按 RFC 9309 的最长匹配原则，爬虫只套用与其最相符的一组规则，专属组与通用组不会合并；<code>User-agent: *</code> 下的 <code>Disallow: /</code> 会影响没有单独规则组的爬虫（查阅日期 2026-12-23）。</p>
+
+  <h3>8. 哪些错误最容易把"限训练"写成"限检索"？</h3>
+  <ol>
+    <li><strong>把训练令牌当成全部爬虫</strong>：只封 GPTBot 却以为封了 ChatGPT 搜索，实际应单独控制 OAI-SearchBot。</li>
+    <li><strong>在 WAF 中匹配版本号</strong>：OpenAI 明确 User-agent 版本号可能变化，规则应按机器人名称匹配，而非写死 1.4。</li>
+    <li><strong>只改 robots.txt 却漏查 CDN</strong>：若 CDN 或 WAF 在边缘层返回 403，爬虫根本到不了源站，Allow 规则形同虚设。</li>
+    <li><strong>把 robots.txt 当作权限控制</strong>：RFC 9309 明确其不是访问授权，报价单与客户资料须做服务端鉴权。</li>
+  </ol>
+
+  <h2>四、怎么验证放行真的生效了？</h2>
+  <h3>9. 从文件到日志的四步排查</h3>
+  <ol>
+    <li><strong>打开文件</strong>：访问 <code>https://你的域名/robots.txt</code>，确认目标令牌有独立规则组，且通用组未写 <code>Disallow: /</code>。</li>
+    <li><strong>核对 IP 清单</strong>：对照厂商公开的 JSON 清单（如 openai.com/searchbot.json、openai.com/gptbot.json）确认 CDN 未拦截或挑战。</li>
+    <li><strong>检查状态码</strong>：在源站日志中检索机器人名称，200 表示正常到达，403 多由边缘层拦截导致；可用 <code>curl -A</code> 做辅助测试。</li>
+    <li><strong>留出生效时间</strong>：OpenAI 文档指出搜索系统调整约需 24 小时；百度站长平台提供 robots 工具可查看生效情况，改完当天无变化属正常。</li>
+  </ol>
+
+  <h3>10. robots.txt 与 llms.txt、结构化数据是什么关系？</h3>
+  <p>【事实】Google Search Central《AI features and your website》指出，其搜索系统不使用 llms.txt，生成式 AI 搜索也不需要额外添加特殊 schema.org 标记（查阅日期 2026-12-23）。</p>
+  <p>【观点】三者分工不同：robots.txt 决定"能不能抓"，结构化数据与清晰的 H2/H3 表格降低解析成本，llms.txt 是可顺手维护的站点说明。对 B2B 站来说，先让产品参数、资质与问答可被准确抓取和核对，再谈标注细节；具体写法可参见<a href="/guides/json-ld-vs-microdata">《JSON-LD vs 微数据》</a>与<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>。</p>
+
+  <h2>五、常见疑问速答</h2>
+  <h3>11. 屏蔽训练爬虫会不会影响百度收录？</h3>
+  <p>【观点】百度公开 robots 文档未单列训练类令牌，其 Baiduspider/Baiduspider-render 主要服务于搜索索引与渲染抓取；因此"限制训练"在百度侧没有独立开关，操作重点应是保障检索抓取畅通，合规要点见<a href="/guides/baidu-algorithm-compliance-faq">《B2B 网站百度算法合规 FAQ》</a>。</p>
+
+  <h3>12. 有没有"放行后引用率翻倍"的公开数据？</h3>
+  <p>【UGC / 待核验】部分服务商文章宣称调整 robots.txt 后 AI 引用或询盘显著增长，但多缺少样本、对照组与统计口径，本文不作为决策依据。配置正确性可用日志与站长工具核验，效果则应结合自身后台的收录与询盘数据复盘。</p>
+
+  <h2>六、小结与下一步</h2>
+  <p>把"训练"与"检索"分开看，robots.txt 就不再是一道全开或全关的闸门：先放行 Baiduspider、Googlebot、OAI-SearchBot、Claude-SearchBot 等检索入口，再按企业授权策略逐项决定训练令牌，最后用日志与官方 IP 清单复核。页面的可核验事实同样重要，可继续阅读<a href="/guides/keyword-research">《关键词研究入门》</a>与<a href="/guides/product-page">《产品页 SEO 优化》</a>。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、抓取配置与搜索合规实践；本文为公开文档梳理与配置方法说明，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① IETF《RFC 9309: Robots Exclusion Protocol》（2022-09）；② Google for Developers《Google-Extended 令牌概览》及 Google Search Blog《Supporting a shared AI training control for websites》（2026-10）、Google Search Central《AI features and your website》；③ OpenAI《Overview of OpenAI Crawlers》（developers.openai.com/api/docs/bots）；④ Anthropic 帮助中心文章 8896518《Anthropic 是否从网络爬取数据，网站所有者如何阻止爬虫？》；⑤ 百度搜索资源平台《Baiduspider 常见问题解答》《平台工具使用手册》及《百度 Spider 新增渲染抓取 UA 公告》（2017-03-24）。均于 2026-12-23 查阅。文中配置代码为规则示意，具体令牌与 IP 清单以各平台官方文档为准。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队核对公开来源、日期与口径后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  pre { overflow-x: auto; padding: 0.9rem 1.1rem; background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(37, 99, 235, 0.16); border-radius: 6px; font-size: 0.86em; line-height: 1.6; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>

@@ -15,6 +15,8 @@
 - GEO 是什么: https://chenjiyong-2026.github.io/guides/what-is-geo — 生成式引擎优化的定义、学术来源、与 SEO/AEO 的区别，及 B2B 落地步骤与合规红线
 - B2B 询盘转化数据与案例: https://chenjiyong-2026.github.io/guides/b2b-inquiry-conversion-data — 用公开基准与落地页案例拆解五级漏斗口径、1000 次访问测算与三区分治标注
 
+- 训练爬虫 vs 检索爬虫: https://chenjiyong-2026.github.io/guides/robots-txt-training-vs-search-crawlers — 按用途区分训练与检索类令牌，附主流平台对照表、三种配置策略与四步排查
+
 - B2B 站 GEO 内容方法论: https://chenjiyong-2026.github.io/guides/fact-unit-content-methodology — 以"主张＋来源＋日期＋口径"事实单元替代关键词堆砌，附改写对照表、五步法与合规红线
 
 ## 权威与案例
