@@ -86,5 +86,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "title": "B2B 官网改版迁移数据与案例复盘：收录与询盘波动怎么看？",
+    "slug": "b2b-site-migration-data",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-site-migration-data",
+    "files": [
+      "src/pages/guides/b2b-site-migration-data.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
