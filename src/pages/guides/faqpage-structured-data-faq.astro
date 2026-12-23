@@ -1,0 +1,147 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网 FAQPage 结构化数据 FAQ：标记怎么写、为什么不再显示问答框？';
+const description = '用 Google 搜索中心更新日志、结构化数据常规指南与 Schema.org 定义，回答 B2B 官网 FAQPage 标记怎么写、为何不再显示问答展开框、如何验证与合规，附字段对照表、时间线与六步自检。';
+const date = '2026-12-23';
+
+const faq = [
+  { question: 'FAQPage 结构化数据现在还能带来 Google 搜索的问答展开框吗？', answer: '【事实】不能作为常规预期。Google 搜索中心 2023-08-08 博客先将 FAQ 富媒体搜索结果限缩到知名权威政府与健康网站，并在文档更新记录中注明自 2026-05-07 起该功能不再显示在 Google 搜索中，2026-06-12 移除相关文档（查阅日期 2026-12-23）。【观点】因此 B2B 官网写 FAQPage 的目的应回到"让问答内容语义化、与可见内容一致"，而不是争取问答展开版位。' },
+  { question: '已经部署的 FAQPage 标记需要立刻删除吗？', answer: '【事实】Google 2023-08-08 公告明确表示不必主动移除结构化数据，未被使用的结构化数据不会导致 Google 搜索出现问题，也不构成排名变更（查阅日期 2026-12-23）。【观点】建议保留页面上对读者有用的可见问答正文，在下次模板维护时顺手清理不再产生版位价值的冗余标记，避免可见内容与脚本内容长期不同步。' },
+  { question: 'FAQPage 和 QAPage 该怎么选？', answer: '【事实】Schema.org 将 FAQPage 定义为"呈现一个或多个常见问题的 WebPage"，Question 类型表示具体问题，acceptedAnswer 指向被接受的 Answer；若页面是围绕单一问题、由不同用户提交答案的社区问答，应考虑 QAPage（查阅日期 2026-12-23）。【观点】B2B 官网的产品支持与采购决策问答属于"站点自问自答"，适用 FAQPage；论坛讨论串不适用。' },
+  { question: '结构化数据能让 B2B 官网排名上升吗？', answer: '【事实】Google《结构化数据常规指南》说明，结构化数据使相应搜索功能具备显示资格，但不保证一定显示；因结构化数据问题触发的人工处置会使网页失去富媒体搜索结果资格，不影响其在 Google 网页搜索中的排名（查阅日期 2026-12-23）。【观点】结构化数据的价值是降低机器理解成本与提升信息一致性，不宜当作直接排名开关。' },
+  { question: '百度搜索是否支持 FAQPage 富结果展示？', answer: '【事实】百度搜索资源平台公开文档可查到普通收录（API 推送、Sitemap、手动提交）与 Sitemap 规则，并明确 Sitemap 与搜索排名无关、不保证抓取与收录所有网址（平台工具使用手册，最新更新章节 2020-08-14，查阅日期 2026-12-23）；本次检索未找到百度官方公开确认 FAQPage 富结果展示规则与展示比例的说明。【UGC / 待核验】部分服务商宣称"百度自 2022 年起支持 FAQPage 折叠展示""点击率提升约 20%"，缺少可核对的官方口径与对照数据，不宜作为采购依据。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="faqpage-structured-data-faq" {faq}>
+  <p>【定义】FAQPage 结构化数据是基于 Schema.org 词汇表、用 JSON-LD 等格式描述页面可见常见问题与答案的机器可读标记，为 B2B 官网提供问答内容的语义化表达；它不保证搜索富结果展示，也不是直接排名因子。</p>
+
+  <h2>一、FAQPage 结构化数据到底是什么？</h2>
+  <h3>1. 什么是 FAQPage，和 QAPage 有什么区别？</h3>
+  <div class="def-box">
+    <p><strong>【定义】FAQPage</strong>：Schema.org 中的一种 WebPage 类型，用于呈现一个或多个"常见问题"，由站点自己提出问题并给出答案（schema.org/FAQPage，查阅日期 2026-12-23）。</p>
+    <p><strong>【定义】JSON-LD</strong>：以 JSON 语法表达链接数据的序列化格式，通常放在 HTML 的 <code>&lt;script type="application/ld+json"&gt;</code> 中，是 Google 推荐的结构化数据格式。</p>
+    <p><strong>【定义】富媒体搜索结果（Rich Results）</strong>：搜索引擎读取合格结构化数据后，在搜索结果页额外呈现的视觉或交互版位，如价格、评分、面包屑等。</p>
+    <p><strong>【定义】三区分治</strong>：将【事实】【观点】【UGC / 待核验】分别标注的写作规范，UGC 指用户生成内容或第三方转述。</p>
+  </div>
+  <p>【事实】Schema.org 将 Question 定义为"一个具体问题，例如用户在线寻求答案或收录在常见问题文档中的问题"，<code>acceptedAnswer</code> 期望 <code>Answer</code> 或 <code>ItemList</code>，答案正文放在 <code>text</code> 字段（schema.org/Question，查阅日期 2026-12-23）。若页面围绕单一问题、由访客提交多个答案，应参照 QAPage。</p>
+
+  <h3>2. 标准字段结构长什么样？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>字段</th><th>类型 / 取值</th><th>作用</th><th>B2B 页面填写要点</th></tr></thead>
+      <tbody>
+        <tr><td><code>@context</code></td><td>https://schema.org</td><td>声明词汇表来源</td><td>固定写全称，勿混用已停用的 data-vocabulary.org</td></tr>
+        <tr><td><code>@type</code></td><td>FAQPage</td><td>声明页面问答类型</td><td>区分大小写，采用 PascalCase</td></tr>
+        <tr><td><code>mainEntity</code></td><td>Question 数组</td><td>承载页面上的问答列表</td><td>与可见问答逐条对应，一页只放一个 FAQPage 块</td></tr>
+        <tr><td><code>Question.name</code></td><td>Text</td><td>问题文本</td><td>使用采购方真实提问措辞，与页面标题一致</td></tr>
+        <tr><td><code>acceptedAnswer</code></td><td>Answer 对象</td><td>站点给出的正式答案</td><td>不要与用户评论或促销语混写</td></tr>
+        <tr><td><code>Answer.text</code></td><td>Text</td><td>答案正文</td><td>纯文本，与页面可见答案一致，不嵌入 HTML 标签</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Google 搜索中心说明支持 JSON-LD、微数据与 RDFa 三种格式，推荐 JSON-LD，因为便于大规模实现与维护；在正确实现的前提下，三种格式对 Google 没有优劣之别（Google《结构化数据标记简介》，查阅日期 2026-12-23）。格式选择方法可延伸阅读<a href="/guides/json-ld-vs-microdata">《JSON-LD vs 微数据》</a>。</p>
+
+  <h2>二、为什么标记正确却看不到问答展开框？</h2>
+  <h3>3. Google 的 FAQ 富结果经历了哪几次变化？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>时间</th><th>Google 公开记录</th><th>对 B2B 官网的含义</th></tr></thead>
+      <tbody>
+        <tr><td>2023-08-08</td><td>《HowTo 和 FAQ 富媒体搜索结果方面的变化》将 FAQ 富结果限于知名权威政府与健康网站，并说明该调整不应视为排名变更</td><td>普通企业站从此基本不再定期显示问答展开块</td></tr>
+        <tr><td>2026-05-08 更新记录</td><td>新增弃用说明：自 2026-05-07 起 FAQ 富媒体搜索结果不再显示在 Google 搜索中</td><td>标记不再对应任何 Google 搜索外观</td></tr>
+        <tr><td>2026-06-12 更新记录</td><td>移除 FAQ 富媒体搜索结果功能文档，理由为功能不再显示</td><td>旧教程中"政府/健康站可用"的说明也随之失效</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】三条记录均来自 Google 搜索中心博客与《最新 Google 搜索文档更新》（查阅日期 2026-12-23）。区分"2023 年范围收窄"与"2026 年功能下线"，可避免照搬旧教程。</p>
+
+  <h3>4. 存量 FAQPage 标记要不要立刻删除？</h3>
+  <p>【事实】Google 2023-08-08 公告写明，站长可以直接移除这类结构化数据，但不必主动移除；未使用的结构化数据不会让 Google 搜索发生问题，也不构成排名变更（查阅日期 2026-12-23）。</p>
+  <p>【观点】更稳妥的做法是保留可见问答正文，在下次模板升级时顺手清理冗余 JSON-LD，并核对脚本与正文是否一致。</p>
+
+  <h3>5. 百度侧能触发同样的问答框吗？</h3>
+  <p>【事实】百度搜索资源平台《平台工具使用手册》公开了 API 推送、Sitemap 与手动提交三种普通收录方式，并写明不保证抓取及索引全部网址、Sitemap 与搜索排名无关（最新更新 2020-08-14，查阅日期 2026-12-23）；本次检索未发现百度官方公开确认 FAQPage 富结果展示规则的说明。</p>
+  <p>【UGC / 待核验】部分服务商宣称"百度自 2022 年起支持 FAQPage 折叠展示""点击率提升约 20%""AI 引用率提高 30% 至 40%"，缺少官方出处与对照组，不宜作为采购依据。</p>
+
+  <h2>三、B2B 官网怎么写才合规？</h2>
+  <h3>6. 哪些问答可以标记，哪些不宜标记？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>情形</th><th>是否适用 FAQPage</th><th>判断依据</th></tr></thead>
+      <tbody>
+        <tr><td>产品页的规格、交期、质保常见疑问</td><td>适用</td><td>站点自问自答，答案对访客可见</td></tr>
+        <tr><td>教程页末尾的 3-5 组延伸问答</td><td>适用</td><td>与页面主题直接相关，条目在正文可见</td></tr>
+        <tr><td>论坛帖子、用户提问与他人回答</td><td>不适用</td><td>应评估 QAPage 类型</td></tr>
+        <tr><td>只写在 JSON-LD、页面不展示的问答</td><td>禁止</td><td>违反"勿标记不可见内容"指南</td></tr>
+        <tr><td>促销口号、折扣码包装成问答</td><td>不宜</td><td>属无关或误导性标记风险</td></tr>
+        <tr><td>为容纳标记新建空白问答页</td><td>禁止</td><td>Google 要求勿仅为标记创建空白网页</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>7. 如何保证标记与可见内容一致？</h3>
+  <ol>
+    <li><strong>单一数据源</strong>：由内容组件从同一份问答数组同时渲染可见 HTML 与 JSON-LD，避免两处维护产生偏差。</li>
+    <li><strong>逐条核对</strong>：确认每个 <code>Question.name</code> 与 <code>acceptedAnswer.text</code> 都能在页面找到相同文字。</li>
+    <li><strong>同步更新</strong>：修改价格、交期、政策类答案时，同一次提交内更新正文、脚本与修订日期。</li>
+    <li><strong>避免重复</strong>：一页只输出一个 FAQPage 块；CMS 插件已生成时勿再手动追加。</li>
+  </ol>
+  <p>【事实】Google《结构化数据常规指南》要求"请勿标记网页阅览者看不到的内容""请勿标记无关内容或误导性内容"，且应放在要描述的网页上（查阅日期 2026-12-23）。</p>
+
+  <h3>8. 除了 FAQPage，页面层还应配哪些 Schema？</h3>
+  <p>【观点】FAQPage 只描述问答板块。B2B 教程与产品页可同时给出 Article（标题、日期、作者与发布方）、BreadcrumbList（面包屑）与 Organization（企业主体），并用 <code>@id</code> 关联；本教程站通过 GuideLayout 统一输出 Article、BreadcrumbList 与 FAQPage。</p>
+
+  <h2>四、上线后怎么验证与衡量效果？</h2>
+  <h3>9. 用哪两个工具核验，结果怎么看？</h3>
+  <ol>
+    <li><strong>Schema.org 标记验证器（validator.schema.org）</strong>：检查 FAQPage 字段与 JSON 语法是否合法。</li>
+    <li><strong>Google 富媒体搜索结果测试（search.google.com/test/rich-results）</strong>：检查 Google 可识别的结构化数据与技术错误，上线前用代码片段测试、上线后用网址测试。</li>
+  </ol>
+  <p>【事实】Google 常规指南指出，测试通过也不保证展示；因结构化数据问题受到人工处置的网页会失去富媒体搜索结果资格，但不影响该页在 Google 网页搜索中的排名（查阅日期 2026-12-23）。【观点】FAQ 富结果下线后，测试工具不显示问答预览不等于标记非法，应以 Schema.org 语法与内容一致性为准。</p>
+
+  <h3>10. 结构化数据是不是排名因子，多久见效？</h3>
+  <p>【事实】Google《结构化数据标记简介》建议选取已有数月 Search Console 数据、不受季节性影响的网页做"使用前/使用后"对照；文档未给出 FAQPage 统一生效时限，也未公开排名权重公式（查阅日期 2026-12-23）。同页列举的 Rotten Tomatoes 点击率提升 25%、Food Network 访问量增加 35%、雀巢富结果点击率提升 82% 均为特定站点历史案例，不可外推到 B2B 官网。</p>
+  <p>【观点】对工业制造与批发采购站，可连续记录问答页收录状态、展现、询盘表单与重复提问率，并保留未改动页面作参照。</p>
+
+  <h2>五、GEO 与合规红线怎么把握？</h2>
+  <h3>11. FAQPage 会提高 AI 搜索引用率吗？</h3>
+  <p>【事实】截至 2026-12-23，Google 与百度均未公开"配置 FAQPage 即可获得多少 AI 引用权重"的官方公式；Google 强调独特、有用且事实准确更新的内容，并未要求为 AI 搜索添加特殊标记。</p>
+  <p>【观点】结构清晰的问答更便于机器切分抽取，但决定性因素仍是答案是否有来源、日期与明确口径；标记不能替代内容质量。</p>
+
+  <h3>12. 哪些做法属于语料投毒或黑帽？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>风险做法</th><th>问题性质</th><th>合规替代</th></tr></thead>
+      <tbody>
+        <tr><td>JSON-LD 堆砌页面未见的问题与夸大答案</td><td>欺骗性标记</td><td>只标记可见问答，一问一答</td></tr>
+        <tr><td>批量生成伪 FAQ 制造"伪共识"</td><td>语料投毒</td><td>从客服工单与采购咨询筛选真实疑问</td></tr>
+        <tr><td>答案塞满型号词与夸大宣传语</td><td>关键词堆砌与违规用语</td><td>结论前置＋来源与日期＋适用边界</td></tr>
+        <tr><td>伪造评分、认证或第三方评价</td><td>虚假评价，或触发人工处置</td><td>展示可核验的资质编号与检测条件</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Google《结构化数据常规指南》禁止无关或误导性标记、冒充人员或组织、虚报主体身份与主要目的；百度《百度搜索算法规范详解》从内容质量、需求满足、用户体验与搜索公正四维度说明违规红线（2020-06-18 章节，查阅日期 2026-12-23）。</p>
+
+  <h2>六、常见问题速答与小结</h2>
+  <h3>13. 一个页面放多少条 FAQ 合适？</h3>
+  <p>【事实】Schema.org 与 Google 公开文档均未给出 FAQPage 条数的硬性上限（查阅日期 2026-12-23）。【观点】按"真实高频、与页面主题一致"筛选即可，例如每篇教程配 3-5 条、每个产品系列配 3-8 条；不为凑数而拆分同一问题，也不把全站问答堆进单个脚本。</p>
+
+  <p>小结：FAQPage 仍是有价值的语义化标记，但它的作用是让可见问答结构化、可核验，而不是换取一个已经下线的搜索展开框。把"可见内容一致、字段合法、来源可查、三区分治"做到位，再配合真实询盘数据复盘，才是 B2B 官网稳健的 GEO 做法。可继续阅读<a href="/guides/what-is-geo">《GEO 是什么》</a>与<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、结构化数据实现与搜索合规实践；本文为公开规范梳理与方法说明，不构成对任何平台展示或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《最新 Google 搜索文档更新》（developers.google.com/search/docs/updates，含 2026-05-08 FAQ 富结果弃用说明、2026-06-12 文档移除说明）；② Google Search Central Blog《HowTo 和 FAQ 富媒体搜索结果方面的变化》（2023-08-08）；③ Google 搜索中心《结构化数据常规指南》《结构化数据标记的运作方式简介》；④ Schema.org FAQPage、Question 类型定义页；⑤ 百度搜索资源平台《平台工具使用手册》普通收录章节（最新更新 2020-08-14）与《百度搜索算法规范详解》（2020-06-18 章节）。均于 2026-12-23 查阅。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队核对公开来源、日期与口径后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
