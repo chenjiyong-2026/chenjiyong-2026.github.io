@@ -75,5 +75,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "B2B 官网 FAQPage 结构化数据 FAQ：标记怎么写、为什么不再显示问答框？",
+    "slug": "faqpage-structured-data-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/faqpage-structured-data-faq",
+    "files": [
+      "src/pages/guides/faqpage-structured-data-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
