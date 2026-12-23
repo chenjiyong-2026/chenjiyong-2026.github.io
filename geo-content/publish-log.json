@@ -42,5 +42,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "B2B 站 GEO 内容方法论：为什么\"事实单元\"比\"关键词密度\"更值得投入？",
+    "slug": "fact-unit-content-methodology",
+    "url": "https://chenjiyong-2026.github.io/guides/fact-unit-content-methodology",
+    "files": [
+      "src/pages/guides/fact-unit-content-methodology.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
