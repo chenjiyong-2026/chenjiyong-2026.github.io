@@ -22,6 +22,8 @@
 
 - FAQPage 结构化数据 FAQ: https://chenjiyong-2026.github.io/guides/faqpage-structured-data-faq — 用 Google 更新日志与 Schema.org 定义讲清 FAQPage 字段、富结果下线时间线、可见性合规与验证方法
 
+- B2B 官网改版迁移数据与案例: https://chenjiyong-2026.github.io/guides/b2b-site-migration-data — 核对 301 与百度改版工具周期，附公开案例数据、指标对照表、七步清单与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
