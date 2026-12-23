@@ -18,6 +18,7 @@
 - 训练爬虫 vs 检索爬虫: https://chenjiyong-2026.github.io/guides/robots-txt-training-vs-search-crawlers — 按用途区分训练与检索类令牌，附主流平台对照表、三种配置策略与四步排查
 
 - B2B 站 GEO 内容方法论: https://chenjiyong-2026.github.io/guides/fact-unit-content-methodology — 以"主张＋来源＋日期＋口径"事实单元替代关键词堆砌，附改写对照表、五步法与合规红线
+- E-E-A-T 是什么: https://chenjiyong-2026.github.io/guides/eeat-for-b2b-websites — 用 Google 与百度公开文档讲清 E-E-A-T 定义、四要素对照、可信度落地步骤与百度合规红线
 
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
