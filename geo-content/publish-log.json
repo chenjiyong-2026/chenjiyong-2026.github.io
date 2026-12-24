@@ -97,5 +97,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "title": "B2B 官网内容时效性与定期核验方法论：为什么\"改日期\"不等于\"更新\"？",
+    "slug": "content-freshness-methodology",
+    "url": "https://chenjiyong-2026.github.io/guides/content-freshness-methodology",
+    "files": [
+      "src/pages/guides/content-freshness-methodology.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
