@@ -108,5 +108,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Canonical 标签 vs 301 重定向：B2B 官网重复内容怎么归一化？",
+    "slug": "canonical-vs-301-redirect",
+    "url": "https://chenjiyong-2026.github.io/guides/canonical-vs-301-redirect",
+    "files": [
+      "src/pages/guides/canonical-vs-301-redirect.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
