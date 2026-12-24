@@ -1,0 +1,145 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'Canonical 标签 vs 301 重定向：B2B 官网重复内容怎么归一化？';
+const description = 'Canonical 标签和 301 重定向该怎么选？本文用 Google 搜索中心与百度搜索资源平台公开文档对照两者的信号强度、适用前提与维护成本，附六维对照表、场景选型表、五步落地流程与三区分治标注。';
+const date = '2026-12-24';
+
+const faq = [
+  { question: 'Canonical 标签与 301 重定向最核心的区别是什么？', answer: '据百度搜索资源平台《再谈 Canonical 标签》（2019-07-02），若希望几个内容相同或高度相似的网页都能被用户正常访问，应使用 Canonical 标签；若仅让用户访问其中一个，用 301 跳转更方便，且 301 没有内容相似度限制。Google 搜索中心也说明：永久重定向用于弃用重复页面，rel="canonical" 用于在多个重复页中指定代表页，用户仍停留在原地址。' },
+  { question: '百度会完全遵守 rel="canonical" 标签吗？', answer: '不会。百度搜索资源平台《百度已支持 Canonical 标签》（2013-01-08）明确：站长通过该标签向百度推荐规范网页，百度会结合标签推荐与系统算法选择展示结果，但不保证完全遵守；为保证效果，一个页面中应仅有一个 Canonical 标签。《再谈 Canonical 标签》（2019-07-02）进一步提醒，相似网页使用该标签成功率较低，一旦百度发现其中一个标签有问题，会不信任该站点的所有 Canonical 标签。' },
+  { question: '什么情况下应当用 301 而不是 Canonical 标签？', answer: '按 Google 搜索中心《Redirects and Google Search》与《如何使用 rel="canonical" 及其他方法指定规范网址》：站点级统一（HTTP 与 HTTPS、带 www 与不带 www、尾斜杠）、改版换网址、合并站点、弃用旧页面时，应使用服务器端 301（或 308）永久重定向，因为需要让旧地址退出访问，而 Canonical 标签不会把用户带离原页。百度《百度移动搜索建站优化白皮书》也区分了 301（资源换位置）与 302（资源暂时失效）。' },
+  { question: '一个页面可以写多个 rel="canonical" 吗？href 用相对路径可以吗？', answer: '不建议写多个。百度《百度已支持 Canonical 标签》要求一个页面中仅有一个 Canonical 标签，多个标签会导致信号冲突。关于路径，该文说明 rel="canonical" 可与相对或绝对链接一起使用，但建议使用绝对链接以减少混乱；Google 搜索中心的最佳实践还要求在规范页自身放置自指向 rel="canonical"，且不要指定 URL 片段作为规范网址。' },
+  { question: '设置了 Canonical 标签后，还需要统一内链和站点地图吗？', answer: '需要。Google 搜索中心指出，站内链接应一致指向你认定的规范网址，且不要用不同规范化方法为同一网页指定不同的规范网址（例如站点地图写 A、rel="canonical" 写 B）；同时不建议用 robots.txt 或网址移除工具做规范化。百度《百度已支持 Canonical 标签》亦将规范网址用于避免重复展示与权重分散，实际生效仍需内容、标签与入口地址相互一致。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="canonical-vs-301-redirect" {faq}>
+  <p>【定义】<strong>Canonical 标签与 301 重定向</strong>，都是把重复网址的索引信号归并到首选版本的 URL 归一化（URL canonicalization）手段，为工业制造、企业服务与批发采购网站提供可核查的规范地址。前者在 HTML 头部声明代表页、用户留在原地址；后者由服务器返回永久跳转码，把用户与爬虫导向新地址。需保留参数页可访问时选 Canonical，弃用旧地址时选 301。</p>
+
+  <h2>一、什么是 URL 归一化？两种方案分别怎么工作？</h2>
+  <h3>1. B2B 官网为什么会产生重复网址？</h3>
+  <p>【事实】Google 搜索中心《如何使用 rel="canonical" 及其他方法指定规范网址》（2026-12-24 查阅）举例：同一首页可通过 <code>https://example.com/home</code>、<code>https://www.example.com</code> 访问，商品页也可能带 <code>?gclid=ABCD</code> 参数。百度《百度已支持 Canonical 标签》（2013-01-08，页面发布日期 2013-01-15）列举置顶高亮帖子、排序列表等场景。</p>
+  <p>【观点】B2B 站重复网址多来自四类：协议与主机名变体、跟踪与筛选参数、改版后新旧并存、分站复用文案。归一化要回答"同一内容对应哪个地址"。</p>
+  <div class="def-box">
+    <p><strong>【定义】重复内容</strong>：同一站点内或多个站点间内容相同或高度相似的页面，可能让搜索引擎难以判断展示哪个版本。</p>
+    <p><strong>【定义】规范网址</strong>：一组相似页面中，站长希望被优先索引与展示的首选版本。</p>
+    <p><strong>【定义】rel="canonical"</strong>：写在 HTML <code>&lt;head&gt;</code> 中的链接注释，向搜索引擎推荐规范网址。</p>
+    <p><strong>【定义】301 重定向</strong>：HTTP 永久移动状态码，服务器把用户与爬虫导向新位置。</p>
+  </div>
+
+  <h3>2. Canonical 标签怎么写才规范？</h3>
+  <p>【事实】Google 上述文档说明：在非规范页 <code>&lt;head&gt;</code> 加入 <code>&lt;link rel="canonical" href="https://example.com/dresses/green-dresses" /&gt;</code>，并建议在规范页自身放自指向链接；文档引用 RFC 6596，指出带 <code>hreflang</code>、<code>media</code> 等属性的注释不用于规范化。百度建议用绝对链接。</p>
+  <h3>3. 301 重定向与 302 有什么区别？</h3>
+  <p>【事实】Google《Redirects and Google Search》（2026-12-24 查阅）：301 与 308 属永久重定向，索引流程将其作为目标应成为规范网址的信号；302、303、307 属临时重定向，不作为该信号，搜索结果通常保留来源页。百度《百度移动搜索建站优化白皮书》（2026-12-24 查阅）：301 指资源还在、只是换了位置；302 指资源暂时失效、返回临时代替页；永久失效应用 404。</p>
+
+  <h2>二、Canonical 标签 vs 301 重定向：六维对照怎么读？</h2>
+  <h3>4. 两者的核心差异有哪些？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>Canonical 标签</th><th>301 重定向</th><th>对 B2B 站的意义</th></tr></thead>
+      <tbody>
+        <tr><td>用户访问</td><td>停留在原网址</td><td>跳转至目标网址</td><td>筛选页需保留访问用前者</td></tr>
+        <tr><td>实现位置</td><td>HTML <code>&lt;head&gt;</code> 或标头</td><td>服务器响应状态码</td><td>能否改服务器配置决定方案</td></tr>
+        <tr><td>信号性质</td><td>强信号、属推荐可被忽略</td><td>强信号、永久跳转</td><td>均须与内链、站点地图一致</td></tr>
+        <tr><td>内容前提</td><td>百度要求相同或高度相似</td><td>无相似度限制</td><td>不同主题页不可硬指</td></tr>
+        <tr><td>适用层级</td><td>页面级参数与变体</td><td>站点级统一与弃旧页</td><td>先站点级，再页面级</td></tr>
+        <tr><td>文件类型</td><td>HTML 页；PDF 用 HTTP 标头</td><td>任意资源</td><td>手册与图纸也可跳转</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>5. 搜索引擎对规范化方法的信号强度怎么排？</h3>
+  <p>【事实】Google 按影响程度列出：<strong>重定向</strong>（强信号，注明"仅在弃用重复网页时使用"）、<strong><code>rel="canonical"</code> link 注释</strong>（强信号）、<strong>站点地图包含</strong>（弱信号）。百度《百度已支持 Canonical 标签》表示会综合标签与算法选页，"不保证完全遵守该标签"，且一页应仅有一个标签。</p>
+  <p>【事实】百度《再谈 Canonical 标签》（2019-07-02）补充：相似网页成功率较低，建议用于完全相同网页；一旦发现其中一个标签有问题，会不信任该站点所有 Canonical 标签。</p>
+  <h3>6. "301 传权重、Canonical 不传"的说法准确吗？</h3>
+  <p>【观点】两者都服务于信号归并，机制不同。Google 文档说明 canonical 用于合并重复页链接等信号，永久重定向同样把目标视为规范；平台未公开"权重传递"公式，"按固定比例传递权重""设置了就必定收录"宜标为【UGC / 待核验】。</p>
+
+  <h2>三、B2B 官网哪些场景该用 301，哪些该用 Canonical？</h2>
+  <h3>7. 协议、www 与尾斜杠怎么统一？</h3>
+  <p>【事实】Google《Redirects and Google Search》建议选定首选网址，用重定向把其他形式流量导向该地址；规范网址文档另说明，Google 通常优先 HTTPS 而非等效 HTTP 页，但证书无效或存在指向 HTTP 的重定向等冲突时例外。</p>
+  <p>【观点】站点级入口差异应由服务器端 301 一次到位，并让内链与站点地图输出首选地址。</p>
+  <h3>8. 跟踪参数与筛选参数页怎么处理？</h3>
+  <p>【事实】Google 以 <code>?gclid=ABCD</code> 为例说明用 canonical 归并跟踪参数；百度 2013 年文举出排序列表、置顶帖子等需继续访问的相似版本。</p>
+  <p>【观点】B2B 的材质、规格筛选是采购常用路径，直接 301 到无参数页会损失体验；宜保留访问并声明基准版本 canonical。</p>
+  <h3>9. 改版换网址与地区分站该怎么选？</h3>
+  <p>【事实】Google 文档明确：移除现有重复页时用永久重定向；百度《再谈 Canonical 标签》也指出仅让用户访问其中一个时用 301 更方便，且不受相似度限制。迁移流程见<a href="/guides/b2b-site-migration-data">《B2B 官网改版迁移数据与案例复盘》</a>。</p>
+  <p>【观点】地区分站若只换城市名、正文相同，靠 canonical 指向主站会掩盖内容不足；宜补充本地案例。</p>
+  <h3>10. PC/移动双站与多语言页面怎么配？</h3>
+  <p>【事实】百度《如何布局您的 PC 站和移动站》（2026-12-24 查阅）在跳转适配中建议：PC 页加 <code>rel="alternate"</code> 指向移动页，移动页加 <code>rel="canonical"</code> 指向 PC 页，不建议用 JS 做 UA 跳转。Google 文档要求使用 <code>hreflang</code> 时为同一语言指定规范页。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>场景</th><th>建议方案</th><th>主要依据</th><th>常见误用</th></tr></thead>
+      <tbody>
+        <tr><td>HTTP/HTTPS、www、尾斜杠</td><td>服务器端 301 至首选域</td><td>Google 重定向文档</td><td>多版本仅靠标签</td></tr>
+        <tr><td>跟踪与筛选参数</td><td>Canonical 指向基准版本</td><td>Google 规范网址文档、百度 2013 文</td><td>参数页全 301 到首页</td></tr>
+        <tr><td>改版换址、站点合并</td><td>逐页 301 映射，必要时用改版工具</td><td>Google 重定向文档、百度 2019 文</td><td>用 302 做永久迁移</td></tr>
+        <tr><td>跳转适配双站</td><td><code>alternate</code> 与 <code>canonical</code> 对应</td><td>百度 PC/移动布局文档</td><td>JS 跳 UA、标注缺失</td></tr>
+        <tr><td>换域名且无法做跳转</td><td>跨域 Canonical 作折中</td><td>百度 2013 文第八问</td><td>误等同服务器跳转</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>四、怎么落地实施并验证是否生效？</h2>
+  <h3>11. 五步落地流程怎么排？</h3>
+  <ol>
+    <li><strong>盘点变体</strong>：导出 URL，按协议、主机名、参数与旧址分组，标注状态码与收录情况。</li>
+    <li><strong>选定首选地址</strong>：确定域名、协议与斜杠规则，同一内容只留一个首选版本。</li>
+    <li><strong>按层级选工具</strong>：站点级差异与弃用旧页用 301；需保留访问的参数版本用 Canonical。</li>
+    <li><strong>统一信号</strong>：让 301 目标、canonical、内链、站点地图与 <code>hreflang</code> 指向同一地址。</li>
+    <li><strong>分批留痕</strong>：先小栏目验证再全量推进，保存映射表与复核人。</li>
+  </ol>
+  <h3>12. 上线后怎么检查是否生效？</h3>
+  <ol>
+    <li><strong>查响应头</strong>：确认 301 目标为 200 页面、无多级跳转链。</li>
+    <li><strong>查源码</strong>：每页仅有一个绝对地址 canonical，不指向 404、noindex 或跳转中间页。</li>
+    <li><strong>查平台反馈</strong>：百度看抓取与索引；Google Search Console 对照声明与选择的规范网址。</li>
+    <li><strong>按周复盘</strong>：记录收录、抓取与询盘入口，波动时回查映射表。</li>
+  </ol>
+  <h3>13. 哪些误用会让归一化失效？</h3>
+  <ol>
+    <li>全站 canonical 指向首页，使内页被当作首页副本。</li>
+    <li>分页第 2 页及之后指向第 1 页；各页内容不同，属错误用法。</li>
+    <li>一页输出多个 canonical，模板与插件冲突。</li>
+    <li>canonical 与 <code>noindex</code> 混用，一边请求收录、一边禁止收录。</li>
+    <li>用 <code>robots.txt</code> 或网址移除工具做归一化：Google 明示不建议，被禁抓网址仍可能无内容被索引，移除工具会隐藏全部版本。</li>
+    <li>用 302 处理永久迁移；或自定义 404 页返回 200，百度白皮书指出这易让搜索引擎认为出现大量重复页面。</li>
+  </ol>
+
+  <h2>五、GEO 与合规红线：哪些边界不能碰？</h2>
+  <h3>14. 归一化为什么会影响 GEO 引用一致性？</h3>
+  <p>【观点】生成式引擎需要稳定地址核对"主张＋来源＋日期＋口径"。同一参数表有多个可索引版本，引用链接易分散，增加口径冲突风险。此为运营判断，非平台规则；见<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>。</p>
+  <h3>15. 三区分治怎么落实到选型判断？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>可查证的官方文档条款</td><td>Google 信号强度排序、百度不保证遵守标签</td><td>标来源与查阅日期</td></tr>
+        <tr><td>【观点】</td><td>基于场景的选型与排期建议</td><td>站点级用 301、参数页用 Canonical</td><td>写明依据，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>服务商自述或未公开口径</td><td>"按固定比例传递权重""收录必增"</td><td>标明局限，不作依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>16. 哪些做法属于合规红线？</h3>
+  <p>【事实】Google 文档明确：不要用不同规范化方法为同一网页指定不同规范网址；不要将 URL 片段指定为规范网址；不建议用 <code>noindex</code> 阻止单站内规范页选择。百度《百度搜索算法规范详解》（最新更新章节 2020-06-18，2026-12-24 查阅）对标题作弊、受益信息不足与点击作弊有明确控制，见<a href="/guides/baidu-algorithm-compliance-faq">《B2B 网站百度算法合规 FAQ》</a>。</p>
+  <p>【观点】GEO 场景还应避开语料投毒（批量造假页影响模型输出）、伪共识（虚构"业内公认"）与关键词堆砌；归一化用于整理真实重复地址，不用于伪装来源。</p>
+  <h3>17. AI 辅助写作怎么标识？</h3>
+  <p>【观点】AI 辅助整理文档或起草初稿时，应由内容团队核对原文、条款与日期后发布并标识，不冒充事实或伪造署名，见<a href="/guides/eeat-for-b2b-websites">《E-E-A-T 是什么》</a>。</p>
+
+  <h2>六、小结</h2>
+  <p>Canonical 与 301 是分层工具：站点级统一与弃用旧址用 301，需继续服务的参数与变体页用 Canonical，并让状态码、标签、内链与站点地图指向同一首选地址。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、URL 规范化、站点迁移与搜索合规实践；本文为公开资料梳理，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《如何使用 rel="canonical" 及其他方法指定规范网址》（含 RFC 6596 引用与信号强度排序）；② Google 搜索中心《Redirects and Google Search》；①②按 2026-12-24 查阅口径标注；③ 百度搜索资源平台《百度已支持 Canonical 标签》（2013-01-08 发布，页面发布日期 2013-01-15）；④ 百度搜索资源平台《再谈 Canonical 标签》（2019-07-02）；⑤ 百度搜索资源平台《如何布局您的 PC 站和移动站》；⑥ 百度搜索资源平台《百度移动搜索建站优化白皮书》（301/302 与 404 返回码章节）；⑤⑥按 2026-12-24 查阅口径标注；⑦ 百度搜索资源平台《百度搜索算法规范详解》（最新更新章节 2020-06-18）。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队核对公开来源、条款、口径与日期后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
