@@ -130,5 +130,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "title": "B2B 官网 llms.txt 与 AI 搜索可见性 FAQ：要不要写、怎么写、写了有没有用？",
+    "slug": "llms-txt-ai-search-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/llms-txt-ai-search-faq",
+    "files": [
+      "src/pages/guides/llms-txt-ai-search-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
