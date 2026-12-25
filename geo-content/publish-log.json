@@ -141,5 +141,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "B2B 官网页面体验与加载速度 FAQ：首屏 1 秒、Core Web Vitals 与移动适配的 12 个疑问",
+    "slug": "b2b-page-experience-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-page-experience-faq",
+    "files": [
+      "src/pages/guides/b2b-page-experience-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
