@@ -119,5 +119,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "title": "XML Sitemap 是什么：B2B 官网收录发现的机制、字段与提交规范",
+    "slug": "what-is-xml-sitemap",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-xml-sitemap",
+    "files": [
+      "src/pages/guides/what-is-xml-sitemap.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
