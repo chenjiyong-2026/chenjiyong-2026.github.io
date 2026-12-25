@@ -1,0 +1,161 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网 llms.txt 与 AI 搜索可见性 FAQ：要不要写、怎么写、写了有没有用？';
+const description = 'llms.txt 要不要写、怎么写、写了能否提升 AI 搜索引用？本文用 Google 搜索中心、llmstxt.org v2.1 规范与 Chrome Lighthouse 公开文档逐条作答，附三方对照表、第三方观测数据表、五步落地流程、三区分治标注与合规红线。';
+const date = '2026-12-25';
+
+const faq = [
+  { question: 'llms.txt 是什么，它和 robots.txt 有什么区别？', answer: '据 llmstxt.org《The /llms.txt file, v2.1》（Jeremy Howard，初版 2024-09-03，修订 2026-11-28，2026-12-25 查阅），llms.txt 是放在网站根目录或子路径下的 Markdown 内容导航文件，用于向智能体提供站点背景、说明与精选链接，属于按需读取的推理时辅助资源。robots.txt 依据 IETF RFC 9309 规定自动化工具可访问的范围，是准入控制；llms.txt 不设置抓取权限，两者不能互相替代。' },
+  { question: '写 llms.txt 能提升 Google 排名或 AI Overviews 引用吗？', answer: '不能。Google 搜索中心《Optimizing your website for generative AI features on Google Search》（2026-06-15 增加 llms.txt 澄清，2026-12 文档整合，2026-12-25 查阅）明确写明：Google 搜索（含生成式 AI 功能）不使用这类机器可读文件与 AI 文本文件，创建或维护它们既不会提升也不会损害网站在 Google 搜索中的可见度或排名。Google 官方《Latest documentation updates》（2026-06-15 条目）亦给出相同说明。' },
+  { question: 'llms.txt 是官方标准吗？为什么还有平台在发布？', answer: '它不是 W3C 或 IETF 等标准组织批准的标准，而是 Jeremy Howard 于 2024-09-03 提出的社区提案，目前已迭代至 v2.1（2026-11-28 修订）。据 llmstxt.org 规范正文，OpenAI、Anthropic、Gemini 为各自开发者文档发布了 llms.txt，Chrome Lighthouse 的"智能体浏览"检查也会审计该文件；这属于网站方供给行为与开发工具实践，不等于各平台爬虫承诺把它作为搜索引用信号。' },
+  { question: 'B2B 官网要不要写 llms.txt，怎么写才合规？', answer: '【观点】若官网含产品文档、参数手册或 API 说明，且预算有限，可按 v2.1 规范维护一份精简的 Markdown 导航作为低成本配套；若以国内百度与 AI 搜索为主，则应优先投入可抓取性、事实准确的内容与合规抓取策略。写法上按"H1 站点名 → 引用块摘要 → 可选 Base URL → 说明段落 → H2 分组链接列表"组织，链接指向可核验页面或 Markdown 版本，并在内容迁移时同步更新，避免把 sitemap 全量倾倒进去。' },
+  { question: '为什么有些服务商说"主流大模型都读取 llms.txt"？', answer: '【UGC / 待核验】这类说法多见于营销文章，通常把"某平台自己发布了 llms.txt"混同为"该平台爬虫读取第三方文件"，或把个别抓取日志当作普遍信号。可核验事实是：Google 官方文档明确表示不使用该文件；百度公开文档未查到支持声明；多个第三方服务器日志研究显示 llms.txt 请求占比极低。本文将其标为待核验的 UGC 说法，不作为决策依据，也反对以伪共识或语料投毒方式影响模型输出。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="llms-txt-ai-search-faq" {faq}>
+  <p>【定义】<strong>llms.txt</strong>，是发布在网站根目录或子路径下的 Markdown 内容导航文件，为按需读取的 AI 智能体提供站点结构说明与精选链接，不控制抓取权限，也不是搜索引擎排名信号。对工业制造、企业服务与批发采购网站而言，它可作为低成本的配套资源地图，但 AI 搜索可见性与询盘转化仍取决于页面可抓取性、事实准确的内容与合规的抓取策略。</p>
+
+  <h2>一、llms.txt 到底是什么？</h2>
+  <h3>1. llms.txt 的定义与定位是什么？</h3>
+  <p>【事实】据 llmstxt.org《The /llms.txt file, v2.1》（Jeremy Howard，初版 2024-09-03，修订 2026-11-28，2026-12-25 查阅），该文件以 Markdown 向智能体提供背景、指引与精选链接，预期用途是<strong>推理（inference）而非训练</strong>：按需查看并沿链接获取细节。</p>
+  <p>【观点】B2B 官网可把它理解为"给智能体看的精选目录"，价值取决于是否有工具读取，而非文件本身能带来排名。</p>
+  <div class="def-box">
+    <p><strong>【定义】llms.txt</strong>：社区提案中的 Markdown 导航文件，可置于站点根目录或任意子路径，描述该路径下的内容结构。</p>
+    <p><strong>【定义】推理时读取</strong>：智能体回答当下问题时按需获取资料，与批量抓取进训练语料相对。</p>
+    <p><strong>【定义】Base URL</strong>：v2.1 允许的顶部独立行，设定相对链接解析基准；省略时按文件自身地址解析。</p>
+    <p><strong>【定义】Markdown 版本</strong>：与 HTML 页面对应的干净 Markdown 文件，建议用 <code>rel="alternate" type="text/markdown"</code> 或 HTTP <code>Link</code> 头声明。</p>
+  </div>
+
+  <h3>2. 谁提出了这个规范，它是官方标准吗？</h3>
+  <p>【事实】由 Answer.AI 联合创始人 Jeremy Howard 于 2024-09-03 提出；llmstxt.org《Changes》记载 v2 于 2026 年 8 月、v2.1 于 2026 年 11 月修订。规范仍开放社区意见，未获 W3C、IETF 等标准组织批准。</p>
+
+  <h3>3. 它和 robots.txt、sitemap.xml 有什么区别？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>文件</th><th>核心作用</th><th>主要面向</th><th>控制访问权限</th><th>保证收录或引用</th></tr></thead>
+      <tbody>
+        <tr><td><code>robots.txt</code></td><td>声明可访问范围，依据 IETF RFC 9309（2022-09）</td><td>遵守该协议的爬虫</td><td>是</td><td>否</td></tr>
+        <tr><td><code>sitemap.xml</code></td><td>列出可索引网址及更新时间，辅助发现</td><td>搜索引擎</td><td>否</td><td>否；见<a href="/guides/what-is-xml-sitemap">《XML Sitemap 是什么》</a></td></tr>
+        <tr><td><code>llms.txt</code></td><td>提供站点背景与精选入口，按需读取</td><td>支持该约定的智能体</td><td>否</td><td>否，无平台承诺</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】v2.1 强调三者互补：sitemap 面向搜索引擎列出可索引页面，通常超出上下文窗口；robots.txt 管访问许可；llms.txt 说明"有哪些值得读"，互不替代。</p>
+
+  <h2>二、写了到底有没有用？各平台口径是什么？</h2>
+  <h3>4. Google 搜索会读取 llms.txt 吗？</h3>
+  <p>【事实】Google 搜索中心《Optimizing your website for generative AI features on Google Search》（2026-06-15 增补 llms.txt 澄清，2026-12 合并原"AI features and your website"，2026-12-25 查阅）写明：无需为出现在 Google 搜索（含生成式 AI 功能）创建机器可读文件、AI 文本文件或 Markdown，<strong>因为 Google 搜索本身不使用它们</strong>；抓取索引多种文件类型不等于特殊处理，维护该文件"既不会损害也不会帮助"其可见度或排名。</p>
+  <p>【事实】Google《Latest documentation updates》（2026-06-15"Clarifying guidance on llms.txt files"条目，2026-12-25 查阅）给出同样口径，并说明为其他系统维护该文件无妨。</p>
+
+  <h3>5. 百度与国内大模型会读取 llms.txt 吗？</h3>
+  <p>【事实】截至 2026-12-25 核查百度搜索资源平台公开文档，未查到支持或读取 llms.txt 的官方条款；抓取准入仍以 robots.txt 与《平台工具使用手册》为准。国内其他大模型厂商亦未查到将其列为搜索引用信号的公开承诺。</p>
+  <p>【观点】面向国内询盘的 B2B 官网不宜把它当作百度流量入口，应优先投入收录、落地页体验与算法合规，见<a href="/guides/baidu-algorithm-compliance-faq">《B2B 网站百度算法合规 FAQ》</a>。</p>
+
+  <h3>6. 为什么仍有大型平台发布 llms.txt？</h3>
+  <p>【事实】llmstxt.org v2.1 列举：OpenAI、Anthropic、Gemini 为各自开发者文档发布该文件，Mintlify、GitBook、Yoast SEO 可自动生成。Chrome 开发者文档《llms.txt》（Lighthouse 智能体浏览审计，2026-12-25 查阅）说明：取文件时服务器报错会标记问题，返回 404 记为"不适用"，因提供该文件目前可选。</p>
+  <p>【观点】这体现的是<strong>供给侧</strong>与开发工具生态采用：平台作为网站方给编程智能体提供入口，与其爬虫是否读取第三方文件是两件事。</p>
+
+  <h3>7. 第三方观测数据支持"提升 AI 引用"吗？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>观测方与样本</th><th>公开结果</th><th>口径与标注</th></tr></thead>
+      <tbody>
+        <tr><td>Ahrefs，137,210 域名，2026-05</td><td>约 97% 零请求；有请求者中约 19.5% 来自具名 AI 工具</td><td>【事实（第三方观测，转述）】样本偏技术站点</td></tr>
+        <tr><td>SE Ranking，约 30 万域名，2025 年底</td><td>部署率约 10%，模型未见与 AI 引用正相关</td><td>【事实（第三方观测，转述）】相关性非因果</td></tr>
+        <tr><td>Otterly.AI 日志，62,100 次 AI 爬虫访问</td><td>指向该文件 84 次，约 0.1%</td><td>【事实（第三方观测，转述）】单站日志</td></tr>
+        <tr><td>"配了就被主流大模型推荐"</td><td>常见服务商宣传语</td><td>【UGC / 待核验】无官方承诺</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】请求率整体偏低，且"被抓取"与"被引用"之间仍隔着重排、核验与事实一致性环节。标为【UGC / 待核验】的宣传语应与"包收录"话术同等对待。</p>
+
+  <h2>三、如果决定写，B2B 官网该怎么组织？</h2>
+  <h3>8. v2.1 规范要求的字段与顺序是什么？</h3>
+  <ol>
+    <li>可选字节顺序标记（BOM）。</li>
+    <li><strong>H1 标题</strong>：写项目或站点名称，规范中明确要求必须具备的部分。</li>
+    <li><strong>引用块</strong>：简短摘要，给出理解其余内容所需的关键信息。</li>
+    <li>可选独立行 <code>Base URL: https://.../</code>，设定相对链接解析基准。</li>
+    <li>零个或多个 Markdown 说明块（段落、列表、代码或 H3+ 小标题；H1、H2 保留）。</li>
+    <li>零个或多个 H2 分组，含可选简介与文件列表；每项须为 <code>[名称](URL)</code> 链接，可附冒号与备注。</li>
+  </ol>
+
+  <h3>9. 文件放在哪里，页面 Markdown 版怎么配合？</h3>
+  <p>【事实】v2.1 允许放在根目录 <code>/llms.txt</code> 或任意子路径（如 <code>/docs/llms.txt</code>），文件覆盖其路径下的网址，多个适用时取更具体者；GitHub Pages 项目站等只能控制路径的站点可借子路径参与。HTML 页面建议在同一 URL 提供干净 Markdown 版：追加 <code>.md</code>（<code>/docs/page.html.md</code>）或替换扩展名（<code>/docs/page.md</code>），无文件名时用 <code>index.md</code>。</p>
+  <p>【事实】发现方式推荐标准链接关系：HTML <code>&lt;link&gt;</code> 或 HTTP <code>Link:</code> 响应头中的 <code>rel="alternate" type="text/markdown"</code> 与 <code>rel="describedby"</code>。</p>
+
+  <h3>10. 一个最小可用的 B2B 示例长什么样？</h3>
+  <div class="def-box">
+    <p><code># 某某工业传动设备官网</code><br />
+    <code>&gt; 提供减速机、联轴器选型资料与安装维护手册，面向设备制造与集成商。</code><br /><br />
+    <code>Base URL: https://example.com/</code><br /><br />
+    <code>## 核心教程</code><br />
+    <code>- [选型参数说明](https://example.com/guides/spec.md): 型号、扭矩与工况口径</code><br />
+    <code>- [安装与维护 FAQ](https://example.com/guides/faq.md): 常见故障与质保范围</code><br /><br />
+    <code>## 联系与资质</code><br />
+    <code>- [企业资质](https://example.com/company/about.md)</code></p>
+  </div>
+  <p>【观点】链接应指向可核验且长期有效的地址；不要堆入全站 sitemap、登录页或过期目录，以免撑大上下文或导向 404。</p>
+
+  <h3>11. 五步落地流程怎么排？</h3>
+  <ol>
+    <li><strong>先问用途</strong>：确认是否有编程智能体、文档助手或智能体浏览场景会消费；若只面向百度询盘，优先级低于收录与内容质量。</li>
+    <li><strong>精选入口</strong>：挑出参数手册、FAQ、资质与联系方式等稳定页面，按 v2.1 顺序写成精简 Markdown。</li>
+    <li><strong>声明版本</strong>：为关键页面提供 Markdown 版，用 <code>rel="alternate"</code> 与 <code>rel="describedby"</code> 声明。</li>
+    <li><strong>排查错误</strong>：确认返回 200、无服务器错误；Lighthouse 对 404 记不适用，对取文件报错会提示。</li>
+    <li><strong>建立维护</strong>：页面迁移时同步更新链接，纳入内容核验清单，见<a href="/guides/content-freshness-methodology">《B2B 官网内容时效性与定期核验方法论》</a>。</li>
+  </ol>
+
+  <h2>四、它与 GEO、询盘转化是什么关系？</h2>
+  <h3>12. 为什么不能替代"事实单元"与可核验内容？</h3>
+  <p>【观点】Google 上述文档说明，其生成式 AI 功能根植于核心搜索排名与质量系统，依靠检索增强生成（RAG）与查询扇出（query fan-out）从索引中召回页面并展示支持性链接。页面能被检索、事实可核验才是基础，llms.txt 只是可选地图，见<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>。</p>
+
+  <h3>13. 与 robots.txt 放行策略怎么配合？</h3>
+  <p>【观点】先用 robots.txt 按用途区分检索类与训练类爬虫，再决定是否维护 llms.txt；前者管权限，后者管导航，不可替代，见<a href="/guides/robots-txt-training-vs-search-crawlers">《训练爬虫 vs 检索爬虫》</a>。</p>
+
+  <h3>14. 与结构化数据、FAQPage 怎么配合？</h3>
+  <p>【事实】Google 同一文档指出：生成式 AI 搜索不要求额外 schema.org 标记，但结构化数据仍值得作为整体 SEO 策略保留，以保持富媒体结果资格，且标记须与可见内容一致。FAQPage 富结果下线口径见<a href="/guides/faqpage-structured-data-faq">《B2B 官网 FAQPage 结构化数据 FAQ》</a>。</p>
+
+  <h2>五、三区分治与合规红线</h2>
+  <h3>15. 三区分治怎么落到 llms.txt 上？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>可查证的官方文档条款、规范版本与日志观测</td><td>Google 2026-06-15 澄清；v2.1 字段顺序；Lighthouse 404 记 N/A</td><td>标注来源与查阅日期</td></tr>
+        <tr><td>【观点】</td><td>基于站点结构与业务场景的实施建议</td><td>按用途决定投入顺序；精选入口、同步维护</td><td>写明依据，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>服务商自述、未公开口径或混淆供给与消费的说法</td><td>"主流大模型都读""配了就提升 AI 引用"</td><td>标明局限，不作决策依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>16. 哪些做法属于伪共识与黑帽红线？</h3>
+  <ol>
+    <li><strong>把发布说成消费承诺</strong>：以"某大厂也有 llms.txt"推导"其爬虫会读取"，制造伪共识。</li>
+    <li><strong>注入虚假主张</strong>：在文件或配套 Markdown 中塞入不存在的资质、伪造参数与虚构引用，属语料投毒类风险。</li>
+    <li><strong>批量造页与关键词堆砌</strong>：违背百度《百度搜索算法规范详解》（最新更新章节 2020-06-18，2026-12-25 查阅）对受益信息、标题作弊与点击作弊的控制口径。</li>
+    <li><strong>用文件掩盖权限问题</strong>：写了 llms.txt 并不能绕过 robots.txt 或索引限制。</li>
+    <li><strong>长期不维护导致死链</strong>：失效链接增加智能体核验成本。</li>
+  </ol>
+  <p>【观点】AI 辅助起草初稿时，应由内容团队核对原文、条款、数值与日期后发布并标识，不伪造署名，见<a href="/guides/eeat-for-b2b-websites">《E-E-A-T 是什么》</a>。</p>
+
+  <h2>六、小结</h2>
+  <p>llms.txt 是按需读取的 Markdown 导航提案，不是官方标准，也不是 Google 搜索或百度收录的加权开关。对 B2B 官网而言，它适合作为给智能体的低成本精选入口；把精力放在可抓取性、事实准确的内容、合规抓取与持续核验上，才是服务搜索可见性与询盘转化的基础。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、收录诊断、结构化数据及搜索合规实践；本文为公开资料梳理，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《Optimizing your website for generative AI features on Google Search》（原"AI features and your website"于 2026-12 合并，2026-06-15 增补 llms.txt 说明）；② Google 搜索中心《Latest documentation updates》（2026-06-15"Clarifying guidance on llms.txt files"条目）；③ llmstxt.org《The /llms.txt file, v2.1》（Jeremy Howard，初版 2024-09-03，date-modified 2026-11-28）及《Changes》；④ Chrome for Developers / Lighthouse《llms.txt》（智能体浏览审计）；⑤ 百度搜索资源平台《百度搜索算法规范详解》（最新更新章节 2020-06-18）；以上均按 2026-12-25 查阅口径标注。第三方日志与样本研究经行业文章转述，已在正文标明样本与局限。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队核对公开来源、条款、数值与日期后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
