@@ -174,5 +174,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "AI 搜索引用数据复盘：B2B 官网被生成式引擎引用后，点击与询盘去了哪里？",
+    "slug": "ai-citation-data-review",
+    "url": "https://chenjiyong-2026.github.io/guides/ai-citation-data-review",
+    "files": [
+      "src/pages/guides/ai-citation-data-review.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
