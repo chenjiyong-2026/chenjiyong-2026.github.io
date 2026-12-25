@@ -163,5 +163,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Hreflang 是什么：外贸 B2B 多语言官网的语言/地区标注与常见错误",
+    "slug": "what-is-hreflang",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-hreflang",
+    "files": [
+      "src/pages/guides/what-is-hreflang.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
