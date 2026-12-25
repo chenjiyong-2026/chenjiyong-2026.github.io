@@ -29,6 +29,8 @@
 - XML Sitemap 是什么: https://chenjiyong-2026.github.io/guides/what-is-xml-sitemap — 用 Google 与百度公开文档讲清 Sitemap 的定义、字段写法、单文件限额、提交入口与生效口径，附平台限制对照表、五步流程与合规红线
 - B2B 官网页面体验与加载速度 FAQ: https://chenjiyong-2026.github.io/guides/b2b-page-experience-faq — 用 Google 与百度公开文档回答首屏 1 秒、Core Web Vitals 阈值、移动适配与弹窗合规的 12 个疑问，附指标对照表、量化红线与五步排查
 
+- B2B 官网 llms.txt 与 AI 搜索可见性 FAQ: https://chenjiyong-2026.github.io/guides/llms-txt-ai-search-faq — 用 Google 搜索中心、llmstxt.org v2.1 与 Lighthouse 文档回答要不要写、怎么写、写了有没有用，附三方对照表与合规红线
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
