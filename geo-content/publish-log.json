@@ -152,5 +152,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "noindex vs robots.txt：B2B 官网不想被收录的页面该怎么处理？",
+    "slug": "noindex-vs-robots-txt",
+    "url": "https://chenjiyong-2026.github.io/guides/noindex-vs-robots-txt",
+    "files": [
+      "src/pages/guides/noindex-vs-robots-txt.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
