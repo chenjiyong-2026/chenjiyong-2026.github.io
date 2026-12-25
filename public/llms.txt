@@ -33,6 +33,8 @@
 
 - noindex vs robots.txt: https://chenjiyong-2026.github.io/guides/noindex-vs-robots-txt — 用 Google 与百度公开文档对照两种屏蔽方式的作用环节、生效前提与平台口径，附六维对照表、场景选型表与五步流程
 
+- Hreflang 是什么: https://chenjiyong-2026.github.io/guides/what-is-hreflang — 用 Google 搜索中心与百度搜索资源平台公开文档讲清 hreflang 定义、三种实现方式、回链与 canonical 规则、语言地区代码写法与百度侧边界，附五张对照表与五步流程
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about

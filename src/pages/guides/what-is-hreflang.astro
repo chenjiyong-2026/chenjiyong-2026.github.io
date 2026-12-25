@@ -1,0 +1,166 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'Hreflang 是什么：外贸 B2B 多语言官网的语言/地区标注与常见错误';
+const description = 'Hreflang 是什么？本文用 Google 搜索中心《将网页的本地化版本告知 Google》（2026-12-08 UTC 更新）与百度搜索资源平台公开文档，讲清 hreflang 的定义、三种实现方式、回链与 canonical 规则、语言与地区代码写法及百度侧口径边界，附五张对照表、五步落地流程与三区分治标注。';
+const date = '2026-12-26';
+
+const faq = [
+  { question: 'Hreflang 能提升搜索排名吗？', answer: '按 Google 搜索中心《将网页的本地化版本告知 Google》（最后更新 2026-12-08 UTC），HTML 标签、HTTP 标头与 Sitemap 三种方式等效，同时使用三种在搜索中没有收益，管理反而更难；该文档未把 hreflang 列为排名因素。它的作用是把同一内容的各语言/地区版本归组，帮助搜索结果指向与用户语言或地区匹配的版本。' },
+  { question: 'Hreflang 和 canonical 可以同时用吗？', answer: '可以，但要指向同一语言。Google《如何使用 rel="canonical" 及其他方法指定规范网址》建议：使用 hreflang 时，canonical 应指向同一语言的规范页面，同语言没有规范页时再指向最接近的替代语言；每个语言版本宜配自引用 canonical，不要把 en、de、es 等版本全部 canonical 到英文总页。带 hreflang 属性的 rel="canonical" 注释不用于规范化。' },
+  { question: '每个语言版本都必须写指向自己的 hreflang 吗？', answer: '是。Google 文档要求每个语言版本列出自身以及所有其他语言版本，且每个版本中的这组链接应完全相同。如果两个页面没有互相指向，相关标注会被忽略。若语言很多难以维护，可在部分页面省略部分语言，Google 仍会处理互相指向的配对，但新增语言页应优先与原主语言版本双向互链。' },
+  { question: 'Hreflang 写错会被惩罚吗？', answer: 'Google 文档把缺少返回链接、语言代码错误、地区代码错误列为常见错误，后果是标注可能被忽略或无法被正确解读；文档未提及因写错 hreflang 而受到处罚。修正后建议在搜索控制台请求重新抓取，并以页面源代码中的静态输出为准核对。' },
+  { question: '百度支持 hreflang 吗？', answer: '截至 2026-12-26，在百度搜索资源平台《搜索资源平台使用指南》《【重点干货】搜索资源平台工具解读》等公开文档列出的工具中，未见 hreflang 标注的支持条款；"百度不认 hreflang"等说法多来自第三方文章，未经百度官方确认。面向百度，实操上应依靠每语言独立 URL、可抓取的语言切换链接与各语言 Sitemap 提交。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="what-is-hreflang" {faq}>
+  <p>【定义】<strong>Hreflang</strong>，是写在网页 <code>&lt;link&gt;</code> 标签、HTTP 响应标头或 XML Sitemap 中的语言与地区标注，为外贸 B2B 与工业制造类多语言官网提供"同一页面的各语言/地区版本分别面向哪类用户"的对应关系。它只做版本归组与定向提示，不是排名加分项。</p>
+
+  <h2>一、Hreflang 是什么？它解决什么问题？</h2>
+  <h3>1. 定义与基本语法是什么？</h3>
+  <p>【事实】Google 搜索中心《将网页的本地化版本告知 Google》（最后更新 2026-12-08 UTC，2026-12-26 查阅）说明：hreflang 用于告知 Google 内容的各语言变体，让搜索理解这些网页是同一内容的本地化版本。写法是在 <code>&lt;head&gt;</code> 中为每个版本写 <code>&lt;link rel="alternate" hreflang="lang_code" href="完整网址" /&gt;</code>，各版本中的这组链接须完全相同，并含指向自身的一条。</p>
+  <div class="def-box">
+    <p><strong>【定义】hreflang</strong>：<code>rel="alternate"</code> 链接上的属性，值为语言代码加可选地区代码，声明该网址面向的语言/地区。</p>
+    <p><strong>【定义】返回链接</strong>：X 指向 Y 时，Y 也必须指回 X，否则标注会被忽略。</p>
+    <p><strong>【定义】x-default</strong>：浏览器语言与所有版本都不匹配时展示的兜底页，无需语言代码。</p>
+    <p><strong>【定义】ISO 639-1 / ISO 3166-1 Alpha 2</strong>：两字母语言代码（en、de）与国家/地区代码（GB、CH）标准。</p>
+  </div>
+
+  <h3>2. Hreflang 不做什么？有哪些常见误解？</h3>
+  <p>【事实】Google 说明：Google 不使用 hreflang 或 HTML <code>lang</code> 属性检测网页语言，而用算法判断；三种方式等效，同时使用没有搜索收益，管理更难。只有页面主内容仍未翻译时，本地化版本才被视为重复内容。</p>
+  <p>【观点】"加了 hreflang 就能提升排名""可代替翻译""能强制访客跳转"都不成立；它只是对应关系与定向提示。</p>
+
+  <h3>3. 哪些 B2B 站需要配置 hreflang？</h3>
+  <p>【事实】Google 列出三类场景：主内容为单一语言、只翻译了导航页脚等模板的页面；同一语言下面向不同地区的细微差异（如美国、英国、爱尔兰英文页）；内容被完整翻译成多种语言。单语言官网一般不需要。</p>
+
+  <h2>二、三种实现方式怎么选？</h2>
+  <h3>4. HTML 标签、HTTP 标头与 Sitemap 怎么对照？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>方式</th><th>写法要点</th><th>适用场景</th><th>维护要点</th></tr></thead>
+      <tbody>
+        <tr><td>HTML 标签</td><td>head 中每版本一组 <code>&lt;link rel="alternate" hreflang="…"&gt;</code>，含自身</td><td>中小型多语言官网</td><td>须在格式正确的 head 内，link 不混用 media 等属性</td></tr>
+        <tr><td>HTTP 标头</td><td><code>Link: &lt;url&gt;; rel="alternate"; hreflang="…"</code>，网址带尖括号</td><td>PDF 规格书、图纸等非 HTML 文件</td><td>每个版本返回的标头完全相同</td></tr>
+        <tr><td>XML Sitemap</td><td>声明 xmlns:xhtml，每个 url 下用 xhtml:link 列出全部版本</td><td>页面多、语言多的目录站</td><td>由程序集中生成，子元素不计入网址上限</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5. 为什么 Google 建议只选一种？</h3>
+  <p>【事实】Google 表示三种方法等效，任选一种即可；同时使用没有搜索收益。用 Sitemap 方式时须声明 <code>xmlns:xhtml="http://www.w3.org/1999/xhtml"</code>，每个 url 的子 <code>&lt;xhtml:link&gt;</code> 列出含自身的全部版本，子元素不计入网址限额。</p>
+  <p>【观点】常见分工：中小站用 HTML 标签，PDF 用 HTTP 标头，多语言页面多时用 Sitemap 集中生成；选定后各版本输出一致。</p>
+
+  <h2>三、回链与 canonical：哪些规则最容易出错？</h2>
+  <h3>6. 返回链接与自引用是什么？</h3>
+  <p>【事实】Google 要求每个语言版本列出自身及所有其他版本；两个页面没有互相指向，标注会被忽略。难以维护完整双向链接时可在部分页面省略部分语言，Google 仍处理互指配对，但新增语言页应优先与原主语言双向互链。备用网址须为含 http/https 的完整网址，不要求同域名。</p>
+
+  <h3>7. canonical 应该指向哪个版本？</h3>
+  <p>【事实】Google《如何使用 rel="canonical" 及其他方法指定规范网址》（2026-12-26 查阅）建议：使用 hreflang 时，canonical 应指向同一语言的规范页面，同语言没有时再指向最接近的替代语言；Google 也会优先把 hreflang 集群内的网址选为规范网址。带 hreflang、lang 属性的 rel="canonical" 注释不用于规范化。</p>
+  <p>【观点】把所有语言版本都 canonical 到英文总页，等于告诉 Google 其他版本是重复页，与 hreflang 信号冲突；归并方法见<a href="/guides/canonical-vs-301-redirect">《Canonical 标签 vs 301 重定向》</a>。</p>
+
+  <h3>8. 常见错误有哪些？怎么修正？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>常见错误</th><th>可能的后果</th><th>修正做法</th></tr></thead>
+      <tbody>
+        <tr><td>缺少返回链接</td><td>配对可能被忽略</td><td>用同一张网址表为每个版本输出同一组标签</td></tr>
+        <tr><td>写成 en-UK、jp 或只写 US</td><td>代码无效或地区被忽略</td><td>语言用 ISO 639-1、地区用 ISO 3166-1 Alpha 2，如 en-GB、ja</td></tr>
+        <tr><td>使用相对路径 /de/</td><td>网址无法正确解析</td><td>写含 https:// 的完整限定网址【观点】</td></tr>
+        <tr><td>canonical 指向其他语言</td><td>与 hreflang 信号冲突</td><td>指向自身或同语言规范页</td></tr>
+        <tr><td>目标为 301、404 或 noindex 页</td><td>标注难以发挥作用</td><td>目标页返回 200 且可索引【观点】</td></tr>
+        <tr><td>按 IP 或浏览器语言自动跳转</td><td>访客与爬虫可能看不到其他版本</td><td>提供可见的切换链接，并以 x-default 兜底</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>四、语言与地区代码怎么写？</h2>
+  <h3>9. 常用代码格式怎么对照？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>写法</th><th>含义</th><th>Google 是否支持</th></tr></thead>
+      <tbody>
+        <tr><td>en-GB</td><td>面向英国的英语</td><td>支持，地区代码按惯例大写</td></tr>
+        <tr><td>zh-Hans</td><td>简体中文（ISO 15924 文字代码）</td><td>支持，可与地区组合</td></tr>
+        <tr><td>en-UK</td><td>把英国误写为 UK</td><td>UK 为保留代码，地区部分被忽略</td></tr>
+        <tr><td>be</td><td>白俄罗斯语，并非比利时</td><td>不支持"只写地区"</td></tr>
+        <tr><td>US</td><td>只有地区、没有语言</td><td>不支持，语言不可省略</td></tr>
+        <tr><td>es-419</td><td>数字形式的区域代码</td><td>不支持</td></tr>
+        <tr><td>x-default</td><td>语言均不匹配时的兜底页</td><td>支持，无需语言代码</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】hreflang 值不区分大小写；仅支持 ISO 639-1 语言代码与 ISO 3166-1 Alpha 2 地区代码；不能用国家代码单独指定，be 是白俄罗斯语代码；EU、UN、UK 等保留代码会被忽略。文字系统可由地区推导，也可用 zh-Hant、zh-Hans 显式指定。Google 不依据子域名中的 en、de 等判断目标受众，须显式标注。</p>
+
+  <h3>10. x-default 该指向哪个页面？</h3>
+  <p>【事实】x-default 用于用户浏览器语言与任何版本都不匹配时的兜底，专为语言选择页设计，无需语言代码。同一语言服务多个地区（如 en-IE、en-CA、en-AU）时，Google 建议再提供一个不限地区的通用 en 页面。</p>
+
+  <h2>五、百度与 Google 的口径差异：B2B 站怎么分工？</h2>
+  <h3>11. 百度支持 hreflang 吗？</h3>
+  <p>【事实】截至 2026-12-26，百度搜索资源平台《搜索资源平台使用指南》《【重点干货】搜索资源平台工具解读》列出的搜索展现工具为站点属性（中文名、Logo、品牌展现、主体关联等）与站点子链，未见 hreflang 或语言/地区标注项；《百度搜索算法规范详解》（2020-06-18 更新章节）亦未涉及。</p>
+  <p>【UGC / 待核验】"百度不认 hreflang"等说法多见于第三方文章，未见百度官方文件确认或否认。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>口径项</th><th>Google 搜索中心</th><th>百度搜索资源平台</th></tr></thead>
+      <tbody>
+        <tr><td>hreflang</td><td>支持 HTML、HTTP 标头、Sitemap 三种方式</td><td>公开文档中未见说明</td></tr>
+        <tr><td>语言识别</td><td>算法判断，不用 hreflang 或 lang 属性检测</td><td>公开文档中未见说明；业内通常认为以页面语种为主【观点】</td></tr>
+        <tr><td>多语言站做法</td><td>每语言独立网址并配 hreflang，避免自动跳转</td><td>各语言页面可分别用普通收录、Sitemap 提交</td></tr>
+        <tr><td>站长工具</td><td>Search Console、网址检查</td><td>站点属性、普通收录、Robots、死链提交</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>12. 面向百度的多语言站该怎么做？</h3>
+  <p>【观点】Google 侧按本文规范配置 hreflang；百度侧重点放在可见的语言目录（/en/、/de/）、各语言独立的标题与正文、独立 Sitemap 并在搜索资源平台提交、可抓取的语言切换链接。不宜把 hreflang 当作百度收录的主要手段，也不建议按 IP 自动跳转；Sitemap 写法见<a href="/guides/what-is-xml-sitemap">《XML Sitemap 是什么》</a>。</p>
+
+  <h2>六、落地流程、自检与合规边界</h2>
+  <h3>13. 五步落地流程怎么排？</h3>
+  <ol>
+    <li><strong>建对照表</strong>：列出各页面在各语言下的完整网址，标明语言、地区与翻译状态。</li>
+    <li><strong>定方式</strong>：中小站用 HTML head，PDF 用 HTTP Link 标头，页面多时用 Sitemap。</li>
+    <li><strong>模板生成</strong>：由同一张表生成同一组标签，每版本含自身与全部互链版本，新增语言与原主语言双向互链。</li>
+    <li><strong>处理 canonical 与兜底</strong>：各版本 canonical 指向同语言规范页；选择页或首页配 x-default。</li>
+    <li><strong>上线验证</strong>：查看页面源代码（非控制台渲染后的 DOM）确认静态输出含标签，核对 Link 标头，按国家/语言查看 Search Console 数据。</li>
+  </ol>
+
+  <h3>14. 上线自检怎么做？</h3>
+  <ol>
+    <li><strong>代码</strong>：只出现 ISO 639-1 语言与 ISO 3166-1 Alpha 2 地区，无 en-UK、jp、单写地区。</li>
+    <li><strong>网址</strong>：均为含 https:// 的完整限定网址，目标返回 200 且可索引【观点】。</li>
+    <li><strong>闭环</strong>：X 指向 Y 时 Y 必指向 X；每页含自身；x-default 可达。</li>
+    <li><strong>一致</strong>：全站只保留一种方式；canonical 不跨语言；页面未被 robots.txt 或 noindex 拦截。</li>
+  </ol>
+
+  <h3>15. 三区分治与合规红线怎么标？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>可查证的官方文档条款</td><td>三种方式等效；返回链接缺失会被忽略；canonical 应指向同语言页</td><td>标来源、日期与文档版本</td></tr>
+        <tr><td>【观点】</td><td>基于场景的选型与排期建议</td><td>中小站用 HTML、PDF 用标头、大站用 Sitemap；百度侧以独立网址与 Sitemap 为主</td><td>写明依据，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>服务商自述或未公开口径</td><td>"百度不认 hreflang""配好 hreflang 询盘翻倍"</td><td>标明局限，不作依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】hreflang 只用于真实存在的翻译版本：不把未翻译页面成组标注，不批量生成机器翻译页刷多语言索引，不做关键词堆砌或伪共识；这与 Google 关于未翻译主内容才属重复的说明一致。百度《百度搜索算法规范详解》对低质采集、标题作弊有明确控制，参见<a href="/guides/baidu-algorithm-compliance-faq">《B2B 网站百度算法合规 FAQ》</a>。</p>
+  <p>【观点】AI 辅助翻译或生成标签代码时，应由熟悉目标语言的同事复核后发布并标识，不伪造署名，参见<a href="/guides/eeat-for-b2b-websites">《E-E-A-T 是什么》</a>。</p>
+
+  <h2>七、小结</h2>
+  <p>Hreflang 是版本归组与定向提示，不是排名手段：每版本列全自身与他语言版本、互相回链、canonical 指向同语言规范页、只选一种方式并全站一致；百度侧公开文档未见支持说明，应以独立网址、可抓取链接与 Sitemap 提交为主。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、外贸多语言站点架构与索引控制实践；本文为公开资料梳理，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《将网页的本地化版本告知 Google》（最后更新 2026-12-08 UTC，2026-12-26 查阅）；② Google 搜索中心《管理多区域和多语言网站》（2026-12-26 查阅口径）；③ Google 搜索中心《如何使用 rel="canonical" 及其他方法指定规范网址》（2026-12-26 查阅口径）；④ 百度搜索资源平台《搜索资源平台使用指南》《【重点干货】搜索资源平台工具解读》（按 2026-12-26 查阅口径）；⑤ 百度搜索资源平台《百度搜索算法规范详解》（最新更新章节 2020-06-18）。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队核对公开来源、条款、口径与日期后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
