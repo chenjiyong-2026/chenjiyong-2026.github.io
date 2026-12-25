@@ -1,0 +1,156 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'XML Sitemap 是什么：B2B 官网收录发现的机制、字段与提交规范';
+const description = 'XML Sitemap 是什么？本文用 Google 搜索中心与百度搜索资源平台公开文档讲清它的定义、字段写法、单文件限额、提交入口与生效口径，附平台限制对照表、字段对照表、五步落地流程与三区分治标注。';
+const date = '2026-12-25';
+
+const faq = [
+  { question: 'XML Sitemap 是什么，它和网站导航有什么区别？', answer: '据 Google 搜索中心《了解站点地图》（2026-12-25 查阅），站点地图是一种列出网站网页、视频或其他文件及其关系的文件，供搜索引擎更高效地抓取；导航链接面向用户点击与站内爬取，站点地图则是额外提供的地址清单。百度《平台工具使用手册·普通收录》（最新更新章节 2020-08-14）将其定义为网站上各网页的列表，用于帮助百度发现并了解网页，还可附带上次更新日期等信息。' },
+  { question: '把网址写进 XML Sitemap，百度和 Google 就一定会收录吗？', answer: '不会。百度《平台工具使用手册·普通收录》明确：对已提交的数据不保证一定会抓取及索引所有网址，是否收录与页面质量相关；Google 搜索中心《了解站点地图》同样说明，站点地图可帮助发现网址，但并不保证抓取全部内容并将其编入索引。若要从 Google 搜索中完全排除某个网页，应使用 noindex 而非从站点地图中删除。' },
+  { question: 'XML Sitemap 里 priority、changefreq、lastmod 该怎么写？', answer: 'Google 搜索中心《创建和提交站点地图》明确忽略 <priority> 与 <changefreq>；<lastmod> 只有在始终准确、可验证且采用 W3C 日期时间格式时才会被使用，并应反映上次重大修改。百度《平台工具使用手册·普通收录》的 XML 示例中列出 <loc>（必填，长度不超过 256 字节）、<lastmod>、<changefreq>、<priority>，并明确 priority 不会影响网页在搜索结果中的排名。' },
+  { question: '一个 XML Sitemap 文件最多能放多少网址和多大体积？', answer: '按 Google 搜索中心《创建和提交站点地图》，单个站点地图未压缩体积上限为 50 MB、网址上限为 50,000 个，超出须拆分并可创建站点地图索引文件提交。百度《平台工具使用手册·普通收录》规定单个 Sitemap 文件不得超过 5 万个网址且不超过 10 MB，站点支持提交的 sitemap 链接个数须小于 5 万个；百度搜索资源平台已不再支持索引型文件形式，历史提交的索引文件建议删除后重新提交。' },
+  { question: 'B2B 官网应该用 Sitemap、API 推送还是手动提交？', answer: '百度《平台工具使用手册·普通收录》说明：API 推送最为快速，建议站点当天新产出的链接立即推送；sitemap 是定期放置网址清单后提交，百度会周期性抓取检查，收录速度慢于 API 推送；手动提交适合不想通过程序提交的站点。Google 方面可通过 Search Console 的站点地图报告提交，或在 robots.txt 中加入 Sitemap 行声明路径。三者是配合关系，不是互相替代。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="what-is-xml-sitemap" {faq}>
+  <p>【定义】<strong>XML Sitemap（站点地图）</strong>，是一种用 UTF-8 编码列出网站规范网址及更新时间等元数据的 XML 文件，为工业制造、企业服务与批发采购网站提供可供搜索引擎核对的页面清单与发现入口。它不保证收录、不直接影响排名，主要价值在于让新页与深层页面被稳定发现，并与内链、Canonical 保持同一口径。</p>
+
+  <h2>一、XML Sitemap 是什么？它解决什么问题？</h2>
+  <h3>1. 站点地图的定义与边界是什么？</h3>
+  <p>【事实】Google 搜索中心《了解站点地图》（2026-12-25 查阅）定义：站点地图是一种提供网站网页、视频或其他文件信息及相互关系的文件，供搜索引擎更高效抓取。百度《平台工具使用手册·普通收录》（最新更新章节 2020-08-14，2026-12-25 查阅）定义：Sitemap 是网站上各网页的列表，有助于发现并了解网页，还可附带上次更新日期供 Spider 参考。</p>
+  <p>【观点】对 B2B 站而言，它是"可核验的地址目录"而非排名开关：清单解决"被发现"，收录仍取决于内容质量与站点结构。</p>
+  <div class="def-box">
+    <p><strong>【定义】XML Sitemap</strong>：遵循 Sitemap 协议、以 XML 语法组织网址清单的文件，常用扩展名为 <code>.xml</code>。</p>
+    <p><strong>【定义】站点地图索引</strong>：列出多个子站点地图地址的索引文件，Google 支持提交，百度已不再支持索引型文件形式。</p>
+    <p><strong>【定义】规范网址</strong>：一组相似页面中站长希望被优先索引的首选版本，见<a href="/guides/canonical-vs-301-redirect">《Canonical 标签 vs 301 重定向》</a>。</p>
+    <p><strong>【定义】lastmod</strong>：用于标注网址上次修改时间的可选字段；"发现"指爬虫获知网址存在，"编入索引"指页面可被搜索召回，两者并非同一件事。</p>
+  </div>
+
+  <h3>2. 哪些站需要它，哪些站可以不做？</h3>
+  <p>【事实】Google《了解站点地图》列出可能需要该文件的情形：网站规模较大、新站外链不多、含大量富媒体或新闻内容；也可能不需要：网页数不超过 500 个、内部已全面建立链接。</p>
+  <p>【观点】B2B 站产品型号页与方案页层级较深，批量上新时清单价值上升；数百页以内、内链清晰的小站可先做好导航再决定。</p>
+
+  <h2>二、文件怎么写才合规？核心字段有哪些？</h2>
+  <h3>3. 一个最小可用的 XML Sitemap 长什么样？</h3>
+  <p>【事实】Google《创建和提交站点地图》（2026-12-25 查阅）示例以 <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code> 开头，根元素为带 <code>xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"</code> 的 <code>&lt;urlset&gt;</code>，每条网址包在 <code>&lt;url&gt;</code> 中，仅含 <code>&lt;loc&gt;</code> 与 <code>&lt;lastmod&gt;</code>；文档强调"所有标记值都必须实体转义"。百度示例同样用 <code>&lt;urlset&gt;</code> 与 <code>&lt;url&gt;</code>，<code>&lt;loc&gt;</code> 必填。</p>
+
+  <h3>4. loc、lastmod、changefreq、priority 分别怎么用？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>字段</th><th>Google 口径</th><th>百度口径</th><th>B2B 落地建议</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;loc&gt;</code></td><td>完整绝对网址，Google 按列出地址抓取</td><td>必填，长度不超过 256 字节；建议完整网址、最好不含中文</td><td>只放规范网址，与 canonical 一致</td></tr>
+        <tr><td><code>&lt;lastmod&gt;</code></td><td>准确可验证且符合 W3C 格式时使用；含时间须带时区偏移</td><td>可选，指定链接最后更新时间</td><td>仅在内容重大修改时更新</td></tr>
+        <tr><td><code>&lt;changefreq&gt;</code></td><td>忽略</td><td>可选；抓取周期另按提交时填写的周期参考</td><td>可省略</td></tr>
+        <tr><td><code>&lt;priority&gt;</code></td><td>忽略</td><td>可选，取值 0.0–1.0；不影响搜索结果排名</td><td>可省略，不用于操纵排序</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Google 博客《站点地图 ping 端点即将停用》（2023-06 发布，2026-12-25 查阅）补充：<code>lastmod</code> 指"上次<strong>重大</strong>修改"，如主要文字、结构化数据或链接变动；若七年前变更却上报为昨天，平台最终不再信任该站更新时间。</p>
+
+  <h3>5. 单文件能放多少网址、多大体积？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>限制项</th><th>Google 搜索中心</th><th>百度搜索资源平台</th></tr></thead>
+      <tbody>
+        <tr><td>单文件网址数</td><td>50,000 个</td><td>不得超过 5 万个</td></tr>
+        <tr><td>单文件体积</td><td>50 MB（未压缩；gzip 仍按未压缩计）</td><td>不得超过 10 MB（10,485,760 字节）</td></tr>
+        <tr><td>编码与格式</td><td>UTF-8；支持 XML、RSS、mRSS、Atom 1.0、文本，无偏好</td><td>支持 txt 与 xml；文本用 UTF-8 或 GBK，每行一个网址</td></tr>
+        <tr><td>索引型文件</td><td>支持创建并提交站点地图索引</td><td>已不再支持，历史索引文件建议删除后重提</td></tr>
+        <tr><td>站点总量</td><td>可提交多个站点地图与索引</td><td>单站支持提交的 sitemap 链接数须小于 5 万个</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】上表数值分别出自 Google《创建和提交站点地图》与百度《平台工具使用手册·普通收录》（2026-12-25 查阅）。</p>
+
+  <h3>6. 网址写法有哪些常见坑？</h3>
+  <ol>
+    <li><strong>相对路径</strong>：Google 要求完全限定的绝对网址并会按列出地址抓取。</li>
+    <li><strong>混入非规范变体</strong>：HTTP、带 www、带跟踪参数等重复地址应择一，避免与 canonical 冲突。</li>
+    <li><strong>漏做 XML 转义</strong>：参数网址中的 <code>&amp;</code> 须转义，否则解析报错。</li>
+    <li><strong>直接写中文网址</strong>：百度因转码问题建议最好不要包含中文。</li>
+    <li><strong>放错目录且未声明</strong>：未通过 Search Console 提交时，文件只影响父级目录的子系，故建议置于根目录。</li>
+  </ol>
+
+  <h2>三、怎么提交给百度和 Google？多久能生效？</h2>
+  <h3>7. 三种提交入口怎么选？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>平台与方式</th><th>官方文档口径</th><th>适用场景</th></tr></thead>
+      <tbody>
+        <tr><td>百度 API 推送</td><td>最为快速；每次最多 2000 条，配额按站点资源质量动态评估</td><td>当天新页即时通知</td></tr>
+        <tr><td>百度 Sitemap 提交</td><td>定期提交，百度周期性抓取检查，收录速度慢于 API 推送</td><td>全站目录与存量核对</td></tr>
+        <tr><td>百度手动提交</td><td>不经程序的手工入口</td><td>少量页面补录</td></tr>
+        <tr><td>Google Search Console</td><td>站点地图报告中提交，可查看访问时间与处理错误；亦支持 API</td><td>需核查处理状态</td></tr>
+        <tr><td>Google robots.txt</td><td>加入 <code>Sitemap: https://example.com/sitemap.xml</code></td><td>自动发现，可跨站声明</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】百度提交步骤：制作文件置于网站目录 → 确认站点已验证归属 → 在 Sitemap 工具"添加新数据"选"URL 列表"并填抓取周期与文件地址 → 有新增链接时"更新所选"。Google 已弃用未经验证的 ping 端点（旧 REST 请求返回 404），仍可通过 robots.txt 与 Search Console 提交。</p>
+
+  <h3>8. 提交后多久会被处理？</h3>
+  <p>【事实】百度《平台工具使用手册·普通收录》说明：Sitemap 提交后一般在 1 小时内开始处理，支持 etag 会更频繁抓取；填写的抓取周期供 Spider 参考，仅页面内容变化不属更新范围，"Sitemap 工具不能解决页面更新问题"。Google 明确提交只是提示，无法保证下载或使用。</p>
+  <p>【观点】宜组合"新页 API 推送、全站 Sitemap 兜底、etag 与真实 lastmod 辅助发现"，并把处理反馈纳入周度核对。</p>
+
+  <h3>9. 五步落地流程怎么排？</h3>
+  <ol>
+    <li><strong>定口径</strong>：确定首选域名、协议与规范网址规则，清单只列可索引页面。</li>
+    <li><strong>生成文件</strong>：由 CMS 或构建流程自动生成并放根目录，UTF-8、绝对网址、真实 <code>lastmod</code>。</li>
+    <li><strong>核限额</strong>：按 Google 5 万条 / 50 MB、百度 5 万条 / 10 MB 及不支持索引型文件的规则拆分。</li>
+    <li><strong>声明与提交</strong>：robots.txt 加 Sitemap 行，分别向百度与 Google 提交，新页配合 API 推送。</li>
+    <li><strong>留痕复核</strong>：记录提交日期、文件地址与处理反馈，改版时同步增删。</li>
+  </ol>
+
+  <h2>四、XML Sitemap 与收录、排名、GEO 是什么关系？</h2>
+  <h3>10. 写进 Sitemap 就一定会被收录吗？</h3>
+  <p>【事实】百度明确对已提交数据"不保证一定会抓取及索引所有网址"，是否收录与页面质量相关；Google 亦不保证抓取并编入索引。从清单移除某网址不会阻止 Google 经其他链接抓取；要彻底排除应使用 <code>noindex</code>。</p>
+  <h3>11. priority 与网址位置会影响排名吗？</h3>
+  <p>【事实】百度明确回答"不会"：priority 仅表示相对站内其他网址的重要性，网址位置也不影响识别或使用；Google 忽略 <code>priority</code> 与 <code>changefreq</code>。</p>
+  <h3>12. 对 GEO 引用一致性有什么间接作用？</h3>
+  <p>【观点】生成式引擎核对"主张＋来源＋日期＋口径"依赖稳定地址。只含规范网址、更新时间真实的清单可减少重复版本引用，但不能替代正文事实标注，见<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>。</p>
+
+  <h2>五、三区分治与合规红线：哪些做法不能碰？</h2>
+  <h3>13. 三区分治怎么落到 Sitemap 工作上？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>可查证的官方文档条款与数值</td><td>Google 5 万条 / 50 MB；百度 1 小时内开始处理</td><td>标注来源与查阅日期</td></tr>
+        <tr><td>【观点】</td><td>基于站点结构的实施建议</td><td>新页 API 推送、全站 Sitemap 兜底</td><td>写明依据，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>服务商自述或未公开口径</td><td>"提交几天内必收录""引用率提升 X%"</td><td>标明局限，不作决策依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>14. 哪些做法属于黑帽或违规红线？</h3>
+  <ol>
+    <li><strong>批量造假页塞进清单</strong>：用自动生成页或伪共识内容影响模型输出，属语料投毒类风险。</li>
+    <li><strong>写入 noindex、404 或跳转中间页</strong>：一边禁止收录、一边请求发现，信号自相矛盾。</li>
+    <li><strong>伪造 lastmod 刷更新外观</strong>：违背 Google"准确且可验证"口径，见<a href="/guides/content-freshness-methodology">《B2B 官网内容时效性与定期核验方法论》</a>。</li>
+    <li><strong>用网址堆砌关键词或做桥页</strong>：百度《百度搜索算法规范详解》（最新更新章节 2020-06-18，2026-12-25 查阅）对标题作弊、受益信息不足与点击作弊有明确控制，见<a href="/guides/baidu-algorithm-compliance-faq">《B2B 网站百度算法合规 FAQ》</a>。</li>
+    <li><strong>无差别提交低质存量链接</strong>：百度说明重复、违规、低质资源会触发提交配额下调。</li>
+  </ol>
+  <h3>15. 与站内其他规范动作怎么配合？</h3>
+  <p>【观点】站点地图属发现层：应与 301/Canonical 指向同一首选地址，与 robots.txt 放行策略一致（见<a href="/guides/robots-txt-training-vs-search-crawlers">《训练爬虫 vs 检索爬虫》</a>），并与页面时间字段同口径。</p>
+  <h3>16. AI 辅助写作怎么标识？</h3>
+  <p>【观点】AI 辅助整理或起草初稿时，应由内容团队核对原文、数值与日期后发布并标识，不伪造署名，见<a href="/guides/eeat-for-b2b-websites">《E-E-A-T 是什么》</a>。</p>
+
+  <h2>六、小结</h2>
+  <p>XML Sitemap 是符合 Sitemap 协议的网址清单，价值在于帮助搜索引擎发现并核对规范地址，而非保证收录或提升排名。写好绝对路径与真实 <code>lastmod</code>、守住限额、按入口提交并留痕复核，再与内链、Canonical、robots.txt 保持一致，即可作为 B2B 官网稳定的发现层基础设施。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、收录诊断、结构化数据及搜索合规实践；本文为公开资料梳理，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《了解站点地图》；② Google 搜索中心《创建和提交站点地图》；①②按 2026-12-25 查阅口径标注；③ Google 搜索中心博客《站点地图 ping 端点即将停用》（2023-06 发布，Gary Illyes，2026-12-25 查阅）；④ 百度搜索资源平台《平台工具使用手册·普通收录》（最新更新章节 2020-08-14，2026-12-25 查阅）；⑤ 百度搜索资源平台《百度搜索算法规范详解》（最新更新章节 2020-06-18，2026-12-25 查阅）。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队核对公开来源、条款、数值与日期后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>

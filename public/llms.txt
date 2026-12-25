@@ -26,6 +26,7 @@
 
 - B2B 官网内容时效性与定期核验: https://chenjiyong-2026.github.io/guides/content-freshness-methodology — 按百度时间因子规范与 Google 更新系统讲清时效判定、页面类型字段与六步核验流程，附三区分治与合规红线
 - Canonical 标签 vs 301 重定向: https://chenjiyong-2026.github.io/guides/canonical-vs-301-redirect — 用 Google 与百度公开文档对照两种归一化方案的信号强度、内容前提与场景选型，附六维对照表、五步流程与合规红线
+- XML Sitemap 是什么: https://chenjiyong-2026.github.io/guides/what-is-xml-sitemap — 用 Google 与百度公开文档讲清 Sitemap 的定义、字段写法、单文件限额、提交入口与生效口径，附平台限制对照表、五步流程与合规红线
 
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
