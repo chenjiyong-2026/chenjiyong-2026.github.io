@@ -1,0 +1,147 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'noindex vs robots.txt：B2B 官网不想被收录的页面该怎么处理？';
+const description = 'noindex 与 robots.txt 该怎么选？本文用 Google 搜索中心与百度搜索资源平台公开文档对照两者的作用环节、生效前提、平台口径与误封风险，附六维对照表、场景选型表、五步落地流程与三区分治标注。';
+const date = '2026-12-26';
+
+const faq = [
+  { question: 'noindex 和 robots.txt 最核心的区别是什么？', answer: '按 Google 搜索中心《robots.txt 简介》与《使用 noindex 阻止搜索引擎编入索引》（2026-12-08 UTC 更新），robots.txt 在抓取前规定抓取工具可访问哪些网址，主要用于管理抓取流量；noindex 则是写在网页 <head> 的 meta 标记或 HTTP 响应标头，在抓取后阻止支持该规则的搜索引擎将内容编入索引。前者管"能不能抓"，后者管"抓了之后能不能进索引"，两者不能互相替代。' },
+  { question: '为什么不能同时用 robots.txt 屏蔽页面又加 noindex？', answer: 'Google 搜索中心明确提示：为让 noindex 生效，网页或资源不得被 robots.txt 屏蔽，且必须能被抓取工具访问；一旦被 robots.txt 拦住，抓取工具永远看不到 noindex 规则，页面仍可能因外链而出现在搜索结果中。正确做法是先用 robots.txt 放行该网址，部署 noindex 并确认生效后，再按需要调整抓取策略。' },
+  { question: '百度支持 noindex 吗？', answer: '百度搜索资源平台《网站建设》（发布日期 2019-09-18，2026-12-26 查阅）在"除 robots 外其它禁止百度收录的方法"中写明"目前百度仅支持 nofollow 和 noarchive"，未将 noindex 列入。按该公开文档口径，B2B 站面向百度的屏蔽收录应以 robots.txt、404/410 与死链提交为主；该文档年代较早，实际生效仍应以百度搜索资源平台工具反馈为准，不宜把 Google 对 noindex 的行为直接套用到百度。' },
+  { question: '产品 PDF、报价单或图纸等非 HTML 文件怎么阻止收录？', answer: 'Google 搜索中心说明，X-Robots-Tag 响应标头可用于 PDF、视频、图片等非 HTML 资源，例如返回 X-Robots-Tag: noindex；百度搜索资源平台《网站建设》则给出按文件格式或目录配置 Baiduspider 的 robots.txt 示例（如 Disallow: /*.pdf$），并强调大小写精确匹配。涉及客户报价等敏感资料时，应优先用密码保护，而不是依赖爬虫协议。' },
+  { question: '页面已经误封 robots.txt，或已经出现在搜索结果中，怎么补救？', answer: '先删除或修正错误的 Disallow，并在百度 Robots 工具中校验更新、用 Google 网址检查工具请求重新抓取。若要彻底退出搜索，应删除或更新内容、返回 404/410 或加密码保护；Google Search Console 的"移除"工具约 1 天内可移除结果，但请求有效期约 6 个月，须配合永久性措施；百度侧对确实失效的链接可使用死链提交工具，该工具不处理非 404 状态的链接。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="noindex-vs-robots-txt" {faq}>
+  <p>【定义】<strong>noindex 与 robots.txt</strong>，是控制搜索引擎可见性的两类指令，为工业制造、企业服务与批发采购网站提供"不进入搜索结果"与"不消耗抓取资源"的分层手段。noindex 在页面被抓取后阻止编入索引；robots.txt 在抓取前约定可访问路径，两者机制不同，不能互替。</p>
+
+  <h2>一、两者分别是什么？工作机制有什么不同？</h2>
+  <h3>1. noindex 是什么？它怎么阻止索引？</h3>
+  <p>【事实】Google 搜索中心《使用 noindex 阻止搜索引擎编入索引》（最后更新 2026-12-08 UTC，2026-12-26 查阅）定义：noindex 是含 <code>&lt;meta&gt;</code> 标记或 HTTP 响应标头的规则集，用于防止支持该规则的搜索引擎将内容编入索引；Googlebot 抓取识别后，不论是否有外链指向，都阻止其出现在搜索结果中。实现方式有两种：在 <code>&lt;head&gt;</code> 写 <code>&lt;meta name="robots" content="noindex"&gt;</code>，或返回 <code>X-Robots-Tag: noindex</code> 标头（适用 PDF、视频、图片等非 HTML 资源）。Google 不支持在 robots.txt 中指定 noindex 规则。</p>
+  <div class="def-box">
+    <p><strong>【定义】noindex</strong>：页面级或资源级的索引禁止指令，通过 meta 标记或 HTTP 响应标头下发。</p>
+    <p><strong>【定义】robots.txt</strong>：根目录纯文本文件，用 User-agent、Disallow、Allow 字段约定抓取工具访问范围。</p>
+    <p><strong>【定义】X-Robots-Tag</strong>：HTTP 响应标头形式的索引控制字段，适用于无法内嵌 meta 的文件（如 PDF）。</p>
+  </div>
+
+  <h3>2. robots.txt 管的是抓取，还是收录？</h3>
+  <p>【事实】Google 搜索中心《robots.txt 简介》（2026-12-26 查阅）说明：该文件规定抓取工具可访问哪些网址，主要用于避免过多请求，并非让网页从搜索结果中消失的机制。若其他网页链接到被屏蔽网址，Google 仍可能仅凭链接文字编入索引，但结果不含网页说明，内嵌的图片、视频、PDF 也被排除在抓取外。</p>
+  <p>【事实】百度《网站建设》（发布日期 2019-09-18，2026-12-26 查阅）说明：robots.txt 放根目录，Baiduspider 支持通配符 <code>*</code> 与 <code>$</code>，大小写精确匹配；并提醒"仅当您的网站包含不希望被搜索引擎收录的内容时，才需要使用 robots.txt 文件"。百度学院《禁止搜索引擎收录的方法》（未标注发布日期，按 2026-12-26 查阅口径）亦指出：被屏蔽网页若被外链指向，仍可能出现在结果中，但仅显示其他站点描述，不抓取建索引。</p>
+
+  <h3>3. 为什么"先用 robots.txt 屏蔽、再写 noindex"会失效？</h3>
+  <p>【事实】Google noindex 文档提示：为让 noindex 生效，网页或资源不得被 robots.txt 屏蔽，且必须能被抓取工具访问；否则抓取工具看不到该规则，页面可能仍显示在结果中。调试可用网址检查工具查看 Googlebot 收到的 HTML。</p>
+
+  <h2>二、noindex vs robots.txt：六维对照怎么读？</h2>
+  <h3>4. 两者的核心差异有哪些？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>noindex</th><th>robots.txt</th><th>对 B2B 站的意义</th></tr></thead>
+      <tbody>
+        <tr><td>作用环节</td><td>抓取之后控制索引</td><td>抓取之前约定访问</td><td>先判断"不要抓"还是"别展示"</td></tr>
+        <tr><td>实现方式</td><td>meta 或 X-Robots-Tag</td><td>根目录纯文本文件</td><td>无配置权限时可用 meta</td></tr>
+        <tr><td>生效前提</td><td>允许抓取工具访问该页</td><td>抓取工具遵守协议且路径匹配</td><td>同时屏蔽会让 noindex 失效</td></tr>
+        <tr><td>适用粒度</td><td>单页或单类资源</td><td>目录、路径前缀与文件格式</td><td>批量参数页用 robots 更省维护</td></tr>
+        <tr><td>外链影响</td><td>抓取后不编入索引</td><td>可能留"有网址无说明"裸链</td><td>已收录页不能只改 robots</td></tr>
+        <tr><td>误封风险</td><td>局限于带标记的页面</td><td>一条规则可影响整站</td><td>改完需用平台工具校验</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>5. 百度与 Google 的公开口径有什么差异？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>口径项</th><th>Google 搜索中心</th><th>百度搜索资源平台</th></tr></thead>
+      <tbody>
+        <tr><td>noindex</td><td>支持 meta 与 X-Robots-Tag，不支持写在 robots.txt 中</td><td>《网站建设》(2019-09-18) 列 Meta robots 仅支持 nofollow 与 noarchive</td></tr>
+        <tr><td>robots.txt</td><td>主要管理抓取流量；被屏蔽页仍可能以裸链出现</td><td>声明严格遵守；支持 <code>*</code>、<code>$</code>，大小写精确匹配</td></tr>
+        <tr><td>非 HTML 文件</td><td>X-Robots-Tag 覆盖 PDF、视频、图片</td><td>按格式或目录写 Baiduspider Disallow</td></tr>
+        <tr><td>快速移除与死链</td><td>"移除"工具约 1 天生效，有效期约 6 个月</td><td>死链提交推送 404 链接，推送死链将被屏蔽</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】百度《搜索资源平台工具解读》（按 2026-12-26 查阅口径）补充：Robots 工具支持 48k 内容检测、目录最长 250 个字符；死链提交工具要求 404 状态链接，非 404 不予处理。【观点】面向国内采购的 B2B 站，不宜把 Google 的 noindex 做法直接平移到百度，应分别按平台口径配置并以工具反馈复核。</p>
+  <h3>6. "robots.txt 能让网址从搜索结果消失"准确吗？</h3>
+  <p>【观点】不准确。robots.txt 管抓取权限，不是删除索引的开关；已收录页单改 robots.txt 往往留下"有网址、无说明"的裸链。Google《控管与 Google 搜索分享的信息》（最后更新 2026-12-04 UTC，2026-12-26 查阅）把"移除内容""密码保护""noindex""robots.txt 禁止检索"列为不同方法。</p>
+
+  <h2>三、B2B 官网哪些页面该用哪种方案？</h2>
+  <h3>7. 常见页面怎么分批选型？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>页面类型</th><th>建议做法</th><th>主要依据</th><th>常见误用</th></tr></thead>
+      <tbody>
+        <tr><td>站内搜索页、询盘成功页</td><td>百度用 robots.txt 屏蔽路径；Google 放行抓取并加 noindex</td><td>Google noindex 文档、百度《网站建设》</td><td>两边同时屏蔽致 noindex 失效</td></tr>
+        <tr><td>参数排序与低质筛选页</td><td>robots.txt 屏蔽动态参数，保留静态筛选入口</td><td>百度《网站建设》"蜘蛛黑洞"章节</td><td>整站 <code>Disallow: /</code></td></tr>
+        <tr><td>产品 PDF、报价单、图纸</td><td>Google 用 X-Robots-Tag；百度按格式或目录配 robots</td><td>Google noindex 文档、百度 robots 说明</td><td>以为 PDF 内嵌 meta 即可</td></tr>
+        <tr><td>客户资料、内部报价后台</td><td>密码保护或移除内容</td><td>Google 控管文档</td><td>仅靠 robots.txt 保护隐私</td></tr>
+        <tr><td>已下线或失效产品页</td><td>返回 404/410 并用百度死链提交；仍可访问则 301</td><td>百度死链提交说明、Google 移除文档</td><td>返回 200 的软 404 页面</td></tr>
+        <tr><td>测试站、预发布环境</td><td>密码保护优先，避免误改主站根目录文件</td><td>Google 控管文档、百度 Robots 提示</td><td>复制主站 robots.txt 全量封禁</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】屏蔽前应区分"有检索价值的静态筛选"与"只换排序参数的结果页"，避免把带询盘入口的有效页面挡在搜索外；归并重复地址参见<a href="/guides/canonical-vs-301-redirect">《Canonical 标签 vs 301 重定向》</a>。</p>
+
+  <h3>8. 已误封 robots.txt、或页面已被收录了怎么办？</h3>
+  <ol>
+    <li><strong>先止损</strong>：修正错误 Disallow，在百度 Robots 工具校验；Google 用网址检查工具请求重新抓取。</li>
+    <li><strong>确定目标</strong>：彻底退出搜索需删除或更新内容、返回 404/410 或加密码保护，不把 robots.txt 当作删除工具。</li>
+    <li><strong>Google 快速移除</strong>："移除"工具约 1 天内生效，但有效期约 6 个月，须配合永久性措施（Google《从 Google 搜索结果中移除您的网站信息》，2026-12-26 查阅）。</li>
+    <li><strong>百度侧清理</strong>：对失效链接用死链提交工具，非 404 状态链接不予处理（《搜索资源平台使用指南》，按 2026-12-26 查阅口径）。</li>
+    <li><strong>留痕复核</strong>：记录改动时间与复核人，按周观察索引量与询盘入口。</li>
+  </ol>
+
+  <h2>四、怎么落地实施并验证是否生效？</h2>
+  <h3>9. 五步落地流程怎么排？</h3>
+  <ol>
+    <li><strong>盘点清单</strong>：导出 URL，标出站内搜索、参数页、成功页、非 HTML 文件与测试环境，区分"不应被抓取"与"不应被索引"。</li>
+    <li><strong>按平台定策略</strong>：列出百度与 Google 公开口径，对同一页面分别确定 robots.txt 与 noindex 组合。</li>
+    <li><strong>先放行再标记</strong>：Google 侧用 noindex 的页面，先确保 robots.txt 放行，再部署 meta 或 X-Robots-Tag。</li>
+    <li><strong>分层配置</strong>：目录与文件类型用 robots.txt 批量管理，单页与敏感内容用标头、密码保护或删除处理。</li>
+    <li><strong>灰度与留痕</strong>：先在小目录验证再全量推进，保存规则版本。</li>
+  </ol>
+  <h3>10. 上线后怎么核对是否生效？</h3>
+  <ol>
+    <li><strong>查响应头与源码</strong>：确认 <code>&lt;head&gt;</code> 有静态 noindex 标记，或响应头含 <code>X-Robots-Tag: noindex</code>，且未被 robots.txt 屏蔽。</li>
+    <li><strong>查 Google 视图</strong>：用网址检查工具查看 Googlebot 收到的 HTML，并在"网页索引编制"报告核对 noindex 统计。</li>
+    <li><strong>查百度工具</strong>：用抓取诊断与 Robots 工具核对生效状态，注意目录大小写与路径前缀精确匹配。</li>
+    <li><strong>抽查结果与日志</strong>：用 <code>site:</code> 与品牌词抽查裸链，并从服务器日志确认抓取路径。</li>
+  </ol>
+
+  <h2>五、GEO 与合规红线：哪些边界不能碰？</h2>
+  <h3>11. 可见性控制为什么会影响 GEO 引用一致性？</h3>
+  <p>【观点】生成式引擎依赖可核查的"主张＋来源＋日期＋口径"事实单元。若同一产品页在 Google 可索引、在百度被屏蔽，或结果只剩外链描述，引用来源易分散。建议把"哪些页面可被引用、以哪个地址为准"写进内容台账，与<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>配合。此为运营判断，非平台规则。</p>
+  <h3>12. 三区分治怎么落实到选型判断？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>可查证的官方文档条款</td><td>Google 不支持在 robots.txt 写 noindex；百度 Meta robots 口径</td><td>标来源、日期与文档版本</td></tr>
+        <tr><td>【观点】</td><td>基于场景的选型与排期建议</td><td>百度侧以 robots 与死链提交为主、先放行再标记</td><td>写明依据，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>服务商自述或未公开口径</td><td>"加一行标签即可全平台不收录""屏蔽后收录必增"</td><td>标明局限，不作依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>13. 哪些做法属于合规红线？</h3>
+  <p>【事实】百度《百度搜索算法规范详解》（最新更新章节 2020-06-18，2026-12-26 查阅）对标题作弊、受益信息不足与点击作弊有明确控制，见<a href="/guides/baidu-algorithm-compliance-faq">《B2B 网站百度算法合规 FAQ》</a>；百度《网站建设》（2019-09-18）亦明确垃圾网页不可能依靠 noarchive 逃避判罚。</p>
+  <p>【观点】不应把 robots.txt 当作隐藏低质页面或规避审核的工具；GEO 场景还应避开语料投毒（批量造假页影响模型输出）、伪共识与关键词堆砌。</p>
+  <h3>14. AI 辅助写作怎么标识？</h3>
+  <p>【观点】AI 辅助整理资料或起草初稿时，应由内容团队核对原文、条款与日期后发布并标识，不伪造署名，见<a href="/guides/eeat-for-b2b-websites">《E-E-A-T 是什么》</a>。</p>
+
+  <h2>六、小结</h2>
+  <p>先分清禁止抓取与禁止索引：robots.txt 管抓取流量，noindex 在抓取后阻止索引（百度公开文档口径未将其列入支持的 Meta robots 指令）；敏感内容用密码保护或删除，已收录页面配合移除工具与死链提交，避免混用造成裸链残留。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、抓取与索引控制、搜索合规实践；本文为公开资料梳理，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《robots.txt 简介》（2026-12-26 查阅口径）；② Google 搜索中心《使用 noindex 阻止搜索引擎编入索引》（最后更新 2026-12-08 UTC，2026-12-26 查阅）；③ Google 搜索中心《控管与 Google 搜索分享的信息》（最后更新 2026-12-04 UTC，2026-12-26 查阅）；④ Google 搜索中心《从 Google 搜索结果中移除您的网站信息》（2026-12-26 查阅口径）；⑤ 百度搜索资源平台《网站建设》（发布日期 2019-09-18，2026-12-26 查阅）；⑥ 百度搜索资源平台《搜索资源平台使用指南》《搜索资源平台工具解读》《平台工具使用手册》robots 与死链章节（按 2026-12-26 查阅口径）；⑦ 百度学院《禁止搜索引擎收录的方法》（页面未标注发布日期，按 2026-12-26 查阅口径）；⑧ 百度搜索资源平台《百度搜索算法规范详解》（最新更新章节 2020-06-18）。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队核对公开来源、条款、口径与日期后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
