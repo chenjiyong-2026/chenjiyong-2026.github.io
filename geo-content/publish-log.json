@@ -262,5 +262,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Title 标签 vs H1 标题：B2B 官网标题体系怎么分工，才能兼顾百度规范与 AI 摘引？",
+    "slug": "title-tag-vs-h1",
+    "url": "https://chenjiyong-2026.github.io/guides/title-tag-vs-h1",
+    "files": [
+      "src/pages/guides/title-tag-vs-h1.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
