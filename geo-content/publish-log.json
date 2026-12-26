@@ -273,5 +273,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "抓取预算是什么：B2B 官网 Googlebot 与 Baiduspider 的抓取频次、日志分析与优化边界",
+    "slug": "what-is-crawl-budget",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-crawl-budget",
+    "files": [
+      "src/pages/guides/what-is-crawl-budget.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
