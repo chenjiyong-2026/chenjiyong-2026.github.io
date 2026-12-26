@@ -51,6 +51,8 @@
 
 - 抓取预算是什么: https://chenjiyong-2026.github.io/guides/what-is-crawl-budget — 用 Google 与百度公开文档讲清抓取预算定义、容量上限与抓取需求、Googlebot 与 Baiduspider 的频次与诊断口径、抓取浪费与六步治理流程，附五张对照表与三区分治标注
 
+- B2B 官网自然流量下降诊断 FAQ: https://chenjiyong-2026.github.io/guides/organic-traffic-drop-faq — 用 Google 与百度公开文档回答收录、排名、点击与询盘掉了先查什么，附四张对照表、七步排查流程与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
