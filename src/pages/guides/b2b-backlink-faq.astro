@@ -1,0 +1,186 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网外链与友情链接 FAQ：换链、软文链接、nofollow 的 16 个合规问答';
+const description = '用 Google 搜索中心《链接垃圾政策》《限定出站链接》、百度搜索资源平台《百度搜索引擎工作原理》《网站建设》《百度搜索算法规范详解》与《互联网广告管理办法》公开文档，回答 B2B 官网换友链、买外链、付费软文、nofollow 与 AI 搜索可见性的 16 个常见疑问，附五张对照表、五步合规流程与七项自查清单。';
+const date = '2026-12-26';
+
+const faq = [
+  { question: '交换友情链接会被百度或 Google 惩罚吗？', answer: '少量主题相关、有真实推荐价值的友链本身不违规。Google 把“过度交换链接（你链我、我链你）或专为交叉链接建立伙伴页”列为链接垃圾；百度绿萝算法 1.0 打击超链中介、出卖链接与购买链接的站点，2.0 延伸到推广性软文。做法上只与相关站点少量互换，不参与链轮和批量互链，付费位置改用 rel="sponsored" 或 nofollow 并标明“广告”。' },
+  { question: '付费软文带链接怎么写才合规？', answer: 'Google 把广告、赞助与操纵排名分开：广告或赞助链接用 rel="sponsored" 或 rel="nofollow" 限定即可；但付费文章带有传递排名权重的链接，或客座帖、新闻稿使用优化锚文本，属于链接垃圾。百度绿萝算法 2.0 会过滤软文外链，并对发布站与受益站作降评、屏蔽等处理。《互联网广告管理办法》第九条还要求互联网广告具有可识别性。确有品牌传播需求，应显著标明“广告”并做链接限定。' },
+  { question: 'nofollow、sponsored、ugc 三个属性有什么区别？', answer: 'sponsored 用于广告、赞助与其他报酬协议产生的链接；ugc 用于评论、论坛帖等用户生成内容中的链接；nofollow 用于其他不想让 Google 关联或传递排名信用的链接，多个值可组合，如 rel="ugc nofollow"。Google 自 2019-09 起把三者都当作排名提示，自 2020-03-01 起 nofollow 对抓取与索引也只是提示。百度《网站建设》（2019-09-18）写明目前仅支持 nofollow 和 noarchive。' },
+  { question: 'B2B 网站每个月要做多少条外链、锚文本怎么分布？', answer: 'Google 与百度均未公开外链数量或锚文本比例阈值。百度《百度搜索引擎工作原理》（2019-03-04 更新章节）称对超链的依赖程度降低，但锚文本仍辅助判断相关性，要求与目标页内容相符；Google 把论坛评论、签名、付费文章中刻意优化的锚文本列为链接垃圾示例。实操以相关性和来源可信度为先，品牌名与自然描述为主，不购买按条计费的外链套餐。' },
+  { question: '发现有垃圾外链指向自己，应该怎么处理？', answer: '先判断是历史购买、群发留下的，还是网站被黑后植入的隐藏链接，后者要同时修补程序与服务器。Google 侧可在 Search Console“链接”报告导出最新链接逐条核对，该报告为抽样数据、不标注 nofollow；百度侧可按官方《网站建设》文档提示评估“拒绝外链工具”，注意其拒绝需求不可撤销、清理可能长达数周。付费合作立即改为 sponsored 或 nofollow，并按数周周期观察引荐数据。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="b2b-backlink-faq" {faq}>
+  <p>【定义】外链建设是以其他网站指向本站的链接，为搜索引擎提供发现入口与推荐信号的站外优化工作；友情链接是双方自愿互挂的交换形式，为工业制造、企业服务与批发采购类 B2B 官网提供可核查的信任补充，须避开买卖链接、软文外链与过度交换。</p>
+
+  <h2>一、外链、友情链接与 nofollow 分别是什么？</h2>
+  <h3>1. 五个术语怎么定义？</h3>
+  <div class="def-box">
+    <p><strong>【定义】外链（Backlink）</strong>：其他网站指向本站的链接，Google 称 backlink，百度称外链或超链。</p>
+    <p><strong>【定义】友情链接</strong>：网站间自愿互挂的链接，常放友链页或页脚。</p>
+    <p><strong>【定义】锚文本</strong>：链接中可点击的文字，用于提示目标页主题。</p>
+    <p><strong>【定义】rel 属性</strong>：&lt;a&gt; 标签中说明链接性质的属性值，如 sponsored、ugc、nofollow。</p>
+    <p><strong>【定义】超链作弊</strong>：百度对买卖、软文、群发外链等操纵排序行为的统称。</p>
+  </div>
+
+  <h3>2. 2026 年了，外链还值得做吗？</h3>
+  <p>【事实】百度《百度搜索引擎工作原理》（最新更新章节 2019-03-04）：对超链的依赖降低，但超链仍吸引蜘蛛抓取并辅助判断相关性；作弊链接会被过滤并影响受益站。</p>
+  <p>【事实】Google《适用于 Google 网页搜索的垃圾内容政策》（2026-12-26 查阅）仍打击买卖链接、过度交换、自动建链与优化锚文本的付费软文。</p>
+  <p>【观点】外链价值已从数量投票转向可信推荐。</p>
+
+  <h2>二、Google 如何界定链接垃圾与付费链接？</h2>
+  <h3>3. Google 列了哪几类链接垃圾？</h3>
+  <p>【事实】Google 链接垃圾政策（2026-12-26 查阅）列出的典型行为：</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>类型</th><th>官方要点</th><th>B2B 常见表现</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>买卖链接</td><td>付费或实物换链</td><td>外链套餐</td><td>停止</td></tr>
+        <tr><td>过度交换</td><td>你链我、我链你</td><td>批量友链、链轮</td><td>只留少量相关友链</td></tr>
+        <tr><td>自动建链</td><td>程序或服务生成</td><td>群发、站群</td><td>停止清理</td></tr>
+        <tr><td>软文、客座帖、新闻稿</td><td>付费且传权重或优化锚文本</td><td>付费软文带链接</td><td>标“广告”加 sponsored</td></tr>
+        <tr><td>模板、页脚分发</td><td>多站页脚或模板分发</td><td>模板自带外链</td><td>移除</td></tr>
+        <tr><td>低质目录、评论签名</td><td>目录、书签、签名优化链接</td><td>目录套餐、论坛签名</td><td>不做</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. 付费链接与赞助链接一定违规吗？</h3>
+  <p>【事实】Google 该政策页与《限定出站链接》（2026-12-26 查阅）：买卖链接用于广告、赞助不违规，但须以 rel="sponsored" 或 rel="nofollow" 限定；广告或付费用 sponsored，用户内容用 ugc，其他用 nofollow；付费文章传递排名权重，或软文、客座帖、新闻稿使用优化锚文本，属链接垃圾。</p>
+
+  <h3>5. sponsored、ugc、nofollow 怎么选？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>属性</th><th>适用场景</th><th>Google 的处理</th><th>写法示例</th></tr></thead>
+      <tbody>
+        <tr><td>sponsored</td><td>广告、赞助、付费合作</td><td>排名提示，付费链接优先</td><td>&lt;a rel="sponsored"&gt;</td></tr>
+        <tr><td>ugc</td><td>评论、论坛等用户内容</td><td>排名提示</td><td>&lt;a rel="ugc nofollow"&gt;</td></tr>
+        <tr><td>nofollow</td><td>其他不希望关联的链接</td><td>排名与抓取索引提示（2020-03-01 起）</td><td>&lt;a rel="nofollow"&gt;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Google 博客《Evolving "nofollow"》（2019-09）：三值均为排名提示；nofollow 不能阻止索引，应改用 noindex 或 robots.txt，见<a href="/guides/noindex-vs-robots-txt">《noindex vs robots.txt》</a>；站内链接不用 rel，以 robots.txt 的 disallow 处理。</p>
+
+  <h2>三、百度绿萝算法与官方文档对外链提了哪些要求？</h2>
+  <h3>6. 绿萝算法 1.0 与 2.0 分别打击什么？</h3>
+  <p>【事实】百度《【官方解读】百度算法大盘点》《百度搜索引擎工作原理》：绿萝 1.0（2013-02-19）打击超链中介、出卖与购买链接站；绿萝 2.0（2013-07-01）打击推广性软文，交易平台屏蔽，发布站降评、子域屏蔽或清出新闻源，受益站软文外链被过滤，量多则降评或屏蔽。</p>
+
+  <h3>7. 百度对广告链接、异常外链与拒绝工具怎么说？</h3>
+  <p>【事实】百度《网站建设》（发布 2019-09-18）：广告类链接用 nofollow；不购买链接或求助中介；定期检查站点出链，防被黑帽添加；拒绝外链工具不可撤销、清理可能长达数周；重点排查垃圾站群与不相关低质站点群链接。</p>
+
+  <h3>8. 百度对 B2B 软文与目录交易还规定什么？</h3>
+  <p>【事实】百度《搜索算法规范详解》（最新更新章节 2020-06-18）：细雨算法 2.0（2019-11）整治 B2B 软文、收益信息等低质问题；蓝天算法（2016-11）打击新闻类站点售卖软文与目录。</p>
+  <p>【观点】“软文包收录”若付费带关键词链接，在 Google 属链接垃圾高风险，在百度落入上述算法范围；确有需求应按广告发布并限定链接。</p>
+
+  <h2>四、B2B 官网常见外链场景，哪些能做、哪些要停？</h2>
+  <h3>9. 八种场景怎么对照？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>场景</th><th>常见做法</th><th>平台口径</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>同行友链</td><td>相关站点少量互换</td><td>非过度交换合规；同主题更友好</td><td>可做，定期复核</td></tr>
+        <tr><td>批量友链、链轮</td><td>数十站互链</td><td>Google 过度交换；绿萝 1.0</td><td>不做，逐步清理</td></tr>
+        <tr><td>购买外链、目录套餐</td><td>按月付费</td><td>买卖链接；绿萝 1.0</td><td>不做</td></tr>
+        <tr><td>付费软文带链接</td><td>文章嵌锚文本</td><td>Google 软文垃圾；绿萝 2.0</td><td>改标“广告”加 sponsored</td></tr>
+        <tr><td>付费赞助、广告位</td><td>展会、协会赞助</td><td>属广告或赞助</td><td>标“广告”加 sponsored</td></tr>
+        <tr><td>客户案例、供应商</td><td>经同意的致谢</td><td>正常编辑推荐</td><td>可做，真实可查</td></tr>
+        <tr><td>评论、论坛签名</td><td>回帖带网址</td><td>Google 评论链接属垃圾</td><td>用 ugc nofollow</td></tr>
+        <tr><td>站群、群发、蜘蛛池</td><td>批量导链</td><td>Google 自动建链；百度垃圾站群</td><td>停止清理</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】《互联网广告管理办法》（2023-05-01 施行）第九条：互联网广告应具可识别性；通过知识介绍、体验分享、消费测评等推销并附加购物链接的，应显著标明“广告”。</p>
+
+  <h2>五、B2B 站的外链与友链该怎么做？</h2>
+  <h3>10. 五步合规流程怎么排？</h3>
+  <ol>
+    <li><strong>盘家底</strong>：用 Search Console 链接报告查被链页面、站点与文字并导出。</li>
+    <li><strong>划红线</strong>：不买排名链接、不群发、不碰链轮站群；付费合作按广告处理，加 rel="sponsored" 并标“广告”。</li>
+    <li><strong>选来源</strong>：优先行业协会、展会主办方、客户与供应商官网。</li>
+    <li><strong>控锚文本</strong>：品牌名、自然描述为主，少量精准词，不集中购买。</li>
+    <li><strong>月度复核</strong>：查新增引荐域名、异常锚文本与失效链接。</li>
+  </ol>
+
+  <h3>11. 友情链接怎么换才合规？</h3>
+  <ol>
+    <li>只与相关、可访问的同行或上下游换链，不与站群、采集站互链。</li>
+    <li>放独立友链页或有限页脚，换前查对方收录、更新、是否被黑或藏链，换后每月抽查。</li>
+    <li>对方收费即转广告合作并加 sponsored 或 nofollow；被黑或内容变差即下线。</li>
+  </ol>
+  <p>【观点】官方未设友链数量阈值，但若页面只为交叉链接，Google 视为过度交换；标准是对访客有无推荐价值。</p>
+  <p>【事实】在锚文本与数量上，百度《移动搜索建站优化白皮书》要求锚文本与所链页面相符；Google 将评论签名、付费软文中的优化锚文本列为垃圾示例。【观点】两家均未公开条数与锚文本比例阈值，套餐数字不可靠。</p>
+  <p>【UGC / 待核验】有服务商称“每月 XX 条外链，保证首页”，无来源审计，不作依据。</p>
+
+  <h2>六、外链价值与 AI 搜索可见性怎么量？</h2>
+  <h3>12. 外链效果用哪些指标衡量？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>指标</th><th>口径</th><th>数据来源</th><th>注意事项</th></tr></thead>
+      <tbody>
+        <tr><td>引荐流量</td><td>其他域名的访问</td><td>网站分析</td><td>排除站群与广告点击</td></tr>
+        <tr><td>引荐询盘</td><td>引荐询盘数与转化率</td><td>CRM、表单后台</td><td>记录来源页</td></tr>
+        <tr><td>链接质量</td><td>独立域名数、相关性</td><td>Search Console 链接报告</td><td>抽样，最多 1,000 行，不标 nofollow</td></tr>
+        <tr><td>品牌搜索</td><td>品牌词搜索量</td><td>搜索平台、网站分析</td><td>受展会与投放影响</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】别把外链条数当 KPI；季度看趋势，月度看异常。</p>
+
+  <h3>13. 外链能提高生成式 AI 的引用概率吗？</h3>
+  <p>【事实】Google《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-12-26 查阅）：AI 功能基于核心排名与质量系统，经检索增强生成与查询扇出从索引取用内容；寻求不真实提及并不如想象中有用。</p>
+  <p>【观点】外链对 AI 引用是间接作用，有助发现与交叉验证；Google 未承诺外链数量带来引用。见<a href="/guides/ai-citation-data-review">《AI 搜索引用数据复盘》</a>与<a href="/guides/topic-cluster-methodology">《主题集群方法论》</a>。</p>
+
+  <h3>14. 三区分治怎么标？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>官方文档或研究</td><td>Google 链接垃圾清单、绿萝 2.0</td><td>标来源与查阅日期</td></tr>
+        <tr><td>【观点】</td><td>基于文档的建议</td><td>五步流程、友链自查</td><td>写明假设，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>未核实第三方说法</td><td>“每月 XX 条保证首页”</td><td>标明局限，不作依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>七、发布与每月复核前要核对什么？</h2>
+  <h3>15. 七项清单逐条核对什么？</h3>
+  <ol>
+    <li>无购买排名链接、群发外链、站群或链轮。</li>
+    <li>付费广告、赞助、软文链接已加 sponsored 或 nofollow 并标“广告”。</li>
+    <li>友链相关、可访问、数量有限，集中独立页或限定页脚。</li>
+    <li>评论与论坛链接使用 rel="ugc nofollow"。</li>
+    <li>Search Console 与网站分析引荐来源一致，无异常尖峰。</li>
+    <li>站内无被黑页面与隐藏链接，补丁已更新。</li>
+    <li>按引荐询盘、品牌搜索季度复盘，不按条数汇报。</li>
+  </ol>
+
+  <h3>16. 发现垃圾外链或被黑怎么办？</h3>
+  <ol>
+    <li>排查来源：历史购买群发还是被黑植入，并检查服务器与补丁。</li>
+    <li>清理站内被植入链接与页面，死链按流程提交。</li>
+    <li>Google 侧用 Search Console 导出最新链接核对；百度侧按文档评估拒绝外链工具（不可撤销、清理或需数周）。</li>
+    <li>付费合作改 sponsored 或 nofollow，按数周周期观察并记台账。</li>
+  </ol>
+
+  <h2>八、小结：B2B 外链的合规边界在哪里？</h2>
+  <p>【观点】两家平台要求可概括为三句话：真实推荐可以做，付费合作要标明，批量操纵不要碰。对工业制造、企业服务与批发采购官网，外链应让采购方在协会、展会、客户案例与媒体署名中反复看到同一品牌，而非购买首页关键词链接。先清历史包袱，再谈增长。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容运营与询盘数据分析；本文为公开文档梳理与方法建议，不构成法律意见或对任何平台判定、站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《适用于 Google 网页搜索的垃圾内容政策》链接垃圾一节（2026-12-26 查阅）；② Google 搜索中心《限定出站链接》（2026-12-26 查阅）；③ Google 搜索中心博客《Evolving "nofollow" – new ways to identify the nature of links》（2019-09）；④ Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-12-26 查阅）；⑤ Google Search Console 帮助《链接报告》（2026-12-26 查阅）；⑥ 百度搜索资源平台《百度搜索引擎工作原理》（最新更新章节 2019-03-04）；⑦ 百度搜索资源平台《【官方解读】百度算法大盘点》（2013-07-01 上线绿萝 2.0，2026-12-26 查阅）；⑧ 百度搜索资源平台《网站建设》（发布 2019-09-18）；⑨ 百度搜索资源平台《百度搜索算法规范详解》（最新更新章节 2020-06-18）；⑩ 百度搜索资源平台《百度移动搜索建站优化白皮书》（2026-12-26 查阅）；⑪ 市场监管总局《互联网广告管理办法》（2023-02-25 公布，2023-05-01 施行）第九条。文中未注明出处的行业说法均属【观点】，第三方服务商数字均标为【UGC / 待核验】。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
