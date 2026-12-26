@@ -284,5 +284,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "B2B 官网自然流量下降诊断 FAQ：收录、排名、点击与询盘掉了，先查哪 16 个问题？",
+    "slug": "organic-traffic-drop-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/organic-traffic-drop-faq",
+    "files": [
+      "src/pages/guides/organic-traffic-drop-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
