@@ -218,5 +218,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "白帽 SEO 是什么：B2B 官网可持续获客的手法边界、灰帽对照与自查清单",
+    "slug": "what-is-white-hat-seo",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-white-hat-seo",
+    "files": [
+      "src/pages/guides/what-is-white-hat-seo.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
