@@ -1,0 +1,140 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'Title 标签 vs H1 标题：B2B 官网标题体系怎么分工，才能兼顾百度规范与 AI 摘引？';
+const description = '用百度搜索资源平台《百度搜索网页标题规范》《百度搜索基础信息设置规范》与 Google 搜索中心《影响搜索结果中的标题链接》《SEO 入门指南》等公开文档，对照 Title 标签与 H1 标题的位置、可见性、平台口径与合规红线，附五张对照表、五步分工流程与三区分治标注。';
+const date = '2026-12-26';
+
+const faq = [
+  { question: 'Title 标签和 H1 标题哪个更重要？', answer: '两者作用不同，不是替代关系。Title 标签写在 HTML <head> 中，是百度与 Google 生成搜索结果标题的重要输入；H1 是页面正文可见的主标题，帮助访客和搜索引擎确认页面主旨。Google《影响搜索结果中的标题链接》还把主要视觉标题与 h1 列为标题链接来源之一。B2B 官网应让两者表意一致、各司其职。' },
+  { question: '百度要求 Title 标签和页面内标题完全一致吗？', answer: '百度搜索资源平台《百度搜索基础信息设置规范》（更新于 2022-06-16）在内页标准要求“页面标题应与正文内容的真实标题保持一致”，首页则要求源码中标题、落地页实际标题与备案填写的网站名称保持一致；据此应让 <title> 与正文 H1 表达同一主题，而不是写成两套互不相干的话。' },
+  { question: '一个页面可以写多个 H1 吗？', answer: 'Google《搜索引擎优化 (SEO) 入门指南》明确：按语义顺序排列标题对屏幕阅读器很友好，但从 Google 搜索角度看顺序无关紧要，特定网页也不存在所谓理想标题数量，并提醒“如果觉得太多，可能就真的太多”。百度公开文档未见限制 H1 个数的硬性规定；从可读性与 AI 摘引出发，建议以一个显眼的主 H1 表达页面主旨，其余层级用 H2/H3。' },
+  { question: '百度对 Title 长度和格式有哪些明确口径？', answer: '《百度搜索网页标题规范》（2018-11-14）提出“核心词+修饰词”格式，修饰词建议不多于 3 个，常见页面类型各有建议写法，并禁止标题虚假、重复与关键词堆砌；《百度移动搜索优化指南 2.0》提到标题最好不超过 17 个中文汉字，否则在搜索结果中可能折行，超过 24 个会被截断。这些是公开建议与展示经验，不是收录承诺。' },
+  { question: '给页面加标题需要专门面向 AI 搜索做一套吗？', answer: 'Google 搜索中心《Optimizing your website for generative AI features on Google Search》（2026-12-26 查阅）表示，生成式 AI 功能沿用基础 SEO 与技术结构，强调独特、有帮助、事实准确且及时更新的内容，并明确无需专门切块、特殊 schema 或 llms.txt。把 Title 与 H1 写清、写准并保持一致，比造一套“AI 专用标题”更符合公开口径。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="title-tag-vs-h1" {faq}>
+  <p>【定义】Title 标签是写在 HTML <code>&lt;head&gt;</code> 中的页面元数据，H1 标题是正文可见的一级主标题；二者共同说明网页主题，却分处不同解析位置，为工业制造、企业服务与批发采购类 B2B 官网分别承担“搜索结果展现输入”与“访客及生成式引擎识别主标题”的职责，不能互相替代，也不应各说各话。</p>
+
+  <h2>一、Title 标签与 H1 标题的核心区别是什么？</h2>
+  <h3>1. 六个维度怎么对照？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>Title 标签（tag title）</th><th>H1 标题（real title 常见载体）</th><th>对 B2B 官网的意义</th></tr></thead>
+      <tbody>
+        <tr><td>代码位置</td><td><code>&lt;head&gt;&lt;title&gt;</code></td><td><code>&lt;body&gt;</code> 可见标题</td><td>元数据区 vs 正文区</td></tr>
+        <tr><td>访客可见性</td><td>仅显示在浏览器标签页</td><td>直接显示在页面首屏</td><td>H1 承担第一眼理解</td></tr>
+        <tr><td>主要作用</td><td>搜索结果标题输入</td><td>标明主旨与层级起点</td><td>分别管“结果页”“落地页”</td></tr>
+        <tr><td>百度口径</td><td>核心词+修饰词≤3；禁虚假堆砌</td><td>内页标题应与正文真实标题一致</td><td>主题一致，写法各有规范</td></tr>
+        <tr><td>Google 口径</td><td>每页 <code>&lt;title&gt;</code> 简明独有</td><td>主要视觉标题应显眼，如首个可见 h1</td><td>题文不符可能被改写</td></tr>
+        <tr><td>典型错误</td><td>全站套模板、罗列型号词</td><td>首屏无主标题，仅用图片</td><td>影响理解与合规判断</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2. 哪些术语需要先定义？</h3>
+  <div class="def-box">
+    <p><strong>【定义】Title 标签（tag title）</strong>：HTML 文档 <code>&lt;head&gt;</code> 中的 <code>&lt;title&gt;</code> 元素文本，也用于浏览器标签页与书签名称。</p>
+    <p><strong>【定义】H1</strong>：HTML 一级标题元素，通常承载页面正文可见的主标题；H2、H3 依次表示更低层级的小节。</p>
+    <p><strong>【定义】标题链接（title link）</strong>：Google 结果中可点击的标题，由系统多来源自动生成，非照搬 <code>&lt;title&gt;</code>。</p>
+    <p><strong>【定义】real title / page title</strong>：百度指南中的区分——real title 指正文真实标题，page title 指顶部标题组件（常为网站名），与 tag title 不可混同。</p>
+  </div>
+
+  <h3>3. 为什么不能只选一个？</h3>
+  <p>【事实】Google 搜索中心《影响搜索结果中的标题链接》（2026-12-26 查阅）列出标题链接来源：<code>&lt;title&gt;</code>、主要视觉标题、h1 等标题元素、<code>og:title</code>、显眼大字、正文与锚文本、外部锚文本及 <code>WebSite</code> 结构化数据；并建议把主要标题放在页面首个可见 <code>&lt;h1&gt;</code> 中，视觉上明显区别于其他文字。</p>
+  <p>【观点】结果页先读 Title，落地页与摘引先读 H1；B2B 采购链路长，访客据此判断相关性并核对型号参数，两者需协同设计而非二选一。</p>
+
+  <h2>二、百度怎样判定标题是否合规？</h2>
+  <h3>4. 《百度搜索网页标题规范》有哪些明文要求？</h3>
+  <p>【事实】百度《百度搜索网页标题规范》（2018-11-14，2026-12-26 查阅）与《百度搜索算法规范详解》（更新于 2020-06-18）写明：每页应有独立标题，准确概括内容、简明不堆砌；优质标题为“核心词+修饰词”，修饰词建议不多于 3 个；禁止虚假（如非官方站自称官网）、关键词大量重复与语义相近词堆砌。清风算法（2017-09）针对标题作弊，不合规站点可能被限制搜索展现。</p>
+  <p>【事实】同文档建议四类格式：首页“站点名-首页/官网/slogan”；列表页“列表/频道名-上级频道（可省）-站点名”；主题聚合页“主题-属性 1-属性 2-站点名”；内容页“内容标题-列表/频道名（可省）-站点名”，站点名作修饰词放末尾、内容标题重复不超过 3 次；间隔符统一改为“-”，建议删除 emoji。</p>
+
+  <h3>5. 内页 Title 与正文标题为什么要对齐？</h3>
+  <p>【事实】百度《百度搜索基础信息设置规范》（更新于 2022-06-16）：首页源码标题、落地页实际标题需与备案网站名称一致；内页标题应与正文真实标题一致；摘要约 50 字，避免广告营销信息与乱码；重要内容尽量用文字呈现，不建议仅用图片。</p>
+  <p>【事实】百度标题改写机制（同上规范）会把过度堆砌的首页标题改写为站点名或公司名，对表意模糊页面则提取正文关键信息补充标题。《百度搜索问答内容质量标准》（2026-12-26 查阅）要求标题字段与 headline、落地页标题、文章主题表意一致。</p>
+  <p>【观点】若产品页 <code>&lt;title&gt;</code> 写“挖掘机配件”、正文 H1 却是“欢迎咨询”，既有题文不符风险，也损失首屏信息效率；对齐主题是底线动作。</p>
+
+  <h3>6. 移动端还有哪些长度经验值？</h3>
+  <p>【事实】百度《百度移动搜索优化指南 2.0》（2026-12-26 查阅）建议移动站标题不罗列关键词，最好不超过 17 个中文汉字（否则可能折行），超过 24 个会被截断；重要内容靠左放。这是展示建议，非收录或排名保证。</p>
+
+  <h2>三、Google 怎样生成标题链接？</h2>
+  <h3>7. Title 一定会被原样采用吗？</h3>
+  <p>【事实】Google Search Central Blog《More information on how Google generates titles for web page results》（2021-09，Danny Sullivan）披露：新系统约 87%（此前约 80%）采用 HTML <code>&lt;title&gt;</code>；遇半空标题（模板缺主体）、过时标题（正文年份已更而 <code>&lt;title&gt;</code> 未改）、错误标题时会改用页面其他文字。</p>
+  <p>【事实】Google《影响搜索结果中的标题链接》要求 <code>&lt;title&gt;</code> 简明、独有、准确，避免笼统词与堆词；无硬性长度限制，但按设备宽度截短，易变价格不宜写入。</p>
+
+  <h3>8. 标题数量与层级顺序是排名因素吗？</h3>
+  <p>【事实】Google《搜索引擎优化 (SEO) 入门指南》（2026-12-26 查阅）写明：语义顺序对屏幕阅读器友好，但从 Google 搜索角度看顺序无关紧要；特定网页也不存在所谓理想标题数量，如果认为数量太多，很可能就太多。同文档明确不使用 keywords 元标记，关键词堆砌违反垃圾政策，内容长度、标题数量与 E-E-A-T 均非具体排名因素。</p>
+  <p>【观点】不必迷信“一页只能有一个 H1”或字数公式；可控的是主题单一集中、层级清晰、元数据与正文互相印证。</p>
+
+  <h2>四、GEO 与 AI 摘引：标题该怎么分工？</h2>
+  <h3>9. 生成式引擎对标题有什么要求？</h3>
+  <p>【事实】Google 搜索中心《Optimizing your website for generative AI features on Google Search》（2026-12-26 查阅）指出，生成式 AI 功能沿用基础 SEO 与清晰技术结构，长期更重要的是独特、有帮助且事实准确并及时更新的内容；明确无需新建特殊标记文件、无需切块、无需重写成“AI 专用语”、无需额外 schema.org 标记。GEO（生成式引擎优化）即围绕可理解、可核验的事实表达，提升内容被正确理解与引用的可能性。</p>
+  <p>【观点】摘引场景中，H1 界定“本页讲什么”，H2/H3 问句界定“本段回答什么”，与 Title 形成三层呼应，比在标题里塞长尾词更利于准确引用。延伸阅读：<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>与<a href="/guides/baidu-seo-vs-google-seo">《百度 SEO vs Google SEO》</a>。</p>
+
+  <h3>10. 不同页面类型的 Title 与 H1 怎么写？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>页面类型</th><th>Title 标签写法</th><th>H1 写法</th><th>B2B 示例</th></tr></thead>
+      <tbody>
+        <tr><td>首页</td><td>品牌名-官网/核心服务，修饰词≤3</td><td>品牌名＋业务定位</td><td>示例机械-工业齿轮箱制造商官网</td></tr>
+        <tr><td>产品页</td><td>产品/型号-站点名，不堆同义词</td><td>产品全名与关键规格</td><td>斜齿轮减速机 X 系列-示例机械</td></tr>
+        <tr><td>教程/案例</td><td>内容标题-频道名（可省）-站点名</td><td>与 Title 同义的问句或陈述句</td><td>Title 标签 vs H1 标题：怎么分工？</td></tr>
+        <tr><td>FAQ 页</td><td>核心问题-站点名，不拼多问题</td><td>单一主题问句</td><td>减速机选型常见疑问有哪些？</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】表中示例为写法示范，不代表特定站点实际排名表现；落地时以自身真实产品名、资质与页面内容为准。</p>
+
+  <h3>11. “标题公式包收录”类宣传能信吗？</h3>
+  <p>【UGC / 待核验】服务商宣称套标题模板可“包百度收录”“提升 AI 引用率数十个百分点”。百度普通收录不承诺收录全部提交网址，Google 公开文档亦无标题公式与收录、引用率的对应承诺；此类数字缺少可复现口径，不宜作决策依据。</p>
+
+  <h2>五、B2B 官网标题体系怎么落地？</h2>
+  <h3>12. 五步分工流程怎么排？</h3>
+  <ol>
+    <li><strong>定意图</strong>：区分首页、产品页、教程页与 FAQ 页，一页一个主主题。</li>
+    <li><strong>写 Title</strong>：按百度“核心词+修饰词（不多于 3 个）”起草，重要信息靠前；留意移动端 17/24 字经验值，去掉 emoji 与堆砌词。</li>
+    <li><strong>写 H1</strong>：用可见文字表达同一主题，置于首屏显眼处；H2/H3 按语义层级承接长尾问句。</li>
+    <li><strong>核一致</strong>：检查 <code>&lt;title&gt;</code>、H1、<code>og:title</code> 与正文是否同义；首页核对备案网站名称，并同步更新年份与型号。</li>
+    <li><strong>看展现迭代</strong>：用百度索引量与抓取诊断、Google Search Console 效果报告观察改写或截短，逐页微调而非全站套模板。</li>
+  </ol>
+
+  <h3>13. 上线前需要核对哪几项？</h3>
+  <ul>
+    <li>站不同页 <code>&lt;title&gt;</code> 是否各不相同，且无全站默认标题。</li>
+    <li>核心词前置、修饰词不超建议范围，无虚假“官网”表述。</li>
+    <li>正文有显眼 H1，且与 <code>&lt;title&gt;</code> 同义。</li>
+    <li>摘要约 50 字、清晰、不含广告营销信息。</li>
+    <li>年份、价格、型号变动时元数据与正文同步更新。</li>
+  </ul>
+
+  <h3>14. 三区分治怎么标注？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>搜索引擎官方文档或公开博客</td><td>“核心词+修饰词不多于 3 个”、87% 采用 title、无理想标题数量</td><td>标注来源与日期，按原文口径引用</td></tr>
+        <tr><td>【观点】</td><td>基于公开口径的方法建议</td><td>五步流程、四类页面 Title/H1 分工表</td><td>写明假设，不承诺收录或排名</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>未核实的第三方宣传数字</td><td>“标题公式包收录”“引用率提升数十个百分点”</td><td>标明局限，不作决策依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>六、小结：Title 与 H1 各管什么？</h2>
+  <p>【观点】Title 标签负责在搜索结果里“说清这一页是什么”，H1 负责在正文里“确认这一页讲什么”，表意一致、分层写作。百度重格式与真实一致，Google 多来源生成标题并建议突出主 H1，生成式引擎更看重事实准确与结构清晰。先对齐标题体系，再谈询盘转化，比堆长尾词更稳妥。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容运营与询盘数据分析；本文为公开文档梳理与方法建议，不构成法律意见或对任何平台判定、站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① 百度搜索资源平台《百度搜索网页标题规范》（2018-11-14，2026-12-26 查阅）；② 百度搜索资源平台《百度搜索算法规范详解》（最新更新章节 2020-06-18，含清风算法 2017-09 与标题改写机制）；③ 百度搜索资源平台《百度搜索基础信息设置规范》（最新更新章节 2022-06-16）；④ 百度搜索资源平台《百度移动搜索优化指南 2.0》（2026-12-26 查阅）；⑤ 百度搜索资源平台《百度搜索问答内容质量标准》（2026-12-26 查阅）；⑥ 百度搜索资源平台《百度智能小程序搜索优化指南（基础版）》（tag title / real title / page title 区分，2026-12-26 查阅）；⑦ Google 搜索中心《影响搜索结果中的标题链接》（2026-12-26 查阅）；⑧ Google《搜索引擎优化 (SEO) 入门指南》（2026-12-26 查阅）；⑨ Google Search Central Blog《More information on how Google generates titles for web page results》（2021-09，Danny Sullivan，经 Google for Developers 中文页面核对）；⑩ Google 搜索中心《Optimizing your website for generative AI features on Google Search》（2026-12-26 查阅）。文中未注明出处的行业说法均属【观点】，第三方服务商数字与承诺均标为【UGC / 待核验】。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>

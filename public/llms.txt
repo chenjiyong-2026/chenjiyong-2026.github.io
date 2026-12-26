@@ -47,6 +47,8 @@
 
 - B2B 官网询盘表单与转化追踪 FAQ: https://chenjiyong-2026.github.io/guides/b2b-inquiry-form-tracking-faq — 用百度与 Google 公开文档及《个人信息保护法》回答字段设计、埋点口径、AI 搜索归因与隐私合规的 14 个疑问，附五张对照表与五步自查
 
+- Title 标签 vs H1 标题：B2B 官网标题体系怎么分工，才能兼顾百度规范与 AI 摘引？: https://chenjiyong-2026.github.io/guides/title-tag-vs-h1 — 用百度与 Google 公开文档对照 Title 标签与 H1 标题的位置、可见性、平台口径与合规红线，附五张对照表、五步分工流程与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
