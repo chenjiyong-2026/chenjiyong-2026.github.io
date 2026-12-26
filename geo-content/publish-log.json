@@ -185,5 +185,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "B2B 官网主题集群方法论：支柱页、集群页与内链怎么搭，才能同时服务搜索与生成式引擎？",
+    "slug": "topic-cluster-methodology",
+    "url": "https://chenjiyong-2026.github.io/guides/topic-cluster-methodology",
+    "files": [
+      "src/pages/guides/topic-cluster-methodology.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
