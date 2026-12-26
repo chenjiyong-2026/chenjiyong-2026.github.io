@@ -207,5 +207,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "百度 SEO vs Google SEO：B2B 官网收录、标题与合规的 14 个差异对照",
+    "slug": "baidu-seo-vs-google-seo",
+    "url": "https://chenjiyong-2026.github.io/guides/baidu-seo-vs-google-seo",
+    "files": [
+      "src/pages/guides/baidu-seo-vs-google-seo.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
