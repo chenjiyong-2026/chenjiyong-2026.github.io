@@ -251,5 +251,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "B2B 官网询盘表单与转化追踪 FAQ：字段设计、归因口径与隐私合规的 14 个疑问",
+    "slug": "b2b-inquiry-form-tracking-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-inquiry-form-tracking-faq",
+    "files": [
+      "src/pages/guides/b2b-inquiry-form-tracking-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
