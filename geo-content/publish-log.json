@@ -295,5 +295,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "响应式设计 vs 独立移动站：B2B 官网移动适配怎么选，百度与 Google 的规则有何不同？",
+    "slug": "responsive-vs-separate-mobile-site",
+    "url": "https://chenjiyong-2026.github.io/guides/responsive-vs-separate-mobile-site",
+    "files": [
+      "src/pages/guides/responsive-vs-separate-mobile-site.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
