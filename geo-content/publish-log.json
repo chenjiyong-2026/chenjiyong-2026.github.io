@@ -196,5 +196,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "B2B 官网外链与友情链接 FAQ：换链、软文链接、nofollow 的 16 个合规问答",
+    "slug": "b2b-backlink-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-backlink-faq",
+    "files": [
+      "src/pages/guides/b2b-backlink-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
