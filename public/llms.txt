@@ -37,6 +37,7 @@
 - AI 搜索引用数据复盘: https://chenjiyong-2026.github.io/guides/ai-citation-data-review — 用 Pew、Ahrefs、Gartner 与 Google 官方数据拆解 AI 摘要的引用、点击与询盘口径，附敏感性测算表、五步复盘流程与三区分治标注
 - B2B 官网主题集群方法论: https://chenjiyong-2026.github.io/guides/topic-cluster-methodology — 用 Google 与百度公开文档讲清支柱页、集群页与内链锚文本怎么搭，附六张对照表、五步流程与七项自查清单
 - B2B 官网外链与友情链接 FAQ: https://chenjiyong-2026.github.io/guides/b2b-backlink-faq — 用 Google 与百度公开文档回答换友链、买外链、付费软文与 nofollow 的 16 个疑问，附五张对照表、五步合规流程与七项自查清单
+- 百度 SEO vs Google SEO: https://chenjiyong-2026.github.io/guides/baidu-seo-vs-google-seo — 用 Google 与百度公开文档对照两种 SEO 在收录提交、标题摘要、算法合规、AI 搜索与双市场落地的 14 个差异，附五张对照表、五步双引擎流程与三区分治标注
 
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据

@@ -1,0 +1,170 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = '百度 SEO vs Google SEO：B2B 官网收录、标题与合规的 14 个差异对照';
+const description = '用 Google 搜索中心与百度搜索资源平台公开文档，逐项对照百度 SEO 与 Google SEO 在收录提交、标题摘要、算法合规、AI 搜索与双市场落地上的 14 个差异，附五张对照表、场景选型表、五步双引擎流程与三区分治标注。';
+const date = '2026-12-26';
+
+const faq = [
+  { question: '百度 SEO 和 Google SEO 可以共用一套 TDK 吗？', answer: '不建议。百度《百度搜索网页标题规范》要求标题采用“核心词+修饰词”，修饰词建议不多于 3 个，并对堆砌标题有改写机制；Google 的标题链接由系统参考 title、页面主标题、h1、锚文本等多来源自动生成，描述也会从正文提取。两边的标题与描述应按各自规范分别写。' },
+  { question: 'B2B 官网在百度提交普通收录后多久能收录？', answer: '百度公开文档不承诺提交即收录，普通收录只能缩短爬虫发现链接的时间；普通收录含 API 推送、Sitemap 与手动提交三种方式，Sitemap 由百度周期性抓取检查，且与搜索排名没有关系。提交后应结合索引量与抓取诊断观察，而不是按固定天数判断。' },
+  { question: 'Google 还会参考 keywords 元标记吗？', answer: '不会。Google《搜索引擎优化 (SEO) 入门指南》明确 Google 搜索不使用 keywords 元标记；description 元标记有时用于生成摘要，但不是排名因素。与其堆关键词，不如把标题、可见正文和事实写清。' },
+  { question: 'B2B 站要不要为 AI 搜索单独做一套页面或结构化数据？', answer: 'Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》说明无需额外优化技巧或特殊 schema，也没有要求专门的 llms.txt；百度公开文档未见面向生成式 AI 搜索的独立提交接口或权重公式。把已有页面写成可拆分、可溯源的事实单元更实际。' },
+  { question: '外贸 B2B 官网只做 Google SEO 可以吗？', answer: '若客户不来自中国大陆，主攻 Google 合理：用 Search Console 验证站点、提交 Sitemap、按标题链接规范写页面即可。若同时服务国内采购方，应同步配置百度搜索资源平台站点验证与普通收录，并按百度标题、摘要与时间因子规范单独适配，两边数据口径分开统计。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="baidu-seo-vs-google-seo" {faq}>
+  <p>【定义】百度 SEO 与 Google SEO 是分别面向百度搜索与 Google 搜索的优化方法：两者都依赖可抓取的网站结构、匹配搜索意图的内容与可信信号，但在收录提交、标题摘要、算法规范与 AI 搜索口径上各有侧重，为工业制造、企业服务与批发采购类 B2B 官网提供国内与海外两条获客路径，不能靠一套 TDK 通用两边。</p>
+
+  <h2>一、百度 SEO 与 Google SEO 的核心差异是什么？</h2>
+  <h3>1. 六个维度总表怎么看？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>百度 SEO</th><th>Google SEO</th><th>对 B2B 官网的影响</th></tr></thead>
+      <tbody>
+        <tr><td>主要市场</td><td>中文搜索用户</td><td>全球多语言用户</td><td>内贸百度，外贸 Google</td></tr>
+        <tr><td>站点工具</td><td>百度搜索资源平台</td><td>Search Console</td><td>两套都要验证</td></tr>
+        <tr><td>新页发现</td><td>普通收录：API、Sitemap、手动</td><td>链接为主，Sitemap 辅助</td><td>两边都要可抓内链</td></tr>
+        <tr><td>标题摘要</td><td>标题规范，摘要约 50 字</td><td>系统生成标题与摘要</td><td>分别按规则写</td></tr>
+        <tr><td>合规红线</td><td>公开算法大盘点</td><td>垃圾内容政策</td><td>不堆词、不买链、不造假</td></tr>
+        <tr><td>AI 搜索</td><td>未见独立接口</td><td>称无需特殊优化</td><td>重心是事实内容</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2. 哪些术语需要先定义？</h3>
+  <div class="def-box">
+    <p><strong>【定义】SEO（搜索引擎优化）</strong>：改进技术与内容，让网页被搜索引擎发现、理解并展现给有需求的用户。</p>
+    <p><strong>【定义】TDK</strong>：Title（标题）、Description（描述）、Keywords（关键词元标记）三组元数据。</p>
+    <p><strong>【定义】Sitemap（站点地图）</strong>：列出重要网址的清单，帮助搜索引擎发现页面，但不承诺收录。</p>
+    <p><strong>【定义】时间因子</strong>：百度判断时效性的发布、更新时间标注，常用 JSON-LD 提交。</p>
+  </div>
+
+  <h3>3. 两家官方文档如何定位网站优化？</h3>
+  <p>【事实】Google《Google 搜索要素》（2026-12-26 查阅）把核心要求分为技术要求、垃圾内容政策与关键做法；百度《百度搜索引擎优化指南 2.0》（2014-12-12）把网站建设分为收录、排序、展现。【观点】两家共同底座是“可发现、可理解、值得收录”，差异在提交工具与展现规则，对 B2B 站是两套操作规则。</p>
+
+  <h2>二、收录与提交：主动推送和 Sitemap 怎么选？</h2>
+  <h3>4. 百度怎样发现新页面？</h3>
+  <p>【事实】百度《普通收录工具帮助》（2026-12-26 查阅）：普通收录是主动推送工具，可缩短爬虫发现链接的时间，含 API 推送、Sitemap、手动提交三种方式；API 推送反馈更及时，Sitemap 由百度周期性抓取。单次 API 最多 2000 条；重复提交旧链接会消耗配额并可能被下调配额。百度不承诺收录全部提交网址，Sitemap 与搜索排名无关；平台另提供索引量、抓取诊断、死链提交等工具（《平台工具使用手册》，2026-12-26 查阅）。</p>
+
+  <h3>5. Google 怎样发现新页面？</h3>
+  <p>【事实】Google《Google 搜索要素》与《了解站点地图》（2026-12-26 查阅）：Google 主要通过链接发现网页，Sitemap 是提示而非收录承诺，可在 Search Console 提交；站点地图 ping 端点已于 2023 年停用。Indexing API 仅用于 JobPosting 与 BroadcastEvent 页面，不适用于普通产品页与文章页。</p>
+
+  <h3>6. 两边提交入口有什么差异？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>项目</th><th>百度搜索资源平台</th><th>Google Search Console</th></tr></thead>
+      <tbody>
+        <tr><td>站点验证</td><td>文件、HTML 标签</td><td>域名或网址前缀</td></tr>
+        <tr><td>主动提交</td><td>普通收录：API、Sitemap、手动</td><td>Sitemap、网址检查；无通用快速提交 API</td></tr>
+        <tr><td>常见限额</td><td>单次 API 最多 2000 条</td><td>Sitemap 单文件不超过 5 万条且 50MB</td></tr>
+        <tr><td>效果口径</td><td>不承诺收录，Sitemap 与排名无关</td><td>不承诺收录，合规不等于展现</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>三、标题与摘要：同一套 TDK 能通用吗？</h2>
+  <h3>7. 百度对标题和摘要有哪些明文规范？</h3>
+  <p>【事实】百度《百度搜索网页标题规范》（2018 年发布，2026-12-26 查阅）：每页应有独立标题；标题采用“核心词+修饰词”，修饰词建议不多于 3 个；禁止标题虚假、关键词重复堆砌；堆砌标题的站点首页会被改写为站点名或公司名。清风算法（2017-09）治理标题作弊。</p>
+  <p>【事实】百度《百度搜索基础信息设置规范》（更新于 2022-06-16）：首页标题可参考“站点名—首页/官网/slogan”；摘要约 50 字，概述核心内容，避免广告营销信息；多主题页面应拆分。</p>
+
+  <h3>8. Google 的标题链接与摘要由谁决定？</h3>
+  <p>【事实】Google 搜索中心《影响搜索结果中的标题链接》（上次更新 2025-12-18）：标题链接（结果中可点击的标题）由系统自动生成，参考 title、页面主标题、h1、og:title 与锚文本等；title 无硬性长度限制但过长会截短；应简明、独有、准确，避免堆词与公式化模板，否则可能被改写。</p>
+  <p>【事实】Google《搜索引擎优化 (SEO) 入门指南》（2026-12-26 查阅）：Google 搜索不使用 keywords 元标记；description 有时用于摘要，但不是排名因素；内容长度与标题数量不是门槛；E-E-A-T 不是具体排名因素，而是质量评估思维。</p>
+
+  <h3>9. 同一套 TDK 为什么不能两边通用？</h3>
+  <p>【观点】百度把标题格式、摘要字数写进规范并会改写违规标题，Google 由系统多来源生成标题链接与摘要；同一套 TDK 照搬，易出现格式不符或堆词、公式化，应各写一套。</p>
+
+  <h2>四、算法与合规：两边的红线重叠在哪？</h2>
+  <h3>10. Google 垃圾内容政策主要打击什么？</h3>
+  <p>【事实】Google《适用于 Google 网页搜索的垃圾内容政策》（2026-12-26 查阅）列出的典型行为包括关键词堆砌、隐藏文本与链接、规模化内容滥用、抄袭、买卖链接与过度交换、虚假陈述等；违规可致页面或整站排名下降，甚至不展示。</p>
+
+  <h3>11. 百度公开算法规范重点治理什么？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>算法</th><th>公开时间</th><th>主要针对</th><th>B2B 官网易踩场景</th></tr></thead>
+      <tbody>
+        <tr><td>清风算法</td><td>2017-09</td><td>页面标题作弊</td><td>为覆盖型号词堆砌标题</td></tr>
+        <tr><td>细雨算法 2.0</td><td>2019-11</td><td>B2B 站点违规与低质问题</td><td>产品页夸大宣传、信息不规范</td></tr>
+        <tr><td>惊雷算法 3.0</td><td>2021-01-12</td><td>刷点击作弊</td><td>购买点击、互点群</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】时间与方向见百度《百度搜索算法规范详解》（更新于 2020-06-18）、《【官方解读】百度算法大盘点》（2026-12-26 查阅）；绿萝算法 1.0（2013-02-19）与 2.0（2013-07-01）治理买卖链接与推广软文外链。</p>
+
+  <h3>12. 哪些做法两边都属红线？</h3>
+  <ul>
+    <li>标题与内容不符、冒充官网：百度禁止，Google 列为误导内容。</li>
+    <li>关键词堆砌、隐藏文本与链接：清风算法与 Google 垃圾政策均打击。</li>
+    <li>购买链接、批量友链、软文带锚文本：绿萝算法与 Google 链接垃圾均治理。</li>
+  </ul>
+
+  <h2>五、GEO 与 AI 搜索：两家有单独规则吗？</h2>
+  <h3>13. Google 官方对 AI 搜索优化怎么说？</h3>
+  <p>【事实】Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-06-15 更新，2026-12-26 查阅）：生成式 AI 功能沿用核心排名与质量系统，经检索增强生成与查询扇出调用索引内容；无额外技巧或特殊结构化数据要求，也无需 llms.txt；内容应独特、有帮助、事实准确。GEO（生成式引擎优化）即让内容更易被生成式引擎理解与引用。</p>
+  <p>【事实】截至 2026-12-26，百度搜索资源平台公开文档未见生成式 AI 搜索的独立提交接口或权重公式；公开规范仍集中在验证、收录、标题摘要、时间因子与算法治理。</p>
+  <p>【观点】GEO 不是另建站点，而是把主张、数据、来源与日期写清，让内容可拆分可核验；Google 已把批量建近似查询页列为规模化内容滥用。延伸阅读：<a href="/guides/what-is-geo">《GEO 是什么》</a>与<a href="/guides/topic-cluster-methodology">《主题集群方法论》</a>。</p>
+
+  <h2>六、B2B 官网双引擎适配怎么做？</h2>
+  <h3>14. 不同市场场景怎么选？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>场景</th><th>主攻平台</th><th>同步平台</th><th>关键动作</th></tr></thead>
+      <tbody>
+        <tr><td>内贸工业品</td><td>百度</td><td>Google</td><td>站点验证、普通收录；标题核心词加修饰词</td></tr>
+        <tr><td>外贸出口</td><td>Google</td><td>百度中文站</td><td>Search Console、Sitemap；多语言配 hreflang</td></tr>
+        <tr><td>双市场品牌</td><td>两边同步</td><td>—</td><td>共用事实底座，标题摘要分别适配</td></tr>
+        <tr><td>批发采购</td><td>按目标市场</td><td>—</td><td>不靠模板页铺城市词，参数用文字</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>15. 五步双引擎流程怎么排？</h3>
+  <ol>
+    <li><strong>建词表</strong>：按产品词、型号词、采购词分组，用两边搜索结果验证意图。</li>
+    <li><strong>通抓取</strong>：可抓内链、HTML 正文、Sitemap 与 robots.txt；百度验证站点并提交普通收录，Google 在 Search Console 提交 Sitemap。</li>
+    <li><strong>分写标题摘要</strong>：百度按“核心词+不超过 3 个修饰词”、摘要约 50 字；Google 每页独立 title，不堆词、不套公式。</li>
+    <li><strong>清红线</strong>：停买外链、刷点击、标题堆词与采集；参数用文字，案例页标真实更新日期。</li>
+    <li><strong>分开看数</strong>：百度看索引量、抓取诊断，Google 看索引与效果报告，统一换算询盘复盘。</li>
+  </ol>
+
+  <h2>七、常见误区与三区分治</h2>
+  <h3>16. 三个高频误区怎么纠正？</h3>
+  <ul>
+    <li>“一套 TDK 两边通用”：百度有明文格式与改写，Google 标题多来源生成。</li>
+    <li>“提交了就一定收录”：两边均不承诺，百度称 Sitemap 与排名无关。</li>
+    <li>“AI 时代要买推荐位”：Google 称无需特殊 schema 或 llms.txt。</li>
+  </ul>
+
+  <h3>17. 三区分治对照表</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>官方文档或公开研究</td><td>普通收录三种方式、Google 不用 keywords</td><td>标注来源与日期</td></tr>
+        <tr><td>【观点】</td><td>基于文档的建议</td><td>五步流程、场景选型表</td><td>写明假设，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>未核实第三方说法</td><td>“快速收录包上首页”类宣传</td><td>标明局限，不作依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>八、小结：双引擎优化先做哪三件事？</h2>
+  <p>【观点】人手有限时先做三件事：一是把百度搜索资源平台与 Google Search Console 都验证好，让 Sitemap、普通收录与索引检查跑起来；二是每个产品页、案例页的标题摘要按两边规则各写一遍；三是停掉买外链、刷点击、标题堆词等两边都视为垃圾的行为。平台差异在操作层，底层始终是可核查的内容。</p>
+  <p>【UGC / 待核验】第三方服务商常宣传“百度快速收录包上首页”“Google 秒收录 API”，两家公开文档均未见此类承诺，应要求对方出示平台依据。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容运营与询盘数据分析；本文为公开文档梳理与方法建议，不构成法律意见或对任何平台判定、站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《Google 搜索要素》（2026-12-26 查阅）；② Google 搜索中心《搜索引擎优化 (SEO) 入门指南》（2026-12-26 查阅）；③ Google 搜索中心《影响搜索结果中的标题链接》（上次更新 2025-12-18）；④ Google 搜索中心《适用于 Google 网页搜索的垃圾内容政策》（2026-12-26 查阅）；⑤ Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-06-15 更新，2026-12-26 查阅）；⑥ Google 搜索中心《了解站点地图》与 Google for Developers Indexing API 文档（2026-12-26 查阅）；⑦ 百度搜索资源平台《百度搜索引擎优化指南 2.0》（2014-12-12）；⑧ 百度搜索资源平台《百度搜索网页标题规范》（2018 年发布，2026-12-26 查阅）；⑨ 百度搜索资源平台《百度搜索基础信息设置规范》（更新于 2022-06-16）；⑩ 百度搜索资源平台《普通收录工具帮助》与《平台工具使用手册》（2026-12-26 查阅）；⑪ 百度搜索资源平台《百度搜索算法规范详解》（更新于 2020-06-18）；⑫ 百度搜索资源平台《【官方解读】百度算法大盘点》（2026-12-26 查阅）；⑬ 百度搜索资源平台《百度搜索落地页时间因子规范》（2019-05-07）。文中未注明出处的行业说法均属【观点】，第三方服务商数字与承诺均标为【UGC / 待核验】。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
