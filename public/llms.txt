@@ -45,6 +45,8 @@
 
 - B2B 官网结构化数据一致性治理: https://chenjiyong-2026.github.io/guides/structured-data-consistency-methodology — 用 Google 与百度公开文档讲清标记与可见内容一致性的判定口径、四类字段对照、五步校验闭环与三区分治标注
 
+- B2B 官网询盘表单与转化追踪 FAQ: https://chenjiyong-2026.github.io/guides/b2b-inquiry-form-tracking-faq — 用百度与 Google 公开文档及《个人信息保护法》回答字段设计、埋点口径、AI 搜索归因与隐私合规的 14 个疑问，附五张对照表与五步自查
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
