@@ -41,6 +41,8 @@
 
 - 白帽 SEO 是什么: https://chenjiyong-2026.github.io/guides/what-is-white-hat-seo — 用 Google 与百度公开文档讲清白帽 SEO 定义、白帽/灰帽/黑帽对照、B2B 易踩红线、六步自查流程与降权纠偏，附四张对照表与三区分治标注
 
+- B2B 官网内容数据复盘: https://chenjiyong-2026.github.io/guides/b2b-content-performance-data — 用 Ahrefs、Orbit Media 2026 与 Google/百度公开文档拆解页面流量分布、新页面进榜周期与内容成效数据，附四象限盘点表、五步复盘流程与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
