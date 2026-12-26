@@ -39,6 +39,8 @@
 - B2B 官网外链与友情链接 FAQ: https://chenjiyong-2026.github.io/guides/b2b-backlink-faq — 用 Google 与百度公开文档回答换友链、买外链、付费软文与 nofollow 的 16 个疑问，附五张对照表、五步合规流程与七项自查清单
 - 百度 SEO vs Google SEO: https://chenjiyong-2026.github.io/guides/baidu-seo-vs-google-seo — 用 Google 与百度公开文档对照两种 SEO 在收录提交、标题摘要、算法合规、AI 搜索与双市场落地的 14 个差异，附五张对照表、五步双引擎流程与三区分治标注
 
+- 白帽 SEO 是什么: https://chenjiyong-2026.github.io/guides/what-is-white-hat-seo — 用 Google 与百度公开文档讲清白帽 SEO 定义、白帽/灰帽/黑帽对照、B2B 易踩红线、六步自查流程与降权纠偏，附四张对照表与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
