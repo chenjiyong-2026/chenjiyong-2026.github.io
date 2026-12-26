@@ -240,5 +240,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "B2B 官网结构化数据一致性治理方法论：标记与正文不一致会怎样，怎么建校验闭环？",
+    "slug": "structured-data-consistency-methodology",
+    "url": "https://chenjiyong-2026.github.io/guides/structured-data-consistency-methodology",
+    "files": [
+      "src/pages/guides/structured-data-consistency-methodology.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
