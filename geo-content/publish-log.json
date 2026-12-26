@@ -306,5 +306,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "B2B 官网自然搜索流量下滑数据复盘：跌多少算正常，哪些页面在跌？",
+    "slug": "organic-traffic-decline-benchmark",
+    "url": "https://chenjiyong-2026.github.io/guides/organic-traffic-decline-benchmark",
+    "files": [
+      "src/pages/guides/organic-traffic-decline-benchmark.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
