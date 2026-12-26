@@ -1,0 +1,180 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网主题集群方法论：支柱页、集群页与内链怎么搭，才能同时服务搜索与生成式引擎？';
+const description = '用 Google 搜索中心《Google 的链接最佳实践》《SEO 入门指南》《针对 Google 搜索的生成式 AI 功能优化您的网站》与百度《搜索引擎优化指南 2.0》《移动搜索建站优化白皮书》公开文档，讲清主题集群（Topic Cluster）的定义、支柱页与集群页的分工、URL 层级与锚文本写法，附六张对照表、五步搭建流程、七项自查清单与三区分治标注。';
+const date = '2026-12-26';
+
+const faq = [
+  { question: '主题集群和"多写几篇相关文章"有什么区别？', answer: '差别在枢纽与链接。主题集群有一个回答核心问题的支柱页，每个集群页都从支柱页链出并链回支柱页，相邻集群页之间也有上下文相关的链接。Google 搜索中心《Google 的链接最佳实践》要求：对您重视的每个网页，都应在网站上至少 1 个其他网页中提供引荐链接。没有内链的相关文章只是散页，不构成集群。' },
+  { question: '做主题集群，要不要给每个关键词变体都建一个页面？', answer: '不建议。Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》明确提醒：如果为了覆盖用户可能搜索的每种变体而单独建页，主要目的是操纵排名或生成式 AI 回答，可能违反规模化内容滥用垃圾内容政策。按"一页一问题"建页、用真实参数与案例区分，才是可持续做法。' },
+  { question: '一个 B2B 主题集群放多少页合适？', answer: '官方文档没有给出页数。百度《搜索引擎优化指南 2.0》的建议是"合理分类网站上的内容，不要过度细分"，Google 也表示网页长度没有理想标准。实操上可从 5—12 页起步，先覆盖买家在选型、验证、比价三个阶段的高频问句，再依据真实询盘记录与 Search Console 查询数据补页。' },
+  { question: '百度对网站结构和内链有哪些明确要求？', answer: '《百度搜索引擎优化指南 2.0》建议：结构采用树型（首页—频道—文章页）并尽量扁平，同时是网状，每个页面都要有上下级与相关内容链接；确保每个页面都能通过至少一个文本链接到达；重要内容放在较浅层次；内容多时使用面包屑导航。《百度移动搜索建站优化白皮书》补充：内链用来告诉搜索引擎哪个页面更重要，锚文本要与目标页内容相符，目录结构不建议超过 2 级。' },
+  { question: '集群页之间需要互相链接吗？', answer: '需要，但要有选择。百度《搜索引擎优化指南 2.0》描述的网状结构包含"内容相关的网页间互相有链接"。建议每个集群页链回支柱页，并链向 2—3 个真正相关的相邻集群页，锚文本写目标页的主题；不要把全部页面挂成"全站互链"，也不要所有链接都用同一个关键词，后者在 Google 属关键词堆砌，在百度也被提示 anchor 与内容不符。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="topic-cluster-methodology" {faq}>
+  <p>【定义】主题集群（Topic Cluster）是以一个回答核心问题的支柱页为枢纽、以若干回答子问题的集群页为分支，并用带描述性锚文本的内部链接双向相连的内容组织方法，为工业制造、企业服务与批发采购类 B2B 官网的内容与站点架构团队提供可复用的页面规划框架。</p>
+
+  <h2>一、什么是主题集群？它由哪几部分组成？</h2>
+  <h3>1. 五个术语怎么定义？</h3>
+  <div class="def-box">
+    <p><strong>【定义】支柱页（Pillar Page）</strong>：围绕一个核心主题做全景回答的枢纽页，讲清选项与判断顺序，并链向每个集群页。</p>
+    <p><strong>【定义】集群页（Cluster Page）</strong>：只回答一个子问题的页面，如材料对比、标准换算。</p>
+    <p><strong>【定义】内部链接（Internal Link）</strong>：同一网站内页面之间的链接，是搜索引擎发现页面、理解关系的通道。</p>
+    <p><strong>【定义】锚文本（Anchor Text）</strong>：链接中可见的文字，Google 称"定位文字"，百度称"anchor"。</p>
+    <p><strong>【定义】主题覆盖（Topical Coverage）</strong>：集群对主题下子问题的覆盖程度，可用"已建页子问题 ÷ 买家会问的子问题"衡量。</p>
+  </div>
+
+  <h3>2. 它和"关键词矩阵"是什么关系？官方有这个术语吗？</h3>
+  <p>【观点】关键词矩阵以词表为起点，容易滑向"一个词一个页面"；主题集群以买家问题为起点，每页只回答一个问题，页与页靠链接形成层级。需要说明，主题集群、支柱页是内容营销行业在 2010 年代后期推广的框架，并非 Google 或百度的官方术语；官方文档的表述是"在目录中将主题相似的网页归为一组""内部链接""定位文字"与"树型网状结构""内链建设"。</p>
+
+  <h2>二、主题集群 vs 产品目录式组织：两种结构怎么对照？</h2>
+  <h3>3. 六个维度对照什么？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>产品目录式组织</th><th>主题集群</th></tr></thead>
+      <tbody>
+        <tr><td>组织起点</td><td>产品线、材质、型号</td><td>买家问题与决策阶段</td></tr>
+        <tr><td>主链路</td><td>首页 → 分类 → 产品页</td><td>首页 → 支柱页 → 集群页</td></tr>
+        <tr><td>URL 形态</td><td>/products/系列/型号</td><td>/guides/主题/子问题</td></tr>
+        <tr><td>页面关系</td><td>同级并列，链接少</td><td>上下级 + 相关页互链</td></tr>
+        <tr><td>更新触发</td><td>产品改款、参数调整</td><td>标准、数据与问句变化</td></tr>
+        <tr><td>常见问题</td><td>模板化、参数雷同</td><td>只建页不连链，形成孤岛</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. 两种结构能不能并存？</h3>
+  <p>【观点】能。B2B 官网通常并存：/products/ 承担交易与参数查询，/guides/ 承担解答与验证，两者用描述性锚文本互指。百度《搜索引擎优化指南 2.0》要求的"扁平的树型网状结构"并未限定只能用一种目录。</p>
+
+  <h2>三、官方文档支持主题集群吗？五个要点怎么读？</h2>
+  <h3>5. Google 对内部链接提了什么要求？</h3>
+  <p>【事实】Google 搜索中心《Google 的链接最佳实践》（2026-12-26 查阅）：①"对于您重视的每个网页，您都应在网站上至少 1 个其他网页中提供相应的引荐链接"；②链接须是带 href 的 &lt;a&gt; 元素才可靠抓取；③锚文本应描述清楚；④页面链接数"不存在神奇的理想值"；⑤把关键词硬塞进锚文本属关键词堆砌，违反垃圾内容政策。</p>
+
+  <h3>6. Google 对目录、URL 与内容长度怎么说？</h3>
+  <p>【事实】Google 搜索中心《SEO 入门指南》（2026-12-26 查阅）：用目录把主题相似的网页归为一组，有助于 Google 了解各目录的更新频率；尽量使用描述性网址，网址中的词可在结果中显示为面包屑。</p>
+
+  <h3>7. 百度对网站结构与内链提了什么要求？</h3>
+  <p>【事实】《百度搜索引擎优化指南 2.0》（更新于 2014-12-12）：结构建议采用树型（首页—频道—文章页）并尽量扁平，同时是网状，每个页面都有指向上下级与相关内容的链接；"确保每个页面都可以通过至少一个文本链接到达"；重要内容从较浅层次即可访问；"不要过度细分"；内容多的站使用面包屑。</p>
+  <p>【事实】《百度移动搜索建站优化白皮书》（最新更新章节 2018-06-20）：内链"通过链接指向，告诉搜索引擎哪个页面最为重要"；锚文本要与所链页面内容大致相符，同一 URL 的锚文本种类不宜过多；目录不建议超过 2 级，不要留孤岛链接。</p>
+
+  <h3>8. 面包屑与结构化数据起什么作用？</h3>
+  <p>【事实】Google 搜索中心《面包屑导航（BreadcrumbList）结构化数据》（2026-12-26 查阅）：BreadcrumbList 至少 2 个 ListItem，建议面包屑反映典型用户路径，而非直接照搬网址结构；百度白皮书同样要求导航与面包屑机器可读。写法可对照<a href="/guides/json-ld-vs-microdata">《JSON-LD vs 微数据》</a>。</p>
+
+  <h3>9. 主题集群能提高生成式引擎的引用概率吗？</h3>
+  <p>【事实】Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-12-26 查阅）：AI 功能以核心排名与质量系统为基础，经检索增强生成（RAG）与"查询扇出"工作——把一个问题拆成若干并发查询再检索索引。指南同时提醒：为覆盖每种查询变体而单独建页以操纵排名，可能违反规模化内容滥用政策。</p>
+  <p>【事实】Pew 研究中心（2025-07-22）：AI 摘要中 88% 引用 3 个及以上来源，中位长度 67 词。Gartner（2026-05-20，645 名 B2B 买家）：买家最近一次采购平均参考 7 个信息来源。</p>
+  <p>【观点】集群与查询扇出同向：问题被拆成子查询时，站内恰好有分别回答它们的页面。但 Google 未承诺某种结构必然带来引用。</p>
+
+  <h2>四、B2B 主题集群怎么搭？五步流程与分工</h2>
+  <h3>10. 五步怎么排？</h3>
+  <ol>
+    <li><strong>选主题</strong>：选买家采购中反复追问的核心问题，参考<a href="/guides/keyword-research">《关键词研究入门》</a>区分产品词、采购词与型号词。</li>
+    <li><strong>拆子问题</strong>：按选型、验证、比价三阶段，列出型号、标准、工艺、对比、疑问五类子问题。</li>
+    <li><strong>定页面与 URL</strong>：一页一问题；支柱页放较浅目录，集群页用可读路径分组。</li>
+    <li><strong>写内链</strong>：支柱页链向每个集群页；集群页链回支柱页并链向 2—3 个相邻页；锚文本写目标页主题。</li>
+    <li><strong>设复核节奏</strong>：标准、参数、数据变化时更新对应页，参照<a href="/guides/content-freshness-methodology">《内容时效性与定期核验方法论》</a>。</li>
+  </ol>
+
+  <h3>11. 支柱页与集群页怎么分工？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>支柱页</th><th>集群页</th></tr></thead>
+      <tbody>
+        <tr><td>回答范围</td><td>核心问题的全景与选择路径</td><td>一个具体子问题</td></tr>
+        <tr><td>写法</td><td>提纲挈领，给出判断顺序</td><td>结论前置，单点讲透</td></tr>
+        <tr><td>链接方向</td><td>链向全部集群页</td><td>链回支柱页 + 相邻集群页</td></tr>
+        <tr><td>数量</td><td>每个主题 1 个</td><td>建议 5—12 个</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>12. 工业零部件站的一个集群长什么样？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>角色</th><th>URL 示例</th><th>回答的问题</th></tr></thead>
+      <tbody>
+        <tr><td>支柱页</td><td>/guides/stainless-steel-flange-selection</td><td>不锈钢法兰怎么选</td></tr>
+        <tr><td>集群页</td><td>/guides/flange-material-comparison</td><td>304 与 316L 有什么区别</td></tr>
+        <tr><td>集群页</td><td>/guides/flange-standards</td><td>国标、美标、欧标怎么对应</td></tr>
+        <tr><td>集群页</td><td>/guides/flange-pressure-rating</td><td>PN 与 Class 怎么换算</td></tr>
+        <tr><td>集群页</td><td>/guides/flange-inspection-faq</td><td>检测验收疑问</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>五、集群页有哪几种，各回答什么？</h2>
+  <h3>13. 四类集群页各回答什么？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>类型</th><th>回答什么</th><th>写作重点</th><th>本站示例</th></tr></thead>
+      <tbody>
+        <tr><td>定义型</td><td>X 是什么</td><td>结论前置的定义、术语边界</td><td><a href="/guides/what-is-hreflang">Hreflang 是什么</a></td></tr>
+        <tr><td>对比型</td><td>A 与 B 怎么选</td><td>多维对照表、适用条件</td><td><a href="/guides/canonical-vs-301-redirect">Canonical vs 301</a></td></tr>
+        <tr><td>FAQ 型</td><td>一组高频疑问</td><td>一问一答、口径明确</td><td><a href="/guides/faqpage-structured-data-faq">FAQPage 结构化数据 FAQ</a></td></tr>
+        <tr><td>数据型</td><td>效果与波动怎么读</td><td>来源、样本、口径</td><td><a href="/guides/b2b-inquiry-conversion-data">询盘转化数据复盘</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>六、哪些误区会把主题集群做成黑帽？</h2>
+  <h3>14. 五种常见误区怎么对照？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>误区</th><th>典型表现</th><th>风险依据</th></tr></thead>
+      <tbody>
+        <tr><td>按变体批量建页</td><td>每城市、每后缀各一页</td><td>Google：规模化内容滥用、门页</td></tr>
+        <tr><td>全站互链</td><td>页脚挂出所有页面</td><td>Google：链接过多即失焦</td></tr>
+        <tr><td>锚文本单一</td><td>所有链接同一个词</td><td>Google：关键词堆砌；百度：anchor 须相符</td></tr>
+        <tr><td>有集群无支柱</td><td>只有散页无枢纽</td><td>Google：重视的页面至少 1 个站内引荐</td></tr>
+        <tr><td>只改日期不更新</td><td>内容未变，刷新时间戳</td><td>见本站时效性方法论</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【UGC / 待核验】有服务商称"按主题集群建站可提升 AI 引用率数十个百分点"，未见样本、口径与审计，本文不作依据。</p>
+
+  <h3>15. 三区分治怎么标？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>区分</th><th>判定标准</th><th>本文示例</th><th>使用要求</th></tr></thead>
+      <tbody>
+        <tr><td>【事实】</td><td>可查证的官方文档或研究</td><td>百度指南 2.0 树型网状；Google 至少 1 个站内引荐</td><td>标来源与查阅日期</td></tr>
+        <tr><td>【观点】</td><td>基于文档的方法建议</td><td>5—12 页起步；/products 与 /guides 分工</td><td>写明假设，不承诺效果</td></tr>
+        <tr><td>【UGC / 待核验】</td><td>未核实的第三方说法</td><td>"集群可提升 AI 引用率数十个百分点"</td><td>标明局限，不作依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>七、上线前怎么自检？</h2>
+  <h3>16. 七项清单逐条核对什么？</h3>
+  <ol>
+    <li>每个集群页单看锚文本能说出回答什么。</li>
+    <li>每个集群页可从支柱页一次点击到达，且有 2 个以上相关站内链接。</li>
+    <li>支柱页在较浅目录，URL 可读，无随机参数。</li>
+    <li>无孤岛页；新页上线后已从至少一个已有页面链入。</li>
+    <li>面包屑与 BreadcrumbList 一致，反映用户路径而非照搬 URL。</li>
+    <li>没有为关键词变体批量生成、内容雷同的页面。</li>
+    <li>每页有独立发布与复核记录，改动落在内容而非只改日期。</li>
+  </ol>
+  <p>【观点】内容写法见<a href="/guides/fact-unit-content-methodology">《B2B 站 GEO 内容方法论》</a>，页面发现见<a href="/guides/what-is-xml-sitemap">《XML Sitemap 是什么》</a>；两件做齐，集群才算成立。</p>
+
+  <h2>八、小结</h2>
+  <p>【观点】主题集群并不玄妙，而是把官方文档里散落的要求——目录分组、至少一个站内引荐链接、描述性锚文本、树型网状结构与面包屑——落到一组页面上。对 B2B 官网，它把"选型—验证—比价"的问句铺成可走通的路径：买家沿锚文本读下去，引擎顺链接理解主次。先做一个小集群，跑通再扩。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容运营与询盘数据分析；本文为公开文档梳理与方法建议，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《Google 的链接最佳实践》（2026-12-26 查阅）；② Google 搜索中心《SEO 入门指南》（2026-12-26 查阅）；③ Google 搜索中心《面包屑导航（BreadcrumbList）结构化数据》（2026-12-26 查阅）；④ Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-12-26 查阅）；⑤ Google 搜索中心《适用于 Google 网页搜索的垃圾内容政策》（2026-12-26 查阅）；⑥ 百度搜索资源平台《百度搜索引擎优化指南 2.0》（更新于 2014-12-12，2026-12-26 查阅）；⑦ 百度搜索资源平台《百度移动搜索建站优化白皮书》（最新更新章节 2018-06-20，2026-12-26 查阅）；⑧ Pew Research Center（2025-07-22，900 名美国成年人、68,879 次搜索）；⑨ Gartner 新闻稿（2026-05-20，645 名 B2B 买家，2025 年 8—9 月调查）。文中未注明出处的行业说法均属【观点】，第三方服务商数字均标为【UGC / 待核验】。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
