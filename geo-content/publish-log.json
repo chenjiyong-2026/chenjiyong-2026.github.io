@@ -229,5 +229,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "B2B 官网内容数据复盘：为什么大多数页面没有自然流量？内容该多发还是精选？",
+    "slug": "b2b-content-performance-data",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-content-performance-data",
+    "files": [
+      "src/pages/guides/b2b-content-performance-data.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
