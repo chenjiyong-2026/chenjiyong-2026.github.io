@@ -361,5 +361,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "自然搜索点击率（CTR）数据复盘：AI 摘要时代，B2B 官网排名第 1 还能拿到多少点击？",
+    "slug": "organic-ctr-data-review",
+    "url": "https://chenjiyong-2026.github.io/guides/organic-ctr-data-review",
+    "files": [
+      "src/pages/guides/organic-ctr-data-review.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
