@@ -350,5 +350,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "客户端渲染 vs 服务端渲染：B2B 官网 SPA、SSR 与 SSG 对收录、速度与 AI 抓取的影响对照",
+    "slug": "csr-vs-ssr-rendering",
+    "url": "https://chenjiyong-2026.github.io/guides/csr-vs-ssr-rendering",
+    "files": [
+      "src/pages/guides/csr-vs-ssr-rendering.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
