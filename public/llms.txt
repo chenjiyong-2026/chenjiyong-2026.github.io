@@ -60,6 +60,8 @@
 - 客户端渲染 vs 服务端渲染: https://chenjiyong-2026.github.io/guides/csr-vs-ssr-rendering — 用 Google 与百度公开文档对照 CSR、SSR 与 SSG 的 HTML 输出、抓取渲染流程、首屏速度与 AI 抓取差异，附四张对照表、五步改造流程与三区分治标注
 - 自然搜索点击率（CTR）数据复盘: https://chenjiyong-2026.github.io/guides/organic-ctr-data-review — 用 First Page Sage 2026 与行业报告、AWR 季度报告及 Google、百度公开文档复盘第 1 至第 10 位 CTR、有无 AI 回答差距、AI 引用位与 B2B 询盘测算，附六张对照表与五步复盘流程
 
+- B2B 官网长尾问句选题方法论: https://chenjiyong-2026.github.io/guides/b2b-longtail-question-topic-methodology — 用 Google 与百度公开文档及 Pew、Gartner 公开研究，讲清询盘对话/搜索词/AI 子问题三类输入、意图判定、五步选题闭环与合规红线，附五张对照表与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
