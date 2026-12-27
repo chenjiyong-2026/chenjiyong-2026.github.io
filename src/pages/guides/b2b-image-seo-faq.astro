@@ -1,0 +1,176 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网图片 SEO FAQ：alt 文本、产品图命名、图片站点地图与百度配图规范的 16 个疑问';
+const description = '用 Google 搜索中心《Google 图片 SEO 最佳实践》《图片站点地图》、Search Console 帮助《效果报告（搜索结果）》、web.dev《Optimize Largest Contentful Paint》（2025-03-31 更新），以及百度搜索资源平台《百度图片搜索收录展现基础要求》（2019-12-16）、《【直播课复盘】产品经理教你如何正确设置基础信息》（2022-06-30）、《百度搜索算法规范详解》等公开文档，回答 B2B 官网图片 SEO 的 16 个高频疑问：alt 文本写法、产品图命名与格式、周边文字、CSS 背景图与懒加载、图片站点地图标签、首选图片与结构化数据、百度配图尺寸与图片搜索三维度、合规红线与效果验证，附五张对照表与三区分治标注。';
+const date = '2026-12-27';
+
+const faq = [
+  { question: 'B2B 官网的图片 alt 文本应该怎么写？', answer: '【事实】Google 搜索中心《Google 图片 SEO 最佳实践》把替代文本称为图片元数据中最重要的属性：它既服务屏幕阅读器用户，也与计算机视觉、页面内容一起帮助 Google 理解图片主题。写法要“实用、信息丰富、恰当使用关键字且与网页内容相符”，并明确把在 alt 中滥用关键字列为关键词堆砌。例如产品实拍图写“XX 型号数控车床正面实拍，含操作面板”，而不是把“车床 数控车床 车床厂家”重复堆进去（2026-12-27 查阅）。' },
+  { question: '产品图文件名用中文还是英文？', answer: '【事实】Google 表示文件名是推断图片主题的细微线索，建议简短且具描述性，例如 my-new-black-kitten.jpg 优于 IMG00023.JPG，并避免 image1.jpg、pic.gif 这类通用名；如做本地化，文件名也要翻译，非拉丁字符需遵守网址编码指南。百度《百度图片搜索收录展现基础要求》（2019-12-16）把图片周边描述、alt、title 与 anchor 列为网页维度的要点，未对语言作硬性要求。【观点】B2B 产品图建议用“产品名-型号-场景.jpg”的英文或拼音短名，与 alt 指向同一主题。' },
+  { question: '首屏产品大图可以加 loading="lazy" 吗？', answer: '【事实】web.dev《Optimize Largest Contentful Paint》（2025-03-31 更新）明确提醒：绝不要对 LCP 图片使用懒加载（Never lazy-load your LCP image），这会造成不必要的资源加载延迟并拖累 LCP。若某张 img 很可能成为页面 LCP 元素，可设 fetchpriority="high"，但给超过一两张图片设高优先级会让优先级提示失效（2026-12-27 查阅）。【观点】首屏主图直接输出并提高优先级，折叠线以下的产品图与案例图再懒加载。' },
+  { question: '图片站点地图里的 image:caption、image:title 还要写吗？', answer: '【事实】不需要。Google 搜索中心《图片站点地图》显示，必需标签只有 <image:loc>（放在 <image:image> 内），且每个 <url> 最多包含 1,000 个 <image:image>；image:caption、image:geo_location、image:title、image:license 已被移除并在 2022 年的站点地图扩展清理公告中说明弃用（2026-12-27 查阅）。图片主题描述应写在网页正文的 alt、说明文字与周边文字里。' },
+  { question: 'CSS 背景图做的产品横幅能被 Google 和百度收录吗？', answer: '【事实】Google 可以在 <img> 元素的 src 属性中找到图片，即使该元素是 <picture> 等其他元素的子元素，但不会将 CSS 图片编入索引。百度在《百度图片搜索收录展现基础要求》（2019-12-16）中也提示，图片链接不要写在 JS 里，不要使用异步加载等方式展现，并称现阶段对 JS 的解析成功率还有待提升。【观点】首屏主图、产品主图与工厂实拍一律用原生 img 输出，装饰性背景才交给 CSS。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="b2b-image-seo-faq" {faq}>
+  <p>【定义】图片 SEO 是通过标准的 HTML 图片嵌入、描述性 alt 文本、图片站点地图与平台配图规范，让产品图、工厂实拍与案例图被 Google 图片、百度图片及生成式引擎正确理解、收录，并带来询盘线索的优化方法。</p>
+
+  <h2>一、图片 SEO 的基础：为什么先要弄清平台口径？</h2>
+  <h3>1. 哪些术语需要先定义？</h3>
+  <div class="def-box">
+    <p><strong>【定义】alt 文本</strong>：&lt;img&gt; 元素的 alt 属性，是对图片内容的文字替代。Google 称其为图片元数据中最重要的属性；百度将 alt、title、anchor 与上下文并列。</p>
+    <p><strong>【定义】图片站点地图</strong>：在站点地图中用 image 命名空间（http://www.google.com/schemas/sitemap-image/1.1）列出图片网址的扩展。</p>
+    <p><strong>【定义】LCP 图片</strong>：Largest Contentful Paint（最大内容绘制）对应的首屏最大元素，B2B 官网里常是首屏产品大图。</p>
+    <p><strong>【定义】首选图片</strong>：站长用 og:image 或 schema.org 的 primaryImageOfPage 指定的代表图，供 Google 生成文字结果图片等预览。</p>
+  </div>
+
+  <h3>2. Google 与百度分别从哪些入口展示图片？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>平台</th><th>图片相关入口</th><th>官方口径要点</th></tr></thead>
+      <tbody>
+        <tr><td>Google</td><td>Google 图片、文字结果图片、Google 探索</td><td>用标准 &lt;img&gt; 嵌入；CSS 图片不入索引；可提交图片站点地图；结构化数据可带来富媒体展现</td></tr>
+        <tr><td>百度</td><td>百度图片搜索、搜索结果配图（单图或三图）</td><td>网页搜索与图片搜索共用 Baiduspider；配图集合由站长在搜索资源平台提交的图片数据与策略挖掘的优质图片组成</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据 Google 搜索中心与百度公开文档（2026-12-27 查阅）。</p>
+
+  <h3>3. 为什么 B2B 官网的图片值得单独优化？</h3>
+  <p>【事实】Google 指出，图片通常是影响网页大小的最大因素，高画质图片在结果略缩图中更吸引用户；百度认为与网站主题一致的网页图片更可信（2019-12-16）。</p>
+  <p>【观点】产品图、工厂实拍与案例图要先能被抓取、被读懂，才谈得上被搜到、被引用。</p>
+
+  <h2>二、alt 文本、产品图命名与周边文字怎么写？</h2>
+  <h3>4. alt 文本怎么写才算合格？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>写法</th><th>官方示例</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>缺少 alt</td><td>&lt;img src="puppy.jpg"&gt;</td><td>效果欠佳：丢掉了最重要的图片元数据</td></tr>
+        <tr><td>关键词堆砌</td><td>alt 中连续罗列 puppy、dog、pup 等十几个词</td><td>效果欠佳：被 Google 明确列为关键词堆砌，可能导致网站被视为垃圾网站</td></tr>
+        <tr><td>简短描述</td><td>alt="puppy"</td><td>效果较佳</td></tr>
+        <tr><td>具体描述</td><td>alt="Dalmatian puppy playing fetch"</td><td>效果最佳</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据 Google 搜索中心（2026-12-27 查阅）：替代文本要实用、信息丰富、恰当用词并与网页内容相符；Google 结合 alt、计算机视觉与页面内容理解图片。</p>
+  <h3>5. 装饰性图片、Logo 与链接图片的 alt 怎么写？</h3>
+  <p>【事实】Google 说明：图片被用作链接时，alt 会作为定位文字（锚文本）发挥作用；内嵌 SVG 可用 &lt;title&gt; 提供替代文本。</p>
+  <p>【观点】纯装饰的图标、分隔线用 alt=""，让读屏器跳过；Logo 写品牌名；带链接的图片写清“点击后去哪里”。</p>
+  <p>【事实】百度要求首页 Logo 统一放页面左上角，尺寸 200×133 以上，画质清晰、主题突出，且为非透明图（2022-06-30）。</p>
+
+  <h3>6. 文件名、图片格式与周边文字各起什么作用？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>信号</th><th>官方口径</th><th>B2B 写法建议</th></tr></thead>
+      <tbody>
+        <tr><td>文件名</td><td>Google：简短且具描述性，my-new-black-kitten.jpg 优于 IMG00023.JPG；本地化时翻译文件名</td><td>产品名-型号-场景.jpg，不用相机默认名</td></tr>
+        <tr><td>图片格式</td><td>Google 支持 BMP、GIF、JPEG、PNG、WebP、SVG、AVIF，扩展名最好与文件类型匹配</td><td>照片优先 WebP 或 AVIF，线稿图可用 SVG</td></tr>
+        <tr><td>周边文字</td><td>Google 从所在网页的说明、标题与上下文提取主题；百度要求周边描述可信、精准</td><td>图片下方配 1—2 句说明，写清对象与场景</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据 Google《Google 图片 SEO 最佳实践》与百度《百度图片搜索收录展现基础要求》（2019-12-16，2026-12-27 查阅）。</p>
+  <h2>三、图片怎么嵌入与加载，才能被收录又不拖慢页面？</h2>
+  <h3>7. 为什么 CSS 背景图和 JS 异步加载的图片不易被收录？</h3>
+  <p>【事实】Google 可以在 &lt;img&gt; 元素的 src 属性中找到图片，即使该元素是 &lt;picture&gt; 等其他元素的子元素；Google 不会将 CSS 图片编入索引（2026-12-27 查阅）。</p>
+  <p>【事实】百度《百度图片搜索收录展现基础要求》（2019-12-16）：图片链接不要写在 JS 里，不要用异步加载等方式展现，现阶段百度对 JS 的解析成功率有待提升。</p>
+  <h3>8. 响应式图片（srcset、picture）会不会影响收录？</h3>
+  <p>【事实】Google 说明，可用 &lt;picture&gt; 或 img 的 srcset 指定自适应图片，但部分浏览器与抓取工具不理解这些属性，建议一律用 src 指定后备网址；picture 须提供带 src 的 img 作为后备。</p>
+  <p>【事实】Google 还建议：同一张图片在全站用相同网址引用，便于缓存复用、无需多次请求（2026-12-27 查阅）。</p>
+  <h3>9. 首屏产品大图能不能懒加载？</h3>
+  <p>【事实】web.dev《Optimize Largest Contentful Paint》（2025-03-31 更新）提醒：绝不要对 LCP 图片使用 loading="lazy"；LCP 元素若用 CSS 背景图，需用 preload 提前加载；很可能成为 LCP 的 img 可设 fetchpriority="high"，但给超过一两张图设高优先级会让提示失效。</p>
+  <p>【观点】首屏主图直接输出并设 fetchpriority="high"，折叠线以下的产品图与案例图再懒加载。</p>
+
+  <h2>四、图片站点地图与结构化数据怎么配？</h2>
+  <h3>10. 图片站点地图怎么写？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>标签</th><th>是否必需</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>image:image</td><td>必需</td><td>包含单张图片信息，每个 &lt;url&gt; 最多 1,000 个</td></tr>
+        <tr><td>image:loc</td><td>必需</td><td>图片网址，可指向 CDN 等其他域名，需在 Search Console 验证该域名</td></tr>
+        <tr><td>image:caption、image:title、image:geo_location、image:license</td><td>已弃用</td><td>Google 已移除，见 2022 年站点地图扩展清理公告</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据 Google 搜索中心《图片站点地图》（2026-12-27 查阅）：可单独建或加入现有站点地图；robots.txt 须允许抓取要编入索引的图片。</p>
+  <p>【观点】图片站点地图主要补足 JS 获取等难发现的图片；能用 img 输出的产品图，先确保不被 robots.txt 或登录权限拦住。</p>
+
+  <h3>11. 哪些结构化数据与元数据能引导图片展现？</h3>
+  <p>【事实】Google 说明，图片预览由系统自动选择，站长可用三类元数据提供首选图片：schema.org 的 primaryImageOfPage（URL 或 ImageObject）、主实体的 image 属性与 og:image。</p>
+  <p>【事实】添加结构化数据后，图片可在 Google 图片以富媒体结果展示（含醒目标记）；每种类型都必须提供图片字段，否则不会在图片搜索显示（2026-12-27 查阅）。</p>
+  <p>【事实】百度侧：出图以站长提交的图片数据与策略挖掘的优质图为主，出单图或三图（2022-06-30）。</p>
+
+  <h3>12. 首选图片（og:image）怎么选？</h3>
+  <ul>
+    <li>与网页相关、能代表网页内容；</li>
+    <li>避免通用图（如网站徽标）或含文字的图片；</li>
+    <li>避免宽高比过于极端；</li>
+    <li>尽量用高分辨率图片。</li>
+  </ul>
+  <p>【事实】以上四条出自 Google 图片指南（2026-12-27 查阅）。</p>
+  <p>【观点】产品页 og:image 用主体突出的实拍主图，不用参数表或促销文案图当封面。</p>
+
+  <h2>五、百度配图与图片搜索有哪些硬要求？</h2>
+  <h3>13. 百度搜索结果里的配图怎么出？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>位置</th><th>百度官方要求（2022-06-30）</th></tr></thead>
+      <tbody>
+        <tr><td>首页 Logo</td><td>统一放在页面左上角；尺寸 200×133 以上；画质清晰、主题突出；非透明图</td></tr>
+        <tr><td>正文配图</td><td>与文字高度相关，避免图文不符；画面清晰无杂质截断；建议比例 3:2、尺寸大于 200×133；多张多角度、风格一致</td></tr>
+        <tr><td>出图方式</td><td>以站长在搜索资源平台提交的图片数据与策略挖掘的优质图片为集合，出单图或三图</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据百度搜索资源平台直播课复盘“配图设置规范”一节（2026-12-27 查阅）。</p>
+
+  <h3>14. 百度图片搜索收录看哪三个维度？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>官方要点（2019-12-16）</th></tr></thead>
+      <tbody>
+        <tr><td>图片所在网页</td><td>网页主题与网站方向一致；周边有上下文、说明、alt、title、anchor 等描述；无需登录可见；图片不写在 JS 里</td></tr>
+        <tr><td>图片所在网站</td><td>与网页搜索共用 Baiduspider，先保证被抓取解析；参考网站在网页搜索体系中的评价；服务器稳定、打开流畅</td></tr>
+        <tr><td>图片自身</td><td>更高清的图片在同等条件下优先展现；尺寸与内容相匹配，并非越大越好；主体突出，水印位于边角不遮主体；稀缺图要配靠谱的说明文字</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据百度搜索资源平台《百度图片搜索收录展现基础要求》（2026-12-27 查阅）。</p>
+  <p>【UGC / 待核验】服务商“图片优化包上百度图片首页”“加 alt 就能进前 3”一类说法，在 Google 与百度公开文档中均无依据。</p>
+
+  <h2>六、合规红线与效果验证怎么做？</h2>
+  <h3>15. 哪些图片做法属于违规或黑帽？</h3>
+  <p>【事实】Google 垃圾内容政策把关键词堆砌列为违规，图片指南明确提醒：在 alt 中滥用关键字可能导致网站被视为垃圾网站（2026-12-27 查阅）。</p>
+  <p>【事实】百度要求正文配图相关性强、避免图文不符；重要内容尽量用文字呈现，不建议仅用图片（2022-06-30）；《百度搜索算法规范详解》中的细雨算法 2.0 也针对 B2B 站点内容质量。</p>
+  <p>【观点】另三条要避开：用无授权素材图冒充实拍；图注与图片无关；把参数、证书、联系方式只做成图片。</p>
+
+  <h3>16. 怎么验证图片优化有没有生效？</h3>
+  <ol>
+    <li><strong>看 Search Console：</strong>效果报告顶部的搜索类型可筛选“图片”，查看点击、展示与查询（Search Console 帮助，2026-12-27 查阅）。</li>
+    <li><strong>用官方工具测：</strong>用 Google 富媒体搜索结果测试核对图片字段是否被识别。</li>
+    <li><strong>抽样检索：</strong>在 Google 图片与百度图片用型号或 alt 短语检索，确认是否已收录。</li>
+    <li><strong>查服务器日志：</strong>看 Googlebot-Image 与 Baiduspider 是否抓取图片网址、状态码是否正常。</li>
+  </ol>
+
+  <h2>结论：图片 SEO 的优先级怎么排？</h2>
+  <p>【观点】先保证产品图用原生 img 输出、不被 robots.txt 或登录权限拦截，再把 alt、文件名与周边文字写成同一主题，接着补图片站点地图与首选图片，最后按百度配图规范检查尺寸与图文相关性；首屏主图不懒加载。延伸阅读：<a href="/guides/product-page">《产品页 SEO 优化》</a>、<a href="/guides/b2b-page-experience-faq">《页面体验与加载速度 FAQ》</a>、<a href="/guides/what-is-xml-sitemap">《XML Sitemap 是什么》</a>、<a href="/guides/structured-data-consistency-methodology">《结构化数据一致性治理》</a>。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容运营与询盘数据分析；本文为公开文档的梳理与方法建议，不构成对任何平台收录或排名的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《Google 图片 SEO 最佳实践》（图片发现与索引、alt、文件名、格式、首选图片、富媒体结果；2026-12-27 查阅）；② Google 搜索中心《图片站点地图》（必需标签、每 &lt;url&gt; 最多 1,000 个 image:image、CDN 域名、弃用标签；2026-12-27 查阅）；③ Google Search Console 帮助《效果报告（搜索结果）：概览和基本设置》（搜索类型可筛选图片；2026-12-27 查阅）；④ web.dev《Optimize Largest Contentful Paint》（2020-04-30 发布、2025-03-31 更新；2026-12-27 查阅）；⑤ 百度搜索资源平台《百度图片搜索收录展现基础要求》（2019-12-16 发布；2026-12-27 查阅）；⑥ 百度搜索资源平台《【直播课复盘】产品经理教你如何正确设置基础信息》（2022-06-30 发布，“配图设置规范”与“网站内容设置注意事项”两节；2026-12-27 查阅）；⑦ 百度搜索资源平台《百度搜索算法规范详解》（2020-06-18 更新章节）。①②③④为 Google 官方文档，⑤⑥⑦为百度官方文档；各平台算法与展现规则会调整，请以原文最新版本为准。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
