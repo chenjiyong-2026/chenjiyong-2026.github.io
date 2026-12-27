@@ -328,5 +328,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "搜索意图是什么：B2B 官网四类意图的判定、页面匹配与询盘词取舍",
+    "slug": "what-is-search-intent",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-search-intent",
+    "files": [
+      "src/pages/guides/what-is-search-intent.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
