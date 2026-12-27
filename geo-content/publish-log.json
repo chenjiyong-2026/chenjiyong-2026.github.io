@@ -339,5 +339,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "B2B 官网图片 SEO FAQ：alt 文本、产品图命名、图片站点地图与百度配图规范的 16 个疑问",
+    "slug": "b2b-image-seo-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-image-seo-faq",
+    "files": [
+      "src/pages/guides/b2b-image-seo-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
