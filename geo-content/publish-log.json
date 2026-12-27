@@ -394,5 +394,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "B2B 官网产品分类页与筛选参数页 FAQ：分页、筛选 URL 与百度细雨算法的 16 个疑问",
+    "slug": "b2b-category-filter-page-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-category-filter-page-faq",
+    "files": [
+      "src/pages/guides/b2b-category-filter-page-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
