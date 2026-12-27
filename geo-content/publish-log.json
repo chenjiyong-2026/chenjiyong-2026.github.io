@@ -317,5 +317,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "GEO 效果监测方法论：B2B 官网 AI 引用、曝光与询盘，怎么量化追踪才不误判？",
+    "slug": "geo-visibility-measurement-methodology",
+    "url": "https://chenjiyong-2026.github.io/guides/geo-visibility-measurement-methodology",
+    "files": [
+      "src/pages/guides/geo-visibility-measurement-methodology.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
