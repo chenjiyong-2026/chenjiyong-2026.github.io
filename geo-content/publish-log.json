@@ -383,5 +383,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "RAG 是什么：生成式引擎的检索增强机制、出处标注与 B2B 官网内容准备",
+    "slug": "what-is-rag",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-rag",
+    "files": [
+      "src/pages/guides/what-is-rag.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
