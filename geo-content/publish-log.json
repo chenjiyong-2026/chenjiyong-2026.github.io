@@ -427,5 +427,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "B2B 官网 AI 辅助内容方法论：合规标识、平台规则与五步人工复核流程怎么落地？",
+    "slug": "ai-assisted-content-governance",
+    "url": "https://chenjiyong-2026.github.io/guides/ai-assisted-content-governance",
+    "files": [
+      "src/pages/guides/ai-assisted-content-governance.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
