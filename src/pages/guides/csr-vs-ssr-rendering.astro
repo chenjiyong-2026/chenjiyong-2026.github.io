@@ -1,0 +1,150 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = '客户端渲染 vs 服务端渲染：B2B 官网 SPA、SSR 与 SSG 对收录、速度与 AI 抓取的影响对照';
+const description = '用 Google 搜索中心《了解 JavaScript SEO 基础知识》《针对 Google 搜索的生成式 AI 功能优化您的网站》《了解 Core Web Vitals 和 Google 搜索结果》，以及百度搜索资源平台《百度Spider新增渲染抓取UA公告》（2017-03-24）、《百度移动搜索建站优化白皮书》（最新更新章节 2017-11-22）、《百度移动搜索优化指南 2.0》（2019-03-04）等公开文档，对照客户端渲染（CSR/SPA）、服务端渲染（SSR）与静态站点生成（SSG）在 HTML 输出、Google 与百度的抓取渲染流程、首屏速度与 AI 抓取上的差异，附四张对照表、五步改造流程与三区分治标注。';
+const date = '2026-12-27';
+
+const faq = [
+  { question: '用 Vue 或 React 做的 SPA，Google 能收录吗？', answer: '【事实】Google 搜索中心《了解 JavaScript SEO 基础知识》说明，Google 使用常青 Chromium，流程分抓取、呈现、编入索引三阶段：所有返回 200 的网页都会进入渲染队列（除非 robots meta 或标头指示 noindex），等待时间可能是几秒，也可能更长，再由无头 Chromium 执行 JavaScript 并编入索引；非 200 状态码的页面可能跳过渲染（2026-12-27 查阅）。【观点】能被索引不等于能被稳定、快速地索引，B2B 核心页面仍建议服务端输出完整 HTML。' },
+  { question: '百度支持 JavaScript 渲染吗？', answer: '【事实】百度搜索资源平台 2017-03-24 公告上线渲染抓取 UA Baiduspider-render/2.0，用于访问 CSS、JavaScript 和图片；但《百度移动搜索优化指南 2.0》（2019-03-04）仍提醒百度暂时无法识别复杂 JavaScript 中的内容，仅存在于 JavaScript 中包含链接指向的网页可能无法收录（2026-12-27 查阅）。【观点】可以把渲染抓取理解为“有机会”，不是“有保证”。' },
+  { question: 'SSR 和 SSG 有什么区别，B2B 官网该选哪个？', answer: '【定义】SSR 在每次请求时由服务器拼出完整 HTML；SSG 在构建时预生成静态 HTML 文件。【观点】产品参数、证书、案例等更新不频繁的页面优先 SSG；库存、价格、需要个性化内容的页面优先 SSR；后台与交互工具保留 CSR。两者对爬虫都是服务端可读的 HTML，差别主要在更新方式与运维成本。' },
+  { question: '改成 SSR 或 SSG 后，排名会马上提升吗？', answer: '【观点】不对排名作任何承诺。渲染改造解决的是内容能否被抓取、解析和理解，属于技术可读性；排序还取决于内容质量、搜索意图匹配、外链与页面体验。【事实】Google 搜索中心《SEO 入门指南》说明 E-E-A-T 并非具体的排名因素（2026-12-27 查阅）。' },
+  { question: '用爬虫 UA 返回预渲染页面，算不算作弊？', answer: '【观点】风险取决于爬虫与用户看到的内容是否一致。【事实】Google 垃圾内容政策把向用户和搜索引擎展示不同内容（伪装，cloaking）列为违规；百度《移动站点对百度友好全解》（2019-03-04 更新）也提示不要使用 JavaScript 跳转（2026-12-27 查阅）。若采用预渲染或动态渲染，应保证主体内容与用户所见一致，并把服务端直出作为长期方案。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="csr-vs-ssr-rendering" {faq}>
+  <p>【定义】客户端渲染（CSR）由浏览器执行 JavaScript 生成页面内容；服务端渲染（SSR）与静态站点生成（SSG）由服务器或构建阶段直接输出完整 HTML，为搜索爬虫与生成式引擎的抓取、解析和摘引提供可读正文。</p>
+
+  <h2>一、基本概念：CSR、SSR、SSG 分别是什么？</h2>
+  <h3>1. 三种渲染方式的核心术语怎么定义？</h3>
+  <div class="def-box">
+    <p><strong>【定义】客户端渲染（CSR）</strong>：服务器返回的 HTML 多为不含正文的“空壳”，由浏览器下载并执行 JavaScript 后才生成页面内容，React、Vue 单页应用（SPA）多属此类。</p>
+    <p><strong>【定义】服务端渲染（SSR）</strong>：服务器在每次请求时执行框架代码，把数据与模板拼成完整 HTML 再返回浏览器。</p>
+    <p><strong>【定义】静态站点生成（SSG）</strong>：构建阶段把页面预先渲染成静态 HTML 文件，部署后由服务器或 CDN 直接分发，无需每次请求执行业务逻辑。</p>
+    <p><strong>【定义】水合（Hydration）</strong>：浏览器接收服务端输出的 HTML 后，加载 JavaScript 并绑定交互事件、接管页面的过程。</p>
+  </div>
+
+  <h3>2. 三种方式的 HTML 输出与适用场景有何不同？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>渲染方式</th><th>服务器返回的 HTML</th><th>常见实现</th><th>B2B 官网典型页面</th></tr></thead>
+      <tbody>
+        <tr><td>CSR（SPA）</td><td>空壳 HTML 加 JavaScript</td><td>React、Vue 单页应用</td><td>后台系统、交互选型工具、旧站改造的 SPA</td></tr>
+        <tr><td>SSR</td><td>每次请求生成完整 HTML</td><td>Next.js、Nuxt 等服务端渲染</td><td>产品详情、报价页、需个性化内容的落地页</td></tr>
+        <tr><td>SSG</td><td>构建时生成静态 HTML</td><td>Astro、Hugo 等静态站点生成器</td><td>教程、案例、新闻、产品目录</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】判断方法很直接：不执行 JavaScript，直接看服务器返回的原始 HTML 里有没有标题、正文、参数与链接。</p>
+
+  <h3>3. 为什么 B2B 官网的渲染方式与询盘直接相关？</h3>
+  <p>【观点】工业制造与企业服务采购常从搜索和 AI 问答开始，采购方会核对型号参数、资质证书与案例；这些内容若只在浏览器执行 JavaScript 后才出现，爬虫与 AI 读到的只是空壳，页面就失去了被检索、被摘引的基础，询盘也就无从谈起。</p>
+
+  <h2>二、Google 如何处理 JavaScript 渲染页面？</h2>
+  <h3>4. Googlebot 的抓取、渲染与编入索引分哪三步？</h3>
+  <p>【事实】Google 搜索中心《了解 JavaScript SEO 基础知识》把流程分为抓取、呈现、编入索引三阶段：Googlebot 先从抓取队列取出网址并解析 HTML 中的链接；所有返回 200 的网页都会进入渲染队列（除非 robots meta 或标头指示 noindex），等待时间可能是几秒，也可能更长；随后无头 Chromium 渲染页面并执行 JavaScript，Google 用渲染后的 HTML 编入索引。非 200 状态码的页面可能跳过渲染（2026-12-27 查阅）。</p>
+
+  <h3>5. Google 为什么仍建议服务端渲染或预渲染？</h3>
+  <p>【事实】同一文档给出两条理由：一是让用户和抓取工具更快看到网站内容；二是并非所有漫游器都能运行 JavaScript（2026-12-27 查阅）。</p>
+
+  <h3>6. 单页应用在 Google 下最容易踩哪些坑？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>风险点</th><th>Google 官方口径</th><th>处理建议</th></tr></thead>
+      <tbody>
+        <tr><td>软 404</td><td>客户端路由难返回真实状态码，可用 JS 重定向到返回 404 的网址，或给错误页加 noindex</td><td>未知产品 ID 返回真实 404</td></tr>
+        <tr><td>片段路由</td><td>Googlebot 无法可靠解析 #/ 形式网址，须用 History API 与带 href 的 a 元素</td><td>改用路径型 URL</td></tr>
+        <tr><td>JS 注入 canonical</td><td>不建议；多个或冲突的 canonical 可能导致意外结果</td><td>canonical 写在原始 HTML</td></tr>
+        <tr><td>缓存与资源更新</td><td>渲染服务可能忽略缓存标头，沿用旧 JS 或 CSS</td><td>文件名加内容指纹</td></tr>
+        <tr><td>robots meta</td><td>原始 HTML 中的 noindex 可能让 Google 跳过渲染，JS 难以移除</td><td>要收录就别在原始 HTML 放 noindex</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据 Google 搜索中心《了解 JavaScript SEO 基础知识》（2026-12-27 查阅）。</p>
+
+  <h2>三、百度如何处理 JavaScript 渲染页面？</h2>
+  <h3>7. 百度有渲染抓取吗？官方口径是什么？</h3>
+  <p>【事实】百度搜索资源平台《百度Spider新增渲染抓取UA公告》（2017-03-24）称，百度搜索需要访问网站的 CSS、JavaScript 和图片，以便更精准地理解页面内容，为此启用渲染抓取 UA：PC 与移动端均为含 Baiduspider-render/2.0 的字符串；公告称自 2017-03-24 起抽取部分优质站点内测，并请站长尽量不要封禁该 UA（2026-12-27 查阅）。</p>
+
+  <h3>8. 为什么百度官方指南仍提醒谨慎使用 JavaScript？</h3>
+  <p>【事实】《百度移动搜索优化指南 2.0》（2019-03-04）写明：搜索引擎暂时无法识别 Flash、图片、复杂 JavaScript 中的内容；仅存在于 JavaScript 中包含链接指向的网页可能无法收录；不要在希望搜索引擎可读的地方使用 Ajax，例如标题、导航、内容（2026-12-27 查阅）。</p>
+  <p>【事实】《百度移动搜索建站优化白皮书》（最新更新章节 2017-11-22）指出，移动端 H5 页面很多采用 JS 方式加载，更容易产生空短；并举例某站主体内容由 JS 生成、源码长达 164k，被抓取截断后判为空短而不建索引（2026-12-27 查阅）。</p>
+  <p>【观点】“有渲染抓取 UA”不等于每个网址都会完成渲染。百度未公开渲染覆盖率与等待时长，B2B 官网不应把产品参数、证书与正文押在客户端渲染上。</p>
+
+  <h3>9. 百度侧对源码长度与空短内容有哪些量化口径？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>项目</th><th>百度公开口径</th><th>出处</th></tr></thead>
+      <tbody>
+        <tr><td>源码长度</td><td>网页源码长度通常不超过 128k，过长可能被抓取截断</td><td>白皮书（2017-11-22）</td></tr>
+        <tr><td>主体内容位置</td><td>主体内容放前面，避免截断造成抓取不全</td><td>同上</td></tr>
+        <tr><td>空短内容</td><td>判为无价值内容；H5 用 JS 加载更易空短</td><td>同上</td></tr>
+        <tr><td>iframe</td><td>不将主要内容创建在 iframe 框架中</td><td>指南 2.0（2019-03-04）</td></tr>
+        <tr><td>首屏速度</td><td>闪电算法：首屏 2 秒内获优待，3 秒及以上被打压</td><td>白皮书（2017-11-22）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】以上均出自百度搜索资源平台公开文档（2026-12-27 查阅）。</p>
+
+  <h2>四、速度与 AI 抓取：渲染方式还影响什么？</h2>
+  <h3>10. 渲染方式如何影响 Core Web Vitals 与首屏速度？</h3>
+  <p>【定义】Core Web Vitals（核心网页指标）是 Google 用来衡量页面体验的一组真实用户指标，含 LCP、INP 与 CLS，其中 LCP 在 2.5 秒内为良好、超过 4.0 秒为较差（Google 搜索中心，2026-12-27 查阅）。</p>
+  <p>【观点】CSR 页面要先下载、解析并执行 JavaScript 才能绘制正文，首屏更易被 JS 阻塞；SSR 与 SSG 的正文随 HTML 一同到达，LCP 更可控。百度《百度移动搜索建站优化白皮书》（2017-11-22）也建议把 CSS 写在头部样式表、JavaScript 放文档末尾或异步加载，避免阻塞渲染。</p>
+
+  <h3>11. AI 搜索与生成式引擎会执行 JavaScript 吗？</h3>
+  <p>【事实】Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-06-15 更新）说明，Google 搜索的生成式 AI 功能基于 Google 搜索的索引与系统，站长无需为此创建新的机器可读文件或特殊结构化数据（2026-12-27 查阅）。</p>
+  <p>【观点】对 Google 而言，内容仍要先能被抓取、渲染和理解；对其他厂商的 AI 抓取器，公开文档并未承诺会执行 JavaScript，服务端直出的 HTML 是让 AI 读到正文的稳妥方式。</p>
+  <p>【UGC / 待核验】“改成 SSR 就能被 AI 优先引用”“百度完全不读 JavaScript 所以做不了”两类说法，均未在 Google 与百度官方文档中找到依据。</p>
+
+  <h3>12. CSR、SSR、SSG 三种方案怎么对照选型？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>CSR（SPA）</th><th>SSR</th><th>SSG</th></tr></thead>
+      <tbody>
+        <tr><td>原始 HTML 正文</td><td>空壳，需执行 JS</td><td>完整</td><td>完整</td></tr>
+        <tr><td>Google 抓取</td><td>进渲染队列，等待可能较久</td><td>直接解析</td><td>直接解析</td></tr>
+        <tr><td>百度抓取</td><td>依赖渲染抓取，官方提醒复杂 JS 难识别</td><td>直接解析</td><td>直接解析</td></tr>
+        <tr><td>首屏速度</td><td>易被 JS 阻塞</td><td>较快</td><td>静态文件直出</td></tr>
+        <tr><td>运维成本</td><td>前端简单，SEO 补丁多</td><td>需 Node 服务与缓存</td><td>构建发布，成本较低</td></tr>
+        <tr><td>适用页面</td><td>后台、交互工具</td><td>价格库存等个性化页</td><td>教程、案例、产品目录</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】上表为本文基于前述公开文档的归纳，具体项目还要看团队技术栈与更新频率。</p>
+
+  <h2>五、B2B 官网怎么改造与验收？</h2>
+  <h3>13. 既有 SPA 官网不推倒重来，怎么分五步改造？</h3>
+  <ol>
+    <li><strong>查原始源码：</strong>用“查看网页源代码”或 curl 抓取，确认标题、正文、参数、内链是否在 HTML 中。</li>
+    <li><strong>页面分级：</strong>产品详情、案例、教程与询盘落地页优先改为 SSR 或 SSG；后台与交互工具保留 CSR。</li>
+    <li><strong>服务端输出关键标记：</strong>title、description、canonical 与 JSON-LD 由服务端输出，链接用带 href 的 a 元素。</li>
+    <li><strong>控体积与速度：</strong>主体内容靠前、源码控制在 128k 内，首屏主图不懒加载，JavaScript 异步加载。</li>
+    <li><strong>双平台验证：</strong>Google 用网址检查工具查看渲染后的 HTML；百度用抓取诊断（每周 70 次、查看前 200KB）核对抓取内容，并查日志中的 Baiduspider 与 Baiduspider-render。</li>
+  </ol>
+  <p>【事实】网址检查工具见 Google Search Console 帮助；抓取诊断的频次与字节限额见百度搜索资源平台《平台工具使用手册》（2026-12-27 查阅）。</p>
+
+  <h3>14. 哪些“渲染优化”做法属于违规或高风险？</h3>
+  <p>【事实】Google 垃圾内容政策把向用户和搜索引擎展示不同内容（伪装，cloaking）列为违规；百度《移动站点对百度友好全解》（2019-03-04 更新）也提示不要使用 JavaScript 跳转（2026-12-27 查阅）。</p>
+  <p>【观点】三类做法要避开：只给爬虫返回与用户不一致的快照；把参数、证书与联系方式塞进 iframe 或图片；用 JS 跳转代替 301 重定向。</p>
+  <p>【UGC / 待核验】“用爬虫 UA 返回预渲染页就能被收录”“买 SSR 模板就能进首页”一类承诺，在官方文档中均无依据。</p>
+
+  <h2>结论：B2B 官网的渲染方式该怎么排优先级？</h2>
+  <p>【观点】先把产品详情、案例、教程和询盘落地页改成服务端可读的 SSR 或 SSG，再处理首屏速度与源码体积，最后用双平台工具验收；后台与交互工具可以保留 CSR。渲染改造解决的是“被读到”，不对排名或询盘增长作承诺。延伸阅读：<a href="/guides/what-is-crawl-budget">《抓取预算是什么》</a>、<a href="/guides/b2b-page-experience-faq">《B2B 官网页面体验与加载速度 FAQ》</a>、<a href="/guides/responsive-vs-separate-mobile-site">《响应式设计 vs 独立移动站》</a>、<a href="/guides/baidu-seo-vs-google-seo">《百度 SEO vs Google SEO》</a>。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容运营与询盘数据分析；本文为公开文档的梳理与方法建议，不构成对任何平台收录或排名的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《了解 JavaScript SEO 基础知识》（三阶段流程、渲染队列与等待时长、200 状态码、SSR 与预渲染建议、软 404、History API、canonical、缓存指纹、noindex；2026-12-27 查阅）；② Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-06-15 更新，生成式 AI 功能基于 Google 搜索索引与系统，无需特殊机器可读文件；2026-12-27 查阅）；③ Google 搜索中心《了解 Core Web Vitals 和 Google 搜索结果》（LCP、INP、CLS 阈值；2026-12-27 查阅）；④ Google 搜索中心《适用于 Google 网页搜索的垃圾内容政策》（伪装 cloaking；2026-12-27 查阅）；⑤ Google Search Console 帮助《网址检查工具》（2026-12-27 查阅）；⑥ 百度搜索资源平台《百度Spider新增渲染抓取UA公告》（2017-03-24 发布；2026-12-27 查阅）；⑦ 百度搜索资源平台《百度移动搜索建站优化白皮书》（最新更新章节 2017-11-22；128k 源码长度、JS 生成内容截断空短、H5 空短、页面渲染建议、闪电算法；2026-12-27 查阅）；⑧ 百度搜索资源平台《百度移动搜索优化指南 2.0》（2019-03-04 发布；复杂 JavaScript 识别、Ajax、iframe；2026-12-27 查阅）；⑨ 百度搜索资源平台《移动站点对百度友好全解》（最新更新章节 2019-03-04；不要使用 JavaScript 跳转；2026-12-27 查阅）；⑩ 百度搜索资源平台《平台工具使用手册》（抓取诊断每周 70 次、前 200KB；最新更新章节 2020-08-14；2026-12-27 查阅）。①②③④⑤为 Google 官方文档，⑥⑦⑧⑨⑩为百度官方文档；各平台算法与工具规则会调整，请以原文最新版本为准。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>

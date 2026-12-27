@@ -57,6 +57,7 @@
 - B2B 官网 GEO 效果监测方法论: https://chenjiyong-2026.github.io/guides/geo-visibility-measurement-methodology — 用 Google、Bing、百度三套 AI 搜索官方数据口径与 SE Ranking、Ahrefs、Pew、Gartner 公开研究，讲清题集设计、重复采样、四项指标、归因缺口与五步月度监测流程，附五张对照表与三区分治标注
 - 搜索意图是什么: https://chenjiyong-2026.github.io/guides/what-is-search-intent — 用 Google 评分员指南（2026-12-10 版 §12.7）、Google 搜索中心、Bing 站长指南与百度搜索资源平台公开文档，以及 Broder、Jansen 等、Pew、Gartner 研究，讲清四类意图对照、结果页五步判定、页面匹配与 B2B 询盘词取舍，附五张对照表与三区分治标注
 - B2B 官网图片 SEO FAQ: https://chenjiyong-2026.github.io/guides/b2b-image-seo-faq — 用 Google 搜索中心与百度搜索资源平台公开文档，回答 alt 写法、产品图命名、图片站点地图、懒加载、百度配图规范与图片搜索三维度的 16 个疑问，附五张对照表与三区分治标注
+- 客户端渲染 vs 服务端渲染: https://chenjiyong-2026.github.io/guides/csr-vs-ssr-rendering — 用 Google 与百度公开文档对照 CSR、SSR 与 SSG 的 HTML 输出、抓取渲染流程、首屏速度与 AI 抓取差异，附四张对照表、五步改造流程与三区分治标注
 
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
