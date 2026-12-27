@@ -62,6 +62,8 @@
 
 - B2B 官网长尾问句选题方法论: https://chenjiyong-2026.github.io/guides/b2b-longtail-question-topic-methodology — 用 Google 与百度公开文档及 Pew、Gartner 公开研究，讲清询盘对话/搜索词/AI 子问题三类输入、意图判定、五步选题闭环与合规红线，附五张对照表与三区分治标注
 
+- RAG 是什么: https://chenjiyong-2026.github.io/guides/what-is-rag — 用 Google 搜索中心、Lewis 等（2020）论文与百度搜索资源平台公开文档，讲清检索增强生成的定义、检索到引用的四步链路、事实单元字段、合规红线与出处纠错流程，附五张对照表与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
