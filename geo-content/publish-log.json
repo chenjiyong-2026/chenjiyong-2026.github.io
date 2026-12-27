@@ -416,5 +416,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "B2B 官网加载速度数据复盘：移动端 Core Web Vitals 达标率 48%，询盘提速该先改哪里？",
+    "slug": "b2b-page-speed-data-review",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-page-speed-data-review",
+    "files": [
+      "src/pages/guides/b2b-page-speed-data-review.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
