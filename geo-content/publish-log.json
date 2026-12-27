@@ -372,5 +372,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "B2B 官网长尾问句选题方法论：从询盘对话到 AI 问答，怎么建可复核的选题闭环？",
+    "slug": "b2b-longtail-question-topic-methodology",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-longtail-question-topic-methodology",
+    "files": [
+      "src/pages/guides/b2b-longtail-question-topic-methodology.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
