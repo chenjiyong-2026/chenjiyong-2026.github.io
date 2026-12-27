@@ -64,6 +64,8 @@
 
 - RAG 是什么: https://chenjiyong-2026.github.io/guides/what-is-rag — 用 Google 搜索中心、Lewis 等（2020）论文与百度搜索资源平台公开文档，讲清检索增强生成的定义、检索到引用的四步链路、事实单元字段、合规红线与出处纠错流程，附五张对照表与三区分治标注
 
+- B2B 官网产品分类页与筛选参数页 FAQ: https://chenjiyong-2026.github.io/guides/b2b-category-filter-page-faq — 用 Google 与百度公开文档回答分页、筛选网址控制、robots.txt/noindex/canonical 分工与百度细雨算法的 16 个疑问，附四张对照表与五步治理流程
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
