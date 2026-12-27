@@ -66,6 +66,8 @@
 
 - B2B 官网产品分类页与筛选参数页 FAQ: https://chenjiyong-2026.github.io/guides/b2b-category-filter-page-faq — 用 Google 与百度公开文档回答分页、筛选网址控制、robots.txt/noindex/canonical 分工与百度细雨算法的 16 个疑问，附四张对照表与五步治理流程
 
+- Product Schema vs Service Schema: https://chenjiyong-2026.github.io/guides/product-vs-service-schema — 用 Google 与 Schema.org 及百度公开文档对照 Product 与 Service 的适用场景、必要属性、商品摘要与商家信息差异、平台展示与合规红线，附五张对照表与五步选型流程
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
