@@ -70,6 +70,8 @@
 
 - B2B 官网加载速度数据复盘: https://chenjiyong-2026.github.io/guides/b2b-page-speed-data-review — 用 HTTP Archive《Web Almanac 2025》、Google 页面体验文档、Deloitte 速度转化研究与百度闪电算法公开资料，复盘 CWV 达标率、分项短板、询盘测算与提速优先级，附六张对照表与五步落地流程
 
+- B2B 官网 AI 辅助内容方法论: https://chenjiyong-2026.github.io/guides/ai-assisted-content-governance — 用《人工智能生成合成内容标识办法》、Google 生成式 AI 内容指南与百度算法规范，讲清 AI 辅助与生成的边界、显隐式标识、五步人工复核与三区分治，附五张对照表
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
