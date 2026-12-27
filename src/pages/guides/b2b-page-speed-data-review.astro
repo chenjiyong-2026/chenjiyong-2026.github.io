@@ -1,0 +1,182 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网加载速度数据复盘：移动端 Core Web Vitals 达标率 48%，询盘提速该先改哪里？';
+const description = '用 HTTP Archive《Web Almanac 2025》性能章节（2026-01-15 发布，2025 年 7 月数据）、Google 搜索中心《了解 Google 搜索结果中的页面体验》与 2018 年页面速度公告、web.dev《Web Vitals》（2024-10-31 更新）、Deloitte 受 Google 委托的《Milliseconds Make Millions》（2020），以及百度搜索资源平台“闪电算法”公告与解读（2017-10-19）、《白皮书 4.0 解读：页面加载速度的重要性》（2018-08）等公开资料，复盘移动端与桌面端 Core Web Vitals 达标率、分项短板、速度与转化的研究口径，附六张对照表、询盘测算示例、五步落地流程与三区分治标注。';
+const date = '2026-12-28';
+
+const faq = [
+  { question: 'B2B 官网的 Core Web Vitals 达到多少才算合格？', answer: '【事实】web.dev《Web Vitals》（2024-10-31 更新）规定 LCP 不超过 2.5 秒、INP 不超过 200 毫秒、CLS 不超过 0.1，按第 75 百分位并区分移动端与桌面端评估，三项同时达标才算通过（2026-12-28 查阅）。【观点】B2B 站应先把移动端三项做到 75 分位达标，再谈进一步优化。' },
+  { question: 'Core Web Vitals 达标会影响 Google 排名吗？', answer: '【事实】Google 搜索中心写明不存在单一的“页面体验信号”，Core Web Vitals 被排名系统使用，但取得好成绩并不保证排名靠前，其他页面体验因素不会直接帮助排名提升（2026-12-28 查阅）。【观点】速度是基础门槛，不应当作排名杠杆。' },
+  { question: '百度对移动端首屏速度有什么明确要求？', answer: '【事实】百度“闪电算法”2017 年 10 月初上线：移动网页首屏 2 秒内打开可获评价优待与流量倾斜，3 秒及以上被打压，2~3 秒不升不降（百度搜索资源平台，2017-10-19）；《百度移动搜索落地页体验白皮书 4.0》提出首屏内容应在 1.5 秒内加载完成（2018-08 解读，2026-12-28 查阅）。【观点】面向百度的 B2B 站以首屏 2 秒为底线、1.5 秒为目标。' },
+  { question: '压缩图片、换 CDN，询盘就会增加吗？', answer: '【事实】Deloitte 受 Google 委托的研究显示，四项移动速度指标各改善 0.1 秒后，线索获取类站点进入表单提交页的用户推进率提升 21.6%（Deloitte《Milliseconds Make Millions》，2020；web.dev 案例页，2026-12-28 查阅）。【观点】该研究属相关性观察，提速改善的是漏斗推进率，询盘是否增加还取决于内容、报价与信任要素。' },
+  { question: 'Web Almanac 的 48% 达标率能代表 B2B 行业吗？', answer: '【事实】《Web Almanac 2025》性能章节基于 2025 年 7 月的 HTTP Archive 抓取与 Chrome UX Report 真实用户数据，后者只覆盖有足够 Chrome 流量的站点（2026-01-15 发布，2026-12-28 查阅）。【观点】这是全行业站点基准，不是 B2B 专项样本，宜作外部参照而非自身考核值。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="b2b-page-speed-data-review" {faq}>
+  <p>【定义】加载速度是用户发起请求到首屏可见、可交互的时间；Core Web Vitals 用真实用户数据衡量加载、交互与视觉稳定三项阈值，为 B2B 官网提供可复现的体验基线。</p>
+
+  <h2>一、加载速度与 Core Web Vitals 是什么？先对齐两套口径</h2>
+  <h3>1. Core Web Vitals 三项指标的定义与达标线是什么？</h3>
+  <div class="def-box">
+    <p><strong>【定义】LCP（Largest Contentful Paint，最大内容绘制）</strong>：视口内最大内容元素完成渲染的时间，衡量加载速度。</p>
+    <p><strong>【定义】INP（Interaction to Next Paint，交互到下次绘制）</strong>：一次访问中全部交互的延迟表现，衡量响应速度。</p>
+    <p><strong>【定义】CLS（Cumulative Layout Shift，累积布局偏移）</strong>：页面加载与使用中可见元素意外位移的总量，衡量视觉稳定。</p>
+    <p><strong>【定义】第 75 百分位</strong>：把页面加载按真实用户耗时排序，取 75% 用户能达到的水平；三项都达标才算通过。</p>
+  </div>
+  <p>【事实】web.dev《Web Vitals》（2020-05-04 发布，2024-10-31 更新）给出阈值：LCP 不超过 2.5 秒，INP 不超过 200 毫秒，CLS 不超过 0.1，按第 75 百分位并区分移动端与桌面端评估（2026-12-28 查阅）。</p>
+  <p>【事实】INP 于 2024 年取代 FID（首次输入延迟），衡量范围从首次交互扩展到整次访问（web.dev，2024-10-31 更新，2026-12-28 查阅）。</p>
+  <p>【观点】FID 数据不能与 INP 直接对比，跨年复盘要先确认用的是哪套指标。</p>
+
+  <h3>2. Google 与百度的速度口径有什么不同？</h3>
+  <p>【事实】Google 搜索中心《了解 Google 搜索结果中的页面体验》写明：不存在单一的“页面体验信号”，Core Web Vitals 被排名系统使用，但在 Search Console 或第三方工具取得好成绩并不保证排名靠前（2026-12-28 查阅）。</p>
+  <p>【事实】Google 2018 年 7 月生效的页面速度更新只影响移动搜索中最慢的页面，且只是众多信号之一（Google 搜索中心博客，2018-01，2026-12-28 查阅）。</p>
+  <p>【事实】百度“闪电算法”于 2017 年 10 月初上线：移动网页首屏 2 秒内打开可获评价优待与流量倾斜，3 秒及以上会被打压，2~3 秒不升不降（百度搜索资源平台公告与《【官方说法】“闪电算法”解读》，2017-10-19，2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>对比项</th><th>Google 搜索</th><th>百度搜索</th></tr></thead>
+      <tbody>
+        <tr><td>依据</td><td>页面体验中的 Core Web Vitals</td><td>闪电算法、移动落地页体验白皮书</td></tr>
+        <tr><td>度量对象</td><td>三项指标，真实用户第 75 百分位</td><td>移动端首屏加载时间</td></tr>
+        <tr><td>关键数值</td><td>LCP ≤2.5 秒、INP ≤200 毫秒、CLS ≤0.1</td><td>2 秒内优待、3 秒及以上打压；白皮书 4.0 目标 1.5 秒</td></tr>
+        <tr><td>作用方式</td><td>排名信号之一，不保证排名</td><td>移动搜索评价与流量倾斜</td></tr>
+        <tr><td>时间线</td><td>2018 年速度更新、2024 年 INP 取代 FID</td><td>2017 年闪电算法、2018 年白皮书 4.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】两套口径都按阈值分档，差别在于 Google 看分项真实用户数据、百度看首屏时间。</p>
+
+  <h2>二、达标率数据：全球站点在这个标准下表现如何？</h2>
+  <h3>3. 全球站点的 Core Web Vitals 达标率是多少？</h3>
+  <p>【事实】HTTP Archive《Web Almanac 2025》性能章节（2026-01-15 发布，数据取自 2025 年 7 月抓取与 Chrome UX Report）显示，三项全部“良好”的站点比例：移动端 2023 年 36%、2024 年 44%、2025 年 48%；桌面端分别为 48%、55%、56%（2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>年份</th><th>移动端达标率</th><th>桌面端达标率</th></tr></thead>
+      <tbody>
+        <tr><td>2023</td><td>36%</td><td>48%</td></tr>
+        <tr><td>2024</td><td>44%</td><td>55%</td></tr>
+        <tr><td>2025</td><td>48%</td><td>56%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】按站点排名看，移动端达标率前 1,000 名为 51%，其后 1 万名 42%，其后 10 万名降至 37%，再往后两组回升至 42% 与 48%（同上，2026-12-28 查阅）。</p>
+  <p>【观点】移动端三年提升 12 个百分点，约一半站点仍未达标；排名曲线呈 U 型，流量规模与页面体验无线性关系。</p>
+
+  <h3>4. 三项指标里哪一项得分偏低？</h3>
+  <p>【事实】同一章节显示，2025 年移动端 LCP 良好率 62%（差 13%）、桌面端 74%（差 7%）；INP 为 77% 与 97%；CLS 为 81% 与 72%（2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>指标</th><th>移动端良好率</th><th>桌面端良好率</th><th>读数</th></tr></thead>
+      <tbody>
+        <tr><td>LCP</td><td>62%</td><td>74%</td><td>移动端“差”的比例接近桌面端两倍</td></tr>
+        <tr><td>INP</td><td>77%</td><td>97%</td><td>差距 20 个百分点，为最大短板</td></tr>
+        <tr><td>CLS</td><td>81%</td><td>72%</td><td>移动端优于桌面端的项目</td></tr>
+        <tr><td>三项全达标</td><td>48%</td><td>56%</td><td>单科及格不等于总分通过</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】移动端失分集中在 LCP 与 INP；桌面端 CLS 反而更差，“桌面体验一定更好”并不成立。</p>
+
+  <h3>5. 实验室数据为什么和真实用户数据相反？</h3>
+  <p>【事实】同一章节的实验室数据（模拟移动设备与 4G 网络）显示，移动端总阻塞时间（TBT，主线程卡顿的实验室代理指标）中位数 1,916 毫秒，较 2024 年的 1,209 毫秒上升 58%；桌面端 92 毫秒（2026-12-28 查阅）。</p>
+  <p>【观点】真实设备变快可能掩盖代码变重；只看 CrUX 的绿色分数，容易漏掉低端机上的卡顿。</p>
+
+  <h2>三、速度与询盘：公开研究能证明到哪一步？</h2>
+  <h3>6. 提速 0.1 秒，转化能变化多少？</h3>
+  <p>【事实】Deloitte 受 Google 委托的《Milliseconds Make Millions》（2020 年发布，2019 年底监测 30 天，37 个欧美品牌、逾 3,000 万次会话）发现，四项速度指标各改善 0.1 秒后，零售转化率提升 8.4%、客单价提升 9.2%，旅游转化率提升 10.1%（Deloitte 报告页，2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>行业</th><th>观测指标</th><th>变化</th></tr></thead>
+      <tbody>
+        <tr><td>零售</td><td>产品详情页到加入购物车的推进率</td><td>+9.1%</td></tr>
+        <tr><td>旅游</td><td>转化率</td><td>+10.1%</td></tr>
+        <tr><td>奢侈品</td><td>进入“联系我们”页的推进率</td><td>+20.6%</td></tr>
+        <tr><td>线索获取</td><td>进入表单提交页的推进率 / 页面浏览</td><td>+21.6% / +7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】四类里与 B2B 最接近的是“线索获取”一行，但它测的是进入表单提交页的比例，不是完成的询盘数。</p>
+
+  <h3>7. 这些数字能直接套到工业品 B2B 吗？</h3>
+  <p>【事实】该研究样本为零售 15 个、旅游 6 个、奢侈品 10 个、线索获取 6 个品牌；报告注明速度为自然波动，未经人为控制，属相关性观察（Deloitte 报告与 web.dev 案例页，2020，2026-12-28 查阅）。</p>
+  <p>【观点】线索获取类样本仅 6 个品牌，面对低频、高客单的工业品采购，宜视作方向性证据而非询盘增长的承诺。</p>
+
+  <h3>8. 百度给出的速度基准是多少？</h3>
+  <p>【事实】百度《【官方说法】“闪电算法”解读》写明，百度用户体验部研究认为用户可接受的页面加载时间在 3 秒以内；据百度全网速度数据，非 MIP 页首页加载约 3,200 毫秒，MIP 页约 1,640 毫秒（2017-10-19，2026-12-28 查阅）。</p>
+  <p>【事实】百度搜索资源平台《白皮书 4.0 解读》（2018-08）提到，《百度移动搜索落地页体验白皮书 4.0》提出首屏内容应在 1.5 秒内加载完成（2026-12-28 查阅）。</p>
+  <p>【观点】百度口径落在首屏：2 秒是算法分界线，1.5 秒是体验目标；面向百度的 B2B 站应按首屏拆资源，而不是照搬 LCP 2.5 秒。</p>
+
+  <h3>9. 从访问量到询盘，提速收益怎么测算？</h3>
+  <p>【观点】下表为测算示例，非真实数据，仅演示口径。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>月自然访问</th><th>基线询盘率</th><th>月询盘</th><th>提速后询盘率（假设 +5%）</th><th>增量询盘</th></tr></thead>
+      <tbody>
+        <tr><td>3,000</td><td>1.5%</td><td>45</td><td>1.575%</td><td>+2.3</td></tr>
+        <tr><td>5,000</td><td>1.0%</td><td>50</td><td>1.05%</td><td>+2.5</td></tr>
+        <tr><td>5,000</td><td>1.5%</td><td>75</td><td>1.575%</td><td>+3.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】把假设换成 +3% 或 +8.4% 可得上下限；投入决策建议用 +3% 保守值，连续观察三个月再判断。</p>
+
+  <h2>四、B2B 官网提速先改哪里？</h2>
+  <h3>10. 首要优先级为什么是首屏 LCP 图片？</h3>
+  <p>【事实】《Web Almanac 2025》显示，移动端 LCP 元素为图片的页面占 76%、桌面端 85.3%；移动端 62% 的页面至少有一张图片未设显式尺寸；约 16%~17% 的页面懒加载了 LCP 图片，仅 2.1%~2.2% 的页面预加载 LCP 图片（2026-12-28 查阅）。</p>
+  <p>【观点】先处理首屏主图：限定尺寸、转 WebP 或 AVIF、加 fetchpriority="high"、不对首屏图用懒加载；成本低，对 LCP 作用直接。</p>
+
+  <h3>11. CLS 与 INP 分别该改什么？</h3>
+  <p>【事实】同一章节显示，使用 Web Font 的移动端页面占 87%；桌面端 CLS 良好率 72%，低于移动端 81%（2026-12-28 查阅）。</p>
+  <p>【观点】CLS 先给图片、广告位与嵌入块预留宽高，字体用 font-display 防闪动；INP 先削减第三方脚本与长任务，如客服插件、统计与地图。</p>
+
+  <h3>12. 四类问题怎么排优先级？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>优先级</th><th>问题</th><th>数据依据</th><th>改动</th><th>影响指标</th></tr></thead>
+      <tbody>
+        <tr><td>高</td><td>首屏主图过大或被懒加载</td><td>76% 移动 LCP 为图片</td><td>压缩、换格式、fetchpriority</td><td>LCP</td></tr>
+        <tr><td>高</td><td>图片未设尺寸</td><td>62% 移动页面至少一张</td><td>写宽高或 aspect-ratio</td><td>CLS</td></tr>
+        <tr><td>中</td><td>第三方脚本过多</td><td>移动 TBT 中位数 1,916 毫秒</td><td>延迟加载、移除冗余</td><td>INP</td></tr>
+        <tr><td>中</td><td>字体阻塞渲染</td><td>87% 移动页面用 Web Font</td><td>font-display、子集化</td><td>CLS / LCP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】顺序按“影响面 × 成本”排：两项高优先级一个迭代内可完成，脚本治理周期更长，放在其后。</p>
+
+  <h3>13. 提速会自动带来排名或 AI 引用吗？</h3>
+  <p>【事实】Google 搜索中心写明：其他页面体验因素不会直接帮助网站排名提升，但在内容大量可用的查询中，好的页面体验更能发挥作用（2026-12-28 查阅）。</p>
+  <p>【观点】速度是入场条件而不是放大器；把 CWV 全绿说成“排名必涨”或“AI 必引用”，都超出了官方口径。</p>
+
+  <h2>五、怎么验证？五步落地与合规红线</h2>
+  <h3>14. 五步落地流程是什么？</h3>
+  <ol>
+    <li>取数：用 Search Console 的 Core Web Vitals 报告分端看“差”的网址组，再用 PageSpeed Insights 定位页面。</li>
+    <li>选页：按自然访问量 × 询盘贡献排序，先修带来询盘的产品页与着陆页，不求全站铺开。</li>
+    <li>定位：对照 LCP 元素、未设尺寸图片与脚本清单，判断问题在服务器、图片还是脚本。</li>
+    <li>修改：按上表优先级逐项上线，每次只改一类，保留版本与日期记录。</li>
+    <li>复核：上线后等 CrUX 数据滚动更新，按月对比分项良好率与询盘量，不用实验室分数自证。</li>
+  </ol>
+
+  <h3>15. 哪些说法属于伪共识或不当手法？</h3>
+  <p>【UGC / 待核验】服务商“首屏 1 秒就能拿排名优待”“CWV 全绿排名必涨”“买加速服务刷体检分”等说法，未见 Google 或百度官方文档支持。</p>
+  <p>【观点】跳转页、空壳缓存页冒充快速页面，与闪电算法强调的页面浏览体验、移动适配要求相悖，不可持续。</p>
+
+  <h2>结论：B2B 官网加载速度复盘应坚持哪三条原则？</h2>
+  <p>【观点】其一，先对齐口径：Google 看三项第 75 百分位，百度看首屏 2 秒与 1.5 秒；其二，用公开数据定方向、自家询盘数据定投入，不把跨行业研究当承诺；其三，先修首屏图片与 CLS，再动脚本与架构。延伸阅读：<a href="/guides/b2b-page-experience-faq">《B2B 官网页面体验与加载速度 FAQ》</a>、<a href="/guides/csr-vs-ssr-rendering">《客户端渲染 vs 服务端渲染》</a>、<a href="/guides/b2b-inquiry-conversion-data">《B2B 询盘转化数据与案例》</a>、<a href="/guides/organic-traffic-decline-benchmark">《自然搜索流量下滑数据复盘》</a>。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、站点性能优化与询盘数据分析；本文为公开资料的梳理与方法建议，不构成对任何平台排名、收录、引用或询盘数量的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① web.dev《Web Vitals》（2020-05-04 发布，2024-10-31 更新）② HTTP Archive《Web Almanac 2025》性能章节（2026-01-15 发布，数据取自 2025 年 7 月）③ Google 搜索中心《了解 Google 搜索结果中的页面体验》、博客《Using page speed in mobile search ranking》（2018-01）④ Deloitte《Milliseconds Make Millions》（2020，Google 委托，Deloitte Ireland 编制，Fifty-Five 采集数据）与 web.dev 案例页《Milliseconds make millions》⑤ 百度搜索资源平台《关于百度上线“闪电算法”的公告》《【官方说法】“闪电算法”解读》（更新章节 2017-10-19）、《白皮书 4.0 解读：页面加载速度的重要性》（2018-08）。以上均于 2026-12-28 查阅，各平台规则会调整，请以原文最新版本为准。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
