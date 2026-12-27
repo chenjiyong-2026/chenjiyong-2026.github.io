@@ -54,6 +54,7 @@
 - B2B 官网自然流量下降诊断 FAQ: https://chenjiyong-2026.github.io/guides/organic-traffic-drop-faq — 用 Google 与百度公开文档回答收录、排名、点击与询盘掉了先查什么，附四张对照表、七步排查流程与三区分治标注
 - 响应式设计 vs 独立移动站: https://chenjiyong-2026.github.io/guides/responsive-vs-separate-mobile-site — 用 Google 与百度公开文档对照两种移动适配路线的五维差异、标注要求与移动适配工具限额，附场景选型表、五步落地流程与三区分治标注
 - B2B 官网自然搜索流量下滑数据复盘: https://chenjiyong-2026.github.io/guides/organic-traffic-decline-benchmark — 用 WebFX 805 站年度基准与 783 站页面类型研究（2026-12）拆解流量中位跌幅、分位区间、行业与页面类型差异、询盘与点击背离，附五张对照表与五步复盘流程
+- B2B 官网 GEO 效果监测方法论: https://chenjiyong-2026.github.io/guides/geo-visibility-measurement-methodology — 用 Google、Bing、百度三套 AI 搜索官方数据口径与 SE Ranking、Ahrefs、Pew、Gartner 公开研究，讲清题集设计、重复采样、四项指标、归因缺口与五步月度监测流程，附五张对照表与三区分治标注
 
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
