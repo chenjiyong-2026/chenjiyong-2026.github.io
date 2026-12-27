@@ -438,5 +438,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "查询扇出（Query Fan-out）是什么：AI 搜索如何把 1 个问题拆成多个子查询，B2B 官网内容怎么接？",
+    "slug": "what-is-query-fan-out",
+    "url": "https://chenjiyong-2026.github.io/guides/what-is-query-fan-out",
+    "files": [
+      "src/pages/guides/what-is-query-fan-out.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
