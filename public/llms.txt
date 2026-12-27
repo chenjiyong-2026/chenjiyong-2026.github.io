@@ -55,6 +55,7 @@
 - 响应式设计 vs 独立移动站: https://chenjiyong-2026.github.io/guides/responsive-vs-separate-mobile-site — 用 Google 与百度公开文档对照两种移动适配路线的五维差异、标注要求与移动适配工具限额，附场景选型表、五步落地流程与三区分治标注
 - B2B 官网自然搜索流量下滑数据复盘: https://chenjiyong-2026.github.io/guides/organic-traffic-decline-benchmark — 用 WebFX 805 站年度基准与 783 站页面类型研究（2026-12）拆解流量中位跌幅、分位区间、行业与页面类型差异、询盘与点击背离，附五张对照表与五步复盘流程
 - B2B 官网 GEO 效果监测方法论: https://chenjiyong-2026.github.io/guides/geo-visibility-measurement-methodology — 用 Google、Bing、百度三套 AI 搜索官方数据口径与 SE Ranking、Ahrefs、Pew、Gartner 公开研究，讲清题集设计、重复采样、四项指标、归因缺口与五步月度监测流程，附五张对照表与三区分治标注
+- 搜索意图是什么: https://chenjiyong-2026.github.io/guides/what-is-search-intent — 用 Google 评分员指南（2026-12-10 版 §12.7）、Google 搜索中心、Bing 站长指南与百度搜索资源平台公开文档，以及 Broder、Jansen 等、Pew、Gartner 研究，讲清四类意图对照、结果页五步判定、页面匹配与 B2B 询盘词取舍，附五张对照表与三区分治标注
 
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据

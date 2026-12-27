@@ -1,0 +1,199 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = '搜索意图是什么：B2B 官网四类意图的判定、页面匹配与询盘词取舍';
+const description = '用 Google《搜索质量评估员指南》（2026-12-10 版 §12.7）、Google 搜索中心《SEO 入门指南》《针对 Google 搜索的生成式 AI 功能优化您的网站》、Bing 站长指南、百度搜索资源平台《百度搜索优质内容解读》（2023-11-20），以及 Broder（2002）、Jansen 等（2007/2008）、Pew 研究中心（2025-07-22）、Gartner（2026-05-20）的公开资料，讲清搜索意图的定义、四类意图对照、搜索结果页五步判定法、页面类型匹配、B2B 询盘词取舍与生成式引擎下的子问题覆盖，附五张对照表、定义框与三区分治标注。';
+const date = '2026-12-27';
+
+const faq = [
+  { question: '搜索意图和关键词有什么区别？', answer: '【定义】关键词是用户输入的字面，搜索意图是用户想达成的目标。Google《搜索质量评估员指南》（2026-12-10 版）§12.7 原文：“While query interpretation is what a search term means, user intent is what people want to achieve.” 同一个关键词可能对应多种意图，例如“数控车床”既可能是想了解（Know），也可能是比价（Do）或找品牌官网（Website）。' },
+  { question: 'Google 官方把搜索意图分为哪几类？', answer: '【事实】指南 §12.7 分为四类：Know（想了解一个主题，其中 Know Simple 只想要一个简短事实）、Do（想完成动作、购买或找娱乐）、Website（想找特定网站或网页）、Visit-in-person（想找本地商家或地点）。指南同时说明 Know 与 Do 会重叠，很多查询有多个意图（§12.7.2、§12.7.5）。' },
+  { question: '百度官方有没有搜索意图的说法？', answer: '【事实】百度搜索资源平台《百度搜索优质内容解读》（2023-11-20 发布）在“需求满足度高”一节要求：先判断当前 Query 下的“用户精确主需是什么，是想解决什么问题”，再结合主需生产内容，才能获得更好的搜索评分。百度公开文档未给出类似 Google 的四类意图分类表。' },
+  { question: '为什么问句和长查询更值得 B2B 官网关注？', answer: '【事实】Pew 研究中心（2025-07-22）对 68,879 次 Google 搜索的分析显示：1—2 个词的查询仅 8% 出现 AI 摘要，10 个词及以上升至 53%；以 who、what、when、why 等疑问词开头的查询为 60%，含名词与动词的完整句为 36%。问句形态既是 Know 意图的信号，也是 AI 摘要的高频触发条件。' },
+  { question: '一个页面应该对应几个意图？', answer: '【观点】一个页面只服务一个主需，可以在同一页用 H2、H3 覆盖同一任务下的子问题，但不要为每个查询变体另建页面。Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》把主要为操纵排名而批量建页的做法列为规模化内容滥用，并说明 AI 系统能理解没有字面完全匹配的相关内容。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="what-is-search-intent" {faq}>
+  <p>【定义】搜索意图是用户输入查询时想达成的目标，而不是查询字面本身；它决定 B2B 官网该用哪类页面、回答哪些子问题，并帮你在询盘词与泛流量词之间做出取舍。</p>
+
+  <h2>一、什么是搜索意图？先分清哪几个概念？</h2>
+  <h3>1. 哪些术语需要先定义？</h3>
+  <div class="def-box">
+    <p><strong>【定义】搜索意图（Search Intent）</strong>：用户通过搜索想达成的目标。Google《搜索质量评估员指南》（2026-12-10 版）§12.7 原文：“query interpretation is what a search term means, user intent is what people want to achieve.”</p>
+    <p><strong>【定义】主需</strong>：百度《百度搜索优质内容解读》的表述，指当前 Query 下用户明确的核心需求。</p>
+    <p><strong>【定义】多意图查询</strong>：同一查询同时存在 Know、Do 等意图；指南 §12.7.5 举例，搜产品的人可能既想看参数（Know），又想下单（Do）。</p>
+    <p><strong>【定义】意图错配</strong>：页面类型或内容与主导意图不符，如用科普文章承接“厂家报价”。</p>
+  </div>
+
+  <h3>2. Google 官方把意图分成哪四类？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>类型</th><th>指南原文要点（2026-12-10 版）</th><th>B2B 查询示例</th><th>适配页面</th></tr></thead>
+      <tbody>
+        <tr><td>Know / Know Simple</td><td>想了解一个主题；Know Simple 只想要一个快速、具体的事实</td><td>“注塑机锁模力是什么”</td><td>定义文、教程</td></tr>
+        <tr><td>Do</td><td>想完成动作、购买或寻找娱乐</td><td>“注塑机 报价”“伺服电机 供应商”</td><td>产品页、报价页</td></tr>
+        <tr><td>Website</td><td>想找特定网站或网页</td><td>“某品牌 官网”“ERP 登录”</td><td>首页、品牌页</td></tr>
+        <tr><td>Visit-in-person</td><td>想找本地商家或地点</td><td>“无锡 模具厂”</td><td>地区页、联系页</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据指南 §12.7 与 §12.7.1—12.7.4（2026-12-27 查阅）；Know 与 Do 会重叠，四类用于理解用户，并非互斥。</p>
+
+  <h3>3. 业界四类分法和学术三分类怎么对应？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>业界名称</th><th>来源</th><th>对应 Google 四类</th></tr></thead>
+      <tbody>
+        <tr><td>信息型</td><td>Broder（2002）</td><td>Know / Know Simple</td></tr>
+        <tr><td>导航型</td><td>Broder（2002）</td><td>Website</td></tr>
+        <tr><td>交易型</td><td>Broder（2002）</td><td>Do</td></tr>
+        <tr><td>商业调查型</td><td>业界后续补充</td><td>多为 Know 与 Do 重叠</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Broder 在 2002 年 ACM SIGIR Forum 36(2) 把网页搜索分为导航型、信息型、交易型；商业调查型是业界后加，Google 指南没有同名类别。</p>
+
+  <h3>4. 为什么一个查询会同时有多种意图？</h3>
+  <p>【事实】指南 §12.7.5 指出，搜产品的人可能既有 Know 意图（看评测或参数），又有 Do 意图（购买）；§12.7.6 把含多个细节的查询称为多部分查询（multi-part query）。</p>
+  <p>【观点】B2B 询盘词常是多意图：先看参数再要报价；参数、价格区间与询盘入口应放同页，而非拆成两页互抢。</p>
+
+  <h2>二、B2B 买家的搜索意图有哪些数据特征？</h2>
+  <h3>5. 学术研究里各类意图各占多少？</h3>
+  <p>【事实】Jansen、Booth 与 Spink 的搜索日志分类研究（WWW 2007；IPM 2008，据公开摘要与第三方转述）：信息型查询超过 80%，导航型与交易型各约 10%；自动分类准确率约 74%，约四分之一查询意图模糊或多重。</p>
+  <p>【观点】B2B 官网多数自然点击是信息型，用询盘数考核所有内容会误判；信息型页负责被检索、被引用，再导流到产品页。</p>
+
+  <h3>6. B2B 买家一次采购会看多少个来源？</h3>
+  <p>【事实】Gartner 2026-05-20 公布的调查（645 名 B2B 买家，2025 年 8—9 月执行）：45% 在最近一次采购中使用过生成式 AI，平均接触 7 个信息来源，69% 会找销售代表核实 AI 结论。</p>
+  <p>【观点】意图是一条链：行业知识、选型对比、参数与合规、报价与交期、供应商核验；每环对应不同页面，由内链串联。</p>
+
+  <h3>7. 问句和长查询有什么特别之处？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>查询特征</th><th>出现 AI 摘要的比例</th></tr></thead>
+      <tbody>
+        <tr><td>1—2 个词</td><td>8%</td></tr>
+        <tr><td>10 个词及以上</td><td>53%</td></tr>
+        <tr><td>以 who、what、when、why 等疑问词开头</td><td>60%</td></tr>
+        <tr><td>同时含名词与动词的完整句</td><td>36%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】据 Pew 研究中心 2025-07-22 报告（900 名美国成年人、68,879 次 Google 搜索，12,593 次出现 AI 摘要，占 18%；2026-12-27 查阅）。</p>
+  <p>【观点】问句是 Know 意图的显性信号，也是 AI 摘要的高频触发条件；把“是什么、为什么、怎么选”写进 H2 与 H3 并给段落式答案，可同时服务搜索与生成式引擎。</p>
+
+  <h2>三、怎么判断一个词的搜索意图？</h2>
+  <h3>8. 五步判定流程怎么走？</h3>
+  <ol>
+    <li><strong>固定条件</strong>：用无痕窗口、目标市场语言与设备，记录日期。</li>
+    <li><strong>看页面类型</strong>：统计自然结果前 10 名里文章、产品页、工具、视频各占多少。</li>
+    <li><strong>看结果页功能</strong>：精选摘要、AI 概览、商品卡、地图、视频、相关搜索各指向哪种答案。</li>
+    <li><strong>看修饰词</strong>：是什么、怎么、为什么；vs、哪个好；价格、厂家、批发；型号；品牌；城市。</li>
+    <li><strong>用自有数据验证</strong>：Search Console 看页面实际获得的查询与点击，CRM 看是否带来询盘。</li>
+  </ol>
+
+  <h3>9. 搜索结果页的页面类型怎么读？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>自然结果以什么为主</th><th>更可能的主导意图</th><th>该给的页面</th></tr></thead>
+      <tbody>
+        <tr><td>教程、定义、问答</td><td>Know</td><td>定义文、教程</td></tr>
+        <tr><td>对比、评测、选型清单</td><td>Know 与 Do 重叠</td><td>对比表、选型指南＋询盘入口</td></tr>
+        <tr><td>产品页、价格页</td><td>Do</td><td>产品页、报价页</td></tr>
+        <tr><td>品牌官网、登录页</td><td>Website</td><td>首页、品牌页</td></tr>
+        <tr><td>地图、本地商户</td><td>Visit-in-person</td><td>地区页、联系页</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】若前 10 名三种类型混排，说明查询多意图，页面应覆盖主要意图，而非押注单一标签。</p>
+
+  <h3>10. 修饰词和问法有哪些信号？</h3>
+  <ul>
+    <li><strong>Know</strong>：是什么、为什么、怎么、区别、标准。</li>
+    <li><strong>商业调查</strong>：vs、对比、哪个好、推荐、测评。</li>
+    <li><strong>Do（交易）</strong>：价格、报价、厂家、供应商、批发、定制、型号。</li>
+    <li><strong>Website</strong>：品牌名、官网、登录。</li>
+    <li><strong>Visit-in-person</strong>：城市名、附近、地址、电话。</li>
+  </ul>
+  <p>【观点】修饰词只是初筛，须回结果页验证：“XX 价格”若前 10 名多是行情文章，用户可能在看行情而非立即下单。</p>
+
+  <h3>11. 为什么同一个词的含义会随时间变化？</h3>
+  <p>【事实】指南 §12.6 讨论查询含义会随时间变化。</p>
+  <p>【观点】展会、涨价、新国标会把部分 Know 查询推向 Do；建议每季度重跑高价值词的前 10 名。</p>
+
+  <h2>四、意图匹配在页面上怎么落地？</h2>
+  <h3>12. 四类意图各自对应什么页面结构？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>意图</th><th>首屏先给什么</th><th>正文必备</th><th>转化入口</th></tr></thead>
+      <tbody>
+        <tr><td>Know</td><td>直接定义或答案</td><td>步骤、对照表、FAQ、来源</td><td>内链到产品与指南</td></tr>
+        <tr><td>商业调查</td><td>结论与对比表</td><td>维度、参数、场景、局限</td><td>选型咨询、样品申请</td></tr>
+        <tr><td>Do</td><td>产品、规格、价格区间</td><td>参数表、认证、交期、案例</td><td>报价单、询盘、电话</td></tr>
+        <tr><td>Website</td><td>品牌与导航</td><td>关于、产品、联系</td><td>主导航</td></tr>
+        <tr><td>Visit-in-person</td><td>地址、营业时间</td><td>地图、路线、服务范围</td><td>到店预约</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】常见错配是 Know 页先堆品牌宣传、Do 页隐藏起订量与交期。</p>
+
+  <h3>13. 生成式引擎对意图匹配提了什么新要求？</h3>
+  <p>【事实】Google 搜索中心《针对 Google 搜索的生成式 AI 功能优化您的网站》（2026-12-27 查阅）：AI 功能使用检索增强生成（RAG）与查询扇出（query fan-out，把查询拆成多个并行子查询、分别检索后再合成答案的机制）。</p>
+  <p>【事实】同文指出：不必为每种查询变体单独建页，那属于规模化内容滥用；AI 系统也能理解没有字面完全匹配的相关内容。</p>
+  <p>【事实】Bing 站长指南（2026-12-27 查阅）：每个 URL 聚焦一个主题，标题、小标题与内容意图一致，关键信息尽早呈现。</p>
+  <p>【观点】意图匹配正从“关键词出现在标题”转为“同一页把同一任务的子问题答全”。</p>
+
+  <h3>14. 一个页面应该覆盖哪些子问题？</h3>
+  <p>【观点】以“注塑机锁模力怎么选”为例，扇出可能覆盖：锁模力与投影面积的关系、吨位换算、材料差异、常见选型错误、报价区间。把每个子问题写成 H3，先给结论再给依据与来源，而不是逐个子问题另建页面。</p>
+
+  <h3>15. 三区分治在意图分析里怎么标注？</h3>
+  <p>【观点】结果页截图与自有统计标【事实】并注明日期与地区；主导意图判断标【观点】；服务商“按意图优化、保证询盘翻倍”一类说法标【UGC / 待核验】。</p>
+
+  <h2>五、B2B 询盘词该怎么取舍与落地？</h2>
+  <h3>16. 哪类词值得优先投入？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>词类</th><th>典型意图</th><th>离询盘的距离</th><th>建议投入</th></tr></thead>
+      <tbody>
+        <tr><td>型号＋参数、故障</td><td>Know 偏 Do</td><td>近</td><td>高：技术页＋参数表＋咨询入口</td></tr>
+        <tr><td>价格、报价、厂家、批发</td><td>Do</td><td>近</td><td>高：报价页或产品页</td></tr>
+        <tr><td>A vs B、哪个好</td><td>商业调查</td><td>中</td><td>中：对比页＋选型服务</td></tr>
+        <tr><td>是什么、怎么、为什么</td><td>Know</td><td>远</td><td>中：专题与 FAQ，承担引用与内链</td></tr>
+        <tr><td>品牌词</td><td>Website</td><td>近</td><td>必做：首页与品牌页</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】预算有限时，先做“意图强、页面缺”的词；只有搜索量、没想清主需的先放观察表。</p>
+
+  <h3>17. 五步落地流程怎么走？</h3>
+  <ol>
+    <li><strong>建映射表</strong>：一词一行，写主需、页面类型与负责人，避免两页争同一主需。</li>
+    <li><strong>定主需</strong>：每页只写一个主需，标题与首屏直接回应，其余意图用 H3 与内链承接。</li>
+    <li><strong>补子问题</strong>：按查询扇出列 5—8 个子问题，逐条给出有来源的答案。</li>
+    <li><strong>接转化</strong>：Know 页答完问题后给下一步链接；Do 页首屏给报价入口与电话。</li>
+    <li><strong>月度复盘</strong>：Search Console 查查询与点击，CRM 查来源词，合并重复页面。</li>
+  </ol>
+
+  <h3>18. 哪些做法属于意图错配或黑帽？</h3>
+  <p>【事实】百度《百度搜索网页标题规范》（2018-11-14 发布）要求标题与正文相符，不允许虚假与堆砌；Google 垃圾内容政策把欺骗性标题与规模化内容滥用列为违规（2026-12-27 查阅）。</p>
+  <p>【UGC / 待核验】“按意图铺 1000 个问答页就能包询盘”“保证被 AI 引用”等说法，在 Google、Bing、百度公开文档中均无依据。</p>
+  <p>【观点】三种常见错配：信息页硬塞询盘弹窗；对比页只夸己方；把品牌词点击算成内容获客。</p>
+
+  <h2>六、结论是什么？</h2>
+  <p>【观点】搜索意图的价值，是把“写什么、做成什么页、先做哪个词”放进同一张表：先看结果页类型与修饰词定主导意图，再用官方分类与自有数据验证；页面只服务一个主需，并用 H3 覆盖查询扇出的子问题——Know 页负责被引用与导流，Do 页负责承接询盘。延伸阅读：<a href="/guides/keyword-research">《关键词研究入门》</a>、<a href="/guides/what-is-geo">《GEO 是什么》</a>、<a href="/guides/title-tag-vs-h1">《Title 标签 vs H1 标题》</a>、<a href="/guides/topic-cluster-methodology">《B2B 官网主题集群方法论》</a>。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容运营与询盘数据分析；本文为公开文档与研究的梳理及方法建议，不构成对任何平台判定或站点效果的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google《Search Quality Rater Guidelines: General Guidelines》（2026-12-10 版，§0.1、§12.5、§12.6、§12.7、§12.7.1—12.7.6；2026-12-27 查阅）；② Google 搜索中心《Optimizing your website for generative AI features on Google Search》（RAG、查询扇出、规模化内容滥用；2026-12-27 查阅）；③ Microsoft《Bing Webmaster Guidelines》（单主题 URL、标题小标题与内容意图一致；2026-12-27 查阅）；④ 百度搜索资源平台《百度搜索优质内容解读》（2023-11-20 发布，“需求满足度高”一节；2026-12-27 查阅）；⑤ 百度搜索资源平台《百度搜索网页标题规范》（2018-11-14 发布；2026-12-27 查阅）；⑥ Broder, A.（2002）. A taxonomy of web search. ACM SIGIR Forum, 36(2), 3–10；⑦ Jansen, B. J., Booth, D. L., & Spink, A.（2007）WWW 2007, 1149–1150；（2008）Information Processing and Management, 44(3), 1251–1266（据公开摘要与第三方转述）；⑧ Pew Research Center（2025-07-22）《Google users are less likely to click on links when an AI summary appears in the results》（900 名美国成年人、68,879 次搜索；2026-12-27 查阅）；⑨ Gartner 新闻稿（2026-05-20，645 名 B2B 买家，2025 年 8—9 月执行；2026-12-27 查阅）。⑥⑦为学术研究，样本为通用网页搜索日志；⑧为美国成年用户样本；⑨为第三方调查，均不可直接外推到所有市场。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
