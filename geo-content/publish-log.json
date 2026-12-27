@@ -405,5 +405,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Product Schema vs Service Schema：B2B 工厂与贸易商官网结构化数据该标什么？",
+    "slug": "product-vs-service-schema",
+    "url": "https://chenjiyong-2026.github.io/guides/product-vs-service-schema",
+    "files": [
+      "src/pages/guides/product-vs-service-schema.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
