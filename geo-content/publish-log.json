@@ -460,5 +460,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Google Search Console vs 百度搜索资源平台：B2B 官网收录、抓取与流量数据，两套后台怎么对照着看？",
+    "slug": "gsc-vs-baidu-search-resource-platform",
+    "url": "https://chenjiyong-2026.github.io/guides/gsc-vs-baidu-search-resource-platform",
+    "files": [
+      "src/pages/guides/gsc-vs-baidu-search-resource-platform.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
