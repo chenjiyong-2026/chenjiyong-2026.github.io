@@ -76,6 +76,8 @@
 
 - URL 结构 FAQ: https://chenjiyong-2026.github.io/guides/b2b-url-structure-faq — 用 Google 网址结构文档、SEO 入门指南与百度优化指南 2.0，回答目录层级、中英文路径、连字符、大小写、参数、重复地址与改版顺序的 16 个疑问，附六张对照表
 
+- Google Search Console vs 百度搜索资源平台: https://chenjiyong-2026.github.io/guides/gsc-vs-baidu-search-resource-platform — 逐项对照两套后台的收录、抓取、提交与流量口径，附五张对照表与五步月度对账流程
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
