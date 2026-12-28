@@ -449,5 +449,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "B2B 官网 URL 结构 FAQ：目录层级、中文路径、参数与大小写，16 个疑问怎么处理？",
+    "slug": "b2b-url-structure-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-url-structure-faq",
+    "files": [
+      "src/pages/guides/b2b-url-structure-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
