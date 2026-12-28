@@ -493,5 +493,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "B2B 官网内链建设 FAQ：锚文本、导航、面包屑与相关推荐，16 个疑问怎么安排？",
+    "slug": "b2b-internal-linking-faq",
+    "url": "https://chenjiyong-2026.github.io/guides/b2b-internal-linking-faq",
+    "files": [
+      "src/pages/guides/b2b-internal-linking-faq.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
