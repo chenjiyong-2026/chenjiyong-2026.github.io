@@ -1,0 +1,202 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网 URL 结构 FAQ：目录层级、中文路径、参数与大小写，16 个疑问怎么处理？';
+const description = '用 Google 搜索中心《URL structure best practices for Google Search》《SEO 入门指南》、百度搜索资源平台《百度搜索引擎优化指南 2.0》（2014-12-12）与 IETF STD 66（RFC 3986）等公开资料，回答 B2B 官网 URL 结构、目录层级、中英文路径、连字符、大小写、参数写法、百分号编码、重复地址收敛、改版顺序与多语言方案的 16 个疑问，附六张对照表、URL 变体测算与三区分治标注。';
+const date = '2026-12-28';
+
+const faq = [
+  { question: 'URL 里要不要放产品关键词？', answer: '【事实】Google《SEO 入门指南》写明：域名或网址路径中的关键词，除了显示在面包屑导航中之外，对排名几乎没有影响；同一指南仍建议网址包含对用户有用的词（2026-12-28 查阅）。百度指南把 URL 的价值放在让用户判断网页内容与网站结构（2014-12-12）。【观点】放一个准确名词即可，不值得为关键词牺牲可读性。' },
+  { question: '中文 URL 百度和 Google 都能收录吗？', answer: '【事实】Google 要求非 ASCII 字符在链接中做百分号编码；百度指南要求不添加不能被系统自动识别为 URL 组成部分的字符（2026-12-28 查阅）。两家公开文档均未称中文路径会降权。【观点】中文路径可被访问，但复制、分享与统计更易出错，B2B 站优先用英文或拼音。' },
+  { question: '单词之间用连字符还是下划线？', answer: '【事实】Google URL 文档建议用连字符（-）分隔单词，不推荐下划线（_）或直接连写，理由是连字符更能表达词边界（2026-12-28 查阅）。【观点】对外分享的链接用 /stainless-steel-valve/ 这类写法更稳，拼音整词连续写即可。' },
+  { question: '大小写和结尾斜杠要怎么定？', answer: '【事实】Google 的 URL 处理区分大小写，/APPLE 与 /apple 是两条 URL；若服务器不区分，建议统一大小写（2026-12-28 查阅）。结尾斜杠带与不带，两家文档均未规定，属工程约定。【观点】全站统一一种写法，另一种 301 跳转，sitemap 与内链只写选定形式。' },
+  { question: '老站批量改 URL 会不会丢排名？', answer: '【事实】百度指南建议改版、换域名时用 301 并配合百度搜索资源平台的网站改版工具；Google 建议重复内容用 301 或 rel="canonical" 收敛（2026-12-28 查阅）。【观点】影响取决于映射是否一对一、内链与 sitemap 是否同步更新，不宜一刀切批量替换。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="b2b-url-structure-faq" {faq}>
+  <p>【定义】URL 结构是网站为每个页面分配路径、命名与层级的规则体系，为 B2B 官网提供可抓取、可归并、可读的索引入口。</p>
+
+  <h2>一、URL 结构是什么，为什么 B2B 官网要单独规划？</h2>
+
+  <h3>1. URL 结构、规范 URL 与百分号编码分别是什么？</h3>
+  <div class="def-box">
+    <p><strong>【定义】URL 结构</strong>：网站为页面分配的路径、命名与层级规则，决定每个页面的地址以及页面之间的关系。</p>
+    <p><strong>【定义】规范 URL（canonical URL）</strong>：同一内容有多个地址时被选中对外展示的那一个，可用 301 或 canonical 指定。</p>
+    <p><strong>【定义】百分号编码（percent-encoding）</strong>：把非 ASCII 字符或保留字符转成 %XX 形式写入 URL 的规则。</p>
+    <p><strong>【定义】URL 片段（fragment）</strong>：URL 中 # 之后的部分；Google 搜索一般不支持用片段切换页面内容。</p>
+  </div>
+  <p>【事实】Google 搜索支持 IETF STD 66（RFC 3986）定义的 URL，保留字符须百分号编码（Google 搜索中心，2026-12-28 查阅）。</p>
+  <p>【观点】B2B 官网产品线长、型号多，URL 若随手生成，重复页与参数页会先占用抓取预算。</p>
+
+  <h3>2. 百度与 Google 的官方要求有什么不同？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>百度《百度搜索引擎优化指南 2.0》（2014-12-12）</th><th>Google 搜索中心（2026-12-28 查阅）</th></tr></thead>
+      <tbody>
+        <tr><td>基本要求</td><td>创建有描述性、规范、简单的 URL</td><td>遵循 IETF STD 66，URL 须可抓取</td></tr>
+        <tr><td>可读性</td><td>用户能从 URL 判断内容与网站结构</td><td>用可读单词而非长 ID，语言贴合受众</td></tr>
+        <tr><td>动态参数</td><td>动态或静态对搜索引擎没有影响，但应减少变量参数</td><td>尽量少用参数，删去不改变内容的参数</td></tr>
+        <tr><td>重复地址</td><td>同一网页只对应一个 URL，其余 301 或 robots.txt 屏蔽</td><td>区分大小写，重复内容用 301 或 canonical 收敛</td></tr>
+        <tr><td>子域名</td><td>不要滥用子域名，内容互访可能被当重复内容去重</td><td>子域名与子目录按业务需要选择，未设优劣</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】百度指南原文写明“正常的动态 url 对搜索引擎没有影响”，并建议不把 Session id、统计代码放进 URL（2014-12-12，2026-12-28 查阅）。</p>
+  <p>【观点】两家口径不冲突：技术形式放宽，治理重点都在地址归并与可读性。</p>
+
+  <h3>3. URL 里放关键词能提升排名吗？</h3>
+  <p>【事实】Google《SEO 入门指南》写明：域名或网址路径中的关键词，除了显示在面包屑导航中之外，对排名几乎没有影响；同一指南仍建议网址含对用户有用的词（2026-12-28 查阅）。</p>
+  <p>【事实】百度指南把 URL 的价值放在让用户“判断网页内容以及网站结构，并预测将要看到的内容”（2014-12-12，2026-12-28 查阅）。</p>
+  <p>【UGC / 待核验】建站服务商常称“URL 加关键词权重翻倍”“静态 .html 后缀更受青睐”，未见两家官方文档支持。</p>
+  <p>【观点】URL 里的词服务的是采购方识别与点击，放一个准确名词即可。</p>
+
+  <h2>二、目录层级与命名：英文、拼音还是中文？</h2>
+
+  <h3>4. 目录层级越浅越好吗？</h3>
+  <p>【事实】Google《SEO 入门指南》指出，用目录把相似主题归组，有助于 Google 了解各目录网址的变化频率并据此调整抓取（2026-12-28 查阅）。</p>
+  <p>【观点】B2B 官网按“产品—系列—型号”分层，详情页控制在 2 至 4 层，系列差异不大可省去该层。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>页面类型</th><th>推荐写法</th><th>不推荐写法</th></tr></thead>
+      <tbody>
+        <tr><td>产品分类页</td><td>/products/flange/</td><td>/product_list.php?cid=12</td></tr>
+        <tr><td>产品详情页</td><td>/products/flange/weld-neck-flange/</td><td>/products/1024.html</td></tr>
+        <tr><td>型号参数页</td><td>/products/flange/weld-neck-flange/dn50-pn16/</td><td>/index.php?m=goods&amp;id=8891</td></tr>
+        <tr><td>技术资料页</td><td>/downloads/cad-drawings/</td><td>/down.aspx?id=77&amp;type=3</td></tr>
+        <tr><td>客户案例页</td><td>/cases/chemical-plant/</td><td>/case/2023/08/15/12345.html</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】右列并非打不开，只是带不出层级与主题，也不便于按目录统计收录。</p>
+
+  <h3>5. 用英文、拼音还是中文路径？</h3>
+  <p>【事实】Google 的 URL 文档建议使用受众语言中的词（含音译词），非 ASCII 字符在链接的 href 中应做百分号编码（2026-12-28 查阅）。</p>
+  <p>【事实】百度指南要求不添加不能被系统自动识别为 URL 组成部分的字符，如分号、逗号等（2014-12-12，2026-12-28 查阅）。</p>
+  <p>【观点】外贸站用英文，内贸站用拼音；中文路径可访问，但复制与统计易出错，非必要不用。</p>
+
+  <h3>6. 单词之间用连字符还是下划线？</h3>
+  <p>【事实】Google URL 文档建议用连字符（-）分隔单词，不推荐下划线（_）或直接连写：下划线在编程中常表示同一概念，连字符更能表达词边界（2026-12-28 查阅）。</p>
+  <p>【观点】/stainless-steel-valve/ 比 /stainless_steel_valve/ 更经得起复制到聊天工具与邮件后的识别。</p>
+
+  <h3>7. 大小写与结尾斜杠怎么统一？</h3>
+  <p>【事实】Google 的 URL 处理区分大小写，/APPLE 与 /apple 是两个各有内容的 URL；若服务器不区分，应对全部文本统一大小写（2026-12-28 查阅）。</p>
+  <p>【观点】结尾斜杠带与不带，两家文档都未规定，属工程约定：选定一种，另一种 301 跳转，sitemap 与内链只写选定形式。</p>
+
+  <h2>三、参数与特殊字符：哪些写法会把 URL 数量放大？</h2>
+
+  <h3>8. URL 参数的标准写法是什么？</h3>
+  <p>【事实】Google 建议以等号（=）连接参数名与值、以和号（&amp;）追加参数，同一参数的多个取值可用逗号分隔（2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>写法</th><th>示例</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>推荐</td><td>/category?category=dresses&amp;sort=low-to-high</td><td>= 与 &amp; 的常规写法</td></tr>
+        <tr><td>可接受</td><td>/category?category=dresses&amp;color=purple,pink,salmon</td><td>逗号罗列同一参数的多个值</td></tr>
+        <tr><td>不推荐</td><td>/category?[category:dresses][sort:price-low-to-high]</td><td>冒号与方括号，或双逗号分隔</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Google 把推广参数、排序参数与会话 ID 归为无关参数，建议避免在 URL 中使用 session ID，改用 cookie（2026-12-28 查阅）。</p>
+  <p>【事实】百度指南同样建议不把 Session id、统计代码等不必要内容放入 URL（2014-12-12，2026-12-28 查阅）。</p>
+  <p>【观点】询盘来源、广告点击与客服会话都可能追加参数，上线前应让技术从索引版本中剔除。</p>
+
+  <h3>9. 筛选参数为什么会让 URL 数量膨胀？</h3>
+  <p>【事实】Google 指出，可叠加的筛选会让同一批商品的列表视图激增，而 Googlebot 只需少量列表即可到达每个条目页（2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>变体来源</th><th>常见取值</th><th>收敛方式</th></tr></thead>
+      <tbody>
+        <tr><td>协议</td><td>http、https</td><td>301 到 https</td></tr>
+        <tr><td>主机名</td><td>带 www、不带 www</td><td>301 到主域</td></tr>
+        <tr><td>结尾斜杠</td><td>带、不带</td><td>301 到约定形式</td></tr>
+        <tr><td>字母大小写</td><td>全小写、首字母大写</td><td>模板层统一小写</td></tr>
+        <tr><td>合计（【观点 / 测算示例】）</td><td>2×2×2×2＝16 个地址</td><td>叠加 3 种排序参数后为 48 个</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】这组数字不是平台统计，只用于说明规范不统一时地址会成倍增加；筛选页治理见<a href="/guides/b2b-category-filter-page-faq">分类页与筛选参数页 FAQ</a>。</p>
+
+  <h3>10. 中文、空格与特殊字符怎么处理？</h3>
+  <p>【事实】Google 要求保留字符须百分号编码，非 ASCII 字符在链接中应编码，例如“杂货/薄荷”写作 /%E6%9D%82%E8%B4%A7/%E8%96%84%E8%8D%B7/（2026-12-28 查阅）。</p>
+  <p>【观点】空格会变成 %20 或加号，长链接在邮件里容易断行；产品名含括号、加号时，路径只保留字母、数字与连字符。</p>
+  <p>【UGC / 待核验】部分建站商称中文 URL 会被降权，公开文档未见此表述，两家只规定了字符写法与地址归并（2026-12-28 查阅）。</p>
+
+  <h3>11. 带 # 的地址算独立页面吗？</h3>
+  <p>【事实】Google 文档不建议用 URL 片段切换页面内容，说明 Google 搜索一般不支持片段，例如 /#/potatoes；若用 JavaScript 改变内容，应使用 History API（2026-12-28 查阅）。</p>
+  <p>【观点】早期 B2B 站常见的 #! 路由、点标签页就改 # 的详情页，改版时应改为真实路径并 301。</p>
+
+  <h2>四、重复 URL、改版与多语言站点怎么收口？</h2>
+
+  <h3>12. 同一内容出现多个 URL 有哪些来源？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>来源</th><th>示例</th><th>处理方式</th></tr></thead>
+      <tbody>
+        <tr><td>协议</td><td>http:// 与 https://</td><td>301 到 https</td></tr>
+        <tr><td>主机名</td><td>带 www 与裸域</td><td>301 到主域</td></tr>
+        <tr><td>默认文档</td><td>/index.php 与 /</td><td>301 或 robots.txt 屏蔽</td></tr>
+        <tr><td>结尾斜杠</td><td>/flange 与 /flange/</td><td>301 到约定形式</td></tr>
+        <tr><td>跟踪参数</td><td>?utm_source=…</td><td>canonical 指向无参数版本</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】百度指南给出五条处理办法：只用正常形式 URL、不放 Session id 与统计代码、不同形式 301 到正常形式、备用域名 301 到主域、用 robots.txt 禁止 Baiduspider 抓取（2014-12-12，2026-12-28 查阅）。</p>
+  <p>【事实】Google《SEO 入门指南》称，内容可通过多个网址访问属于效率问题，不会触发人工处置；无法重定向时可用 rel="canonical"（2026-12-28 查阅）。</p>
+  <p>【观点】已存在的重复地址不必紧张，但新站应在模板层避免生成。</p>
+
+  <h3>13. 改 URL 要按什么顺序做？</h3>
+  <ol>
+    <li><strong>盘点</strong>：导出有外链、有询盘、有排名的旧 URL，标出保留与替换。</li>
+    <li><strong>映射</strong>：为每个旧 URL 指定一对一的新 URL，跳转不串成多跳链。</li>
+    <li><strong>跳转</strong>：旧地址 301 到新地址，参数页用规则批量映射，不用 302 试运行。</li>
+    <li><strong>同步</strong>：更新内链、导航、sitemap、canonical 与结构化数据里的 URL。</li>
+    <li><strong>复核</strong>：两到四周内查看 404、收录量与 Search Console 抓取报告。</li>
+  </ol>
+  <p>【事实】百度指南建议改版、更换域名时使用 301，并配合站长平台（现百度搜索资源平台）的网站改版工具（2014-12-12，2026-12-28 查阅）。</p>
+  <p>【观点】映射表是改版留痕的核心，也是排查漏跳转的清单。</p>
+
+  <h3>14. 多语言站用子目录还是子域名？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>方案</th><th>示例</th><th>官方口径</th><th>适用场景</th></tr></thead>
+      <tbody>
+        <tr><td>国家域名</td><td>example.de</td><td>Google URL 文档列为推荐示例</td><td>深耕单一国家市场</td></tr>
+        <tr><td>子目录</td><td>example.com/de/</td><td>Google URL 文档列为推荐示例</td><td>多语言共用主域</td></tr>
+        <tr><td>子域名</td><td>de.example.com</td><td>百度提醒互访易被当重复内容；Google 称按业务选择</td><td>独立团队独立运营</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】外贸 B2B 站常用 /en/、/de/ 子目录，再用 hreflang 标注语言与地区，规则见<a href="/guides/what-is-hreflang">hreflang 教程</a>。</p>
+
+  <h3>15. 上线前怎么自检 URL？</h3>
+  <ol>
+    <li>大小写：同一路径只有小写一种可访问，其余 301。</li>
+    <li>斜杠：全站统一，sitemap 与内链写法一致。</li>
+    <li>参数：跟踪、排序、会话参数不出现在 sitemap 与 canonical 中。</li>
+    <li>重复：http、www、index.php 等入口都已 301 到主形式。</li>
+    <li>链接：非 ASCII 字符已编码，站内链接用根相对路径或完整地址。</li>
+  </ol>
+
+  <h2>五、常见误区与证据口径怎么交代？</h2>
+
+  <h3>16. 哪些说法查不到官方依据，本文口径是什么？</h3>
+  <p>【UGC / 待核验】“URL 带关键词权重翻倍”“中文 URL 必然降权”“必须 .html 静态后缀”等说法，在 Google 搜索中心与百度搜索资源平台的公开文档中未见对应表述。</p>
+  <p>【事实】两家文档对 URL 的公开要求集中在字符规范、可读性、一页一址与重复地址收敛（2026-12-28 查阅）。</p>
+  <p>【观点】本文按三区分治标注：【事实】可回溯到官方文档；【观点】为作者判断；【UGC / 待核验】为第三方说法。局限是两家未公布 URL 权重系数，单条 URL 的影响无法外部验证。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容治理与询盘数据分析；本文为公开平台文档的梳理及方法建议，不构成对任何平台收录、排名、引用或询盘数量的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《URL structure best practices for Google Search》② Google 搜索中心《SEO 入门指南》（搜索引擎优化入门指南）③ 百度搜索资源平台《百度搜索引擎优化指南 2.0》（2014-12-12）④ IETF STD 66 / RFC 3986《Uniform Resource Identifier (URI): Generic Syntax》⑤ Google 搜索中心《管理多面向导航网址的抓取》。以上均于 2026-12-28 查阅，平台文档与产品形态会调整，请以原文最新版本为准。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>

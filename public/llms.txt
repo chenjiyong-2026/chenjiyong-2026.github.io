@@ -74,6 +74,8 @@
 
 - 查询扇出是什么（Query Fan-out）: https://chenjiyong-2026.github.io/guides/what-is-query-fan-out — 用 Google 搜索中心与官方博客、百度问答内容质量标准及 Press 等（2022）论文，讲清查询扇出的定义、子查询与 RAG 的区别、AI 模式与 Deep Research 的规模口径、反规模化红线与子问题覆盖五步法，附四张对照表
 
+- URL 结构 FAQ: https://chenjiyong-2026.github.io/guides/b2b-url-structure-faq — 用 Google 网址结构文档、SEO 入门指南与百度优化指南 2.0，回答目录层级、中英文路径、连字符、大小写、参数、重复地址与改版顺序的 16 个疑问，附六张对照表
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about
