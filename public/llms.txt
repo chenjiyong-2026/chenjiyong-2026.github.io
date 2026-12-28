@@ -78,6 +78,8 @@
 
 - Google Search Console vs 百度搜索资源平台: https://chenjiyong-2026.github.io/guides/gsc-vs-baidu-search-resource-platform — 逐项对照两套后台的收录、抓取、提交与流量口径，附五张对照表与五步月度对账流程
 
+- AI 爬虫抓取数据复盘: https://chenjiyong-2026.github.io/guides/ai-crawler-log-data-review — 用 OpenAI、Anthropic、Perplexity 与 Google 官方爬虫文档、Cloudflare 2026 年度回顾与抓取-引荐比数据，给出训练/搜索/用户触发三类爬虫的放行策略、五步日志复盘流程与 30 天模拟测算
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about

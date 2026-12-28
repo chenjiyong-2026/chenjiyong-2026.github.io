@@ -1,0 +1,181 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'AI 爬虫抓取数据复盘：B2B 官网日志里的 GPTBot、ClaudeBot 与 OAI-SearchBot，该放行还是拦截？';
+const description = '依据 OpenAI、Anthropic、Perplexity 官方爬虫文档，Google 爬虫总览、《Google-Extended》说明与 Search Console《Search generative AI control》帮助（2026-08-31 全量推出），Cloudflare 2026 年度回顾（2026-12-16）与 2026-04 抓取-引荐比数据，以及百度搜索资源平台《平台工具使用手册·robots》（2020-08-14），讲清训练爬虫、搜索型 AI 爬虫与用户触发抓取的区别，附五张对照表、五步日志复盘流程与一份标注为模拟的 30 天日志测算。';
+const date = '2026-12-28';
+
+const faq = [
+  { question: 'GPTBot 和 OAI-SearchBot 有什么区别？要不要都拦？', answer: '【事实】OpenAI 文档写明：GPTBot 抓取的内容用于训练基础模型；OAI-SearchBot 用于在 ChatGPT 的搜索功能中展示网站，被其拒绝的站点不会出现在 ChatGPT 搜索答案中，但仍可能作为导航链接出现（2026-12-28 查阅）。【观点】B2B 官网通常放行 OAI-SearchBot，对 GPTBot 按目录限速或拦截，而不是一并拒绝。' },
+  { question: '拦住 ClaudeBot，会影响 Claude 回答里引用我们吗？', answer: '【事实】Anthropic 文档列出三个爬虫：ClaudeBot 用于训练、Claude-SearchBot 用于搜索索引质量、Claude-User 处理用户当场提问；禁止 Claude-SearchBot 会降低网站在用户搜索结果中的可见性（2026-11-05 版，2026-12-28 查阅）。【观点】只拦 ClaudeBot 不会切断搜索引用，但训练数据里不会再有你的页面。' },
+  { question: '拦截 AI 爬虫会影响 Google 或百度的收录与排名吗？', answer: '【事实】Google 说明 Google-Extended 是 robots.txt 中的产品令牌而非独立爬虫，不影响网站是否被 Google 搜索收录，也不作为排名信号（2026-12-28 查阅）。【观点】在 robots.txt 里单列训练类 UA，不会改变 Googlebot 与 Baiduspider 的抓取行为。' },
+  { question: '在 robots.txt 里禁止 AI 爬虫，它们就一定不来了吗？', answer: '【事实】Perplexity 文档写明 Perplexity-User 由用户触发，一般会忽略 robots.txt 规则；OpenAI 文档写明 ChatGPT-User 由用户发起，robots.txt 规则可能不适用（2026-12-28 查阅）。【观点】robots.txt 约束的是自动爬取，用户触发的实时打开要在 WAF 层另设规则。' },
+  { question: '日志里 AI 爬虫占到多少才算正常？有行业基准吗？', answer: '【UGC / 待核验】第三方工具给出的“AI 爬虫占比行业基准”未见平台认证或公开方法论，不宜直接引用。【观点】可参照的只有 Cloudflare 2026 年度回顾的全局口径（11 月搜索爬虫约占已验证机器人请求 19%、AI 训练爬虫约 18%），但它统计的是 Cloudflare 网络的流量，不是单个 B2B 站点的标准。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="ai-crawler-log-data-review" {faq}>
+  <p>【定义】AI 爬虫日志复盘是统计服务器日志中各 AI 用户代理的请求量、路径与状态码，对照公开抓取与引荐数据归因，为 B2B 官网放行、限速或拦截提供依据。</p>
+
+  <h2>一、AI 爬虫是什么，日志里为什么多出这些访客？</h2>
+
+  <h3>1. AI 爬虫、训练爬虫与用户触发抓取分别是什么？</h3>
+  <div class="def-box">
+    <p><strong>【定义】AI 爬虫</strong>：为生成式 AI 产品抓取或获取网页内容的程序，按用途分为训练、搜索索引与用户触发三类。</p>
+    <p><strong>【定义】训练爬虫</strong>：批量抓取网页、用于改进基础模型的爬虫，如 GPTBot、ClaudeBot，通常不直接带来访问。</p>
+    <p><strong>【定义】搜索型 AI 爬虫</strong>：为 AI 搜索答案建立索引并展示链接的爬虫，如 OAI-SearchBot、Claude-SearchBot、PerplexityBot。</p>
+    <p><strong>【定义】用户触发抓取器（fetcher）</strong>：用户提问时临时打开某个网页的程序，如 ChatGPT-User、Perplexity-User，按次请求，不作自动爬取。</p>
+  </div>
+  <p>【事实】Google 把自家客户端分为常见爬虫、特殊爬虫与用户触发抓取器三类，并提醒 HTTP User-Agent 可以被伪造，需结合 IP 与反向 DNS 核验（Google 爬虫总览，2026-12-28 查阅）。</p>
+  <p>【观点】日志复盘的头一件事不是拦截，而是把 UA 归进这几类：用途不同，价值与成本也不同。</p>
+
+  <h3>2. 主流 AI 爬虫的 UA 与用途怎么对照？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>UA</th><th>运营方</th><th>主要用途</th><th>robots.txt 表现</th></tr></thead>
+      <tbody>
+        <tr><td>GPTBot</td><td>OpenAI</td><td>训练基础模型</td><td>遵守</td></tr>
+        <tr><td>OAI-SearchBot</td><td>OpenAI</td><td>ChatGPT 搜索展示</td><td>遵守，拒绝后不进搜索答案</td></tr>
+        <tr><td>ChatGPT-User</td><td>OpenAI</td><td>用户当场提问</td><td>用户触发，规则可能不适用</td></tr>
+        <tr><td>ClaudeBot</td><td>Anthropic</td><td>训练</td><td>遵守，支持 Crawl-delay</td></tr>
+        <tr><td>Claude-SearchBot</td><td>Anthropic</td><td>搜索索引</td><td>遵守，禁止后可见性下降</td></tr>
+        <tr><td>Claude-User</td><td>Anthropic</td><td>用户当场提问</td><td>遵守，可被禁止</td></tr>
+        <tr><td>PerplexityBot</td><td>Perplexity</td><td>搜索结果展示</td><td>遵守</td></tr>
+        <tr><td>Perplexity-User</td><td>Perplexity</td><td>用户当场提问</td><td>一般不遵守</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Anthropic 文档列出 ClaudeBot、Claude-SearchBot、Claude-User 三个爬虫，支持 robots.txt 的 Crawl-delay 扩展，并自 2026-10-30 起识别“不用于 AI 训练”的机器可读偏好信号（2026-11-05 版，2026-12-28 查阅）。</p>
+
+  <h3>3. 2026 年机器人流量涨到什么程度？</h3>
+  <p>【事实】Cloudflare 2026 年度回顾显示，全年机器人请求数超过人类，约五分之三的 HTML 请求来自机器人；到 11 月，搜索爬虫约占已验证机器人请求 19%，AI 训练爬虫约 18%，Google 的份额从 1 月 37% 降至 26%（Cloudflare 新闻稿，2026-12-16，2026-12-28 查阅）。</p>
+  <p>【事实】同一回顾称，AI 训练爬虫在 2 月的抓取量一度超过 Googlebot，到 11 月搜索爬虫重新靠前；Claude 在 9 月超过 ChatGPT，第四季度平均占 AI 智能体请求的 50%（同上）。</p>
+  <p>【观点】日志里“多出来的访客”多数不是采购员；不单独统计，就分不清带宽涨了是因为询盘变多还是训练爬虫变勤。</p>
+
+  <h2>二、公开数据：抓取与引荐的比例有多悬殊？</h2>
+
+  <h3>4. 抓取-引荐比是什么，各家差多少？</h3>
+  <p>【定义】抓取-引荐比（crawl-to-refer ratio）是某平台爬虫抓取网页的次数与其带来的引荐访问次数之比，数值越高，说明取走的多、带回的少。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>运营方</th><th>每 1 次引荐对应抓取次数</th></tr></thead>
+      <tbody>
+        <tr><td>Anthropic</td><td>8,800</td></tr>
+        <tr><td>OpenAI</td><td>993.3</td></tr>
+        <tr><td>Perplexity</td><td>152.9</td></tr>
+        <tr><td>微软</td><td>30.4</td></tr>
+        <tr><td>Google</td><td>5.6</td></tr>
+        <tr><td>DuckDuckGo</td><td>1.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】上表为 Cloudflare 统计的 2026-04-01 至 04-07 网页活动（不含原生应用），经 Business Insider 于 2026-04 报道（2026-12-28 查阅）。</p>
+  <p>【观点】这组比例只说明量级：问答与训练类抓取很少直接回访，搜索类更接近传统的“抓取换流量”。</p>
+
+  <h3>5. 为什么训练爬虫与搜索爬虫不能一起拦？</h3>
+  <p>【事实】Google 说明 Google-Extended 是 robots.txt 中的产品令牌，不是独立爬虫；它不影响网站是否被 Google 搜索收录，也不作为排名信号；要管理 AI 概览与 AI 模式的引用，应使用 Search Console 的 Search generative AI control（2026-12-28 查阅）。</p>
+  <p>【事实】该控制截至 2026-08-31 已向全球所有网站推出，默认“纳入”；选择排除后，内容一般在控制生效后 1–2 天内退出相关生成式 AI 功能，个别内容更久；它不影响 AI 训练，也不影响搜索其他部分的收录与排名（Search Console 帮助，2026-12-28 查阅）。</p>
+  <p>【观点】训练类可以谈条件，搜索类一旦拦掉，等于主动退出 AI 答案的候选池。</p>
+
+  <h3>6. 这些数字能直接套到单个 B2B 官网吗？</h3>
+  <p>【UGC / 待核验】Anthropic 曾对 Cloudflare 的统计方法提出质疑，并表示随着新功能推出，引荐流量在增长（Business Insider，2026-04，2026-12-28 查阅）；该说法未见独立第三方复核。</p>
+  <p>【观点】Cloudflare 的口径是其网络内的全局流量，不是单个站点的基准；B2B 官网页面少、样本小，月度波动大，只适合与自己的上月对比。</p>
+
+  <h2>三、案例复盘：一家工业阀门官网的 30 天日志怎么读？</h2>
+
+  <h3>7. 案例的样本口径与字段是什么？</h3>
+  <p>【观点 / 测算示例，非真实站点数据】以下为模拟案例：某工业阀门制造商官网 30 天共 86,000 条 HTML 请求（已剔除图片、脚本等静态资源），按 UA、IP、路径、状态码与来源（Referer）五个字段分组，并先用官方 IP 段核验 UA。</p>
+  <p>【观点】容易被忽略的是路径与状态码：训练爬虫大量命中 PDF 手册与旧参数页，往往才是带宽与 404 的来源。</p>
+
+  <h3>8. 30 天日志读出了哪四组数据？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>UA</th><th>类型</th><th>请求数</th><th>占 HTML 请求</th><th>200 占比</th></tr></thead>
+      <tbody>
+        <tr><td>Baiduspider</td><td>搜索</td><td>21,500</td><td>25.0%</td><td>96%</td></tr>
+        <tr><td>Googlebot</td><td>搜索</td><td>12,900</td><td>15.0%</td><td>98%</td></tr>
+        <tr><td>GPTBot</td><td>训练</td><td>6,450</td><td>7.5%</td><td>91%</td></tr>
+        <tr><td>ClaudeBot</td><td>训练</td><td>4,300</td><td>5.0%</td><td>88%</td></tr>
+        <tr><td>OAI-SearchBot</td><td>搜索</td><td>1,720</td><td>2.0%</td><td>97%</td></tr>
+        <tr><td>Claude-SearchBot</td><td>搜索</td><td>860</td><td>1.0%</td><td>全为 200</td></tr>
+        <tr><td>PerplexityBot</td><td>搜索</td><td>430</td><td>0.5%</td><td>全为 200</td></tr>
+        <tr><td>未知 UA</td><td>待核验</td><td>2,580</td><td>3.0%</td><td>62%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点 / 测算示例】八类合计 50,740 次，占 HTML 请求 59.0%，与 Cloudflare 全局“约五分之三”的口径同向；但这是设定值，不能当作行业基准。</p>
+
+  <h3>9. 从这份样例能得出哪三条判断？</h3>
+  <p>【观点 / 测算示例】其一，训练类（GPTBot 与 ClaudeBot）合计 10,750 次，占 AI 类请求 78%，不带来引荐；其二，AI 引荐访问 38 次（来源为 chatgpt.com 14 次、perplexity.ai 22 次、claude.ai 2 次），对 13,760 次 AI 类抓取约为每 1 次引荐对应 362 次抓取；其三，未知 UA 2,580 次、200 占比仅 62%，多为扫描与失效参数页。</p>
+  <p>【观点】样例的启示不是“拦掉 AI 爬虫”，而是按用途分别处理：训练类限速，搜索类保持可达，未知流量交给 WAF 规则。</p>
+
+  <h2>四、五步法：放行、限速还是拦截？</h2>
+
+  <h3>10. 五步流程分别做什么？</h3>
+  <ol>
+    <li><strong>归类</strong>：按官方 UA 清单把日志标为训练、搜索、用户触发与未知，未知单列，不直接判恶意。</li>
+    <li><strong>验来源</strong>：用官方 IP 段与反向 DNS 核对高流量 UA，只把两者一致的记为已验证。</li>
+    <li><strong>算三率</strong>：抓取-引荐比、非 200 响应占比、训练类抓取占带宽比，按路径分组统计。</li>
+    <li><strong>定策略</strong>：搜索类放行；训练类按资产分级，公开手册可限速，报价与客户案例页可拒绝。</li>
+    <li><strong>写规则再复测</strong>：robots.txt 写明 UA，WAF 配合 IP 校验与限速；7 天后看日志，30 天后看引荐与询盘。</li>
+  </ol>
+
+  <h3>11. 各类爬虫建议怎么处理？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>爬虫</th><th>类型</th><th>建议</th><th>主要手段</th></tr></thead>
+      <tbody>
+        <tr><td>Googlebot、Baiduspider</td><td>搜索</td><td>放行</td><td>保持 robots.txt 允许</td></tr>
+        <tr><td>OAI-SearchBot、Claude-SearchBot、PerplexityBot</td><td>搜索</td><td>放行</td><td>Allow 加 IP 白名单</td></tr>
+        <tr><td>ChatGPT-User、Claude-User、Perplexity-User</td><td>用户触发</td><td>放行</td><td>WAF 放行 UA 与 IP</td></tr>
+        <tr><td>GPTBot、ClaudeBot</td><td>训练</td><td>限速或按目录拦截</td><td>Disallow 指定目录，ClaudeBot 可设 Crawl-delay</td></tr>
+        <tr><td>未知 UA</td><td>待核验</td><td>限速与挑战</td><td>WAF 速率限制、验证码</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Perplexity 文档建议 WAF 规则同时匹配 User-Agent 与其公布的 IP 段，并提醒 Bot Fight Mode 这类自动模式仍可能挑战其爬虫（2026-12-28 查阅）。</p>
+
+  <h3>12. 只改 robots.txt 够不够？</h3>
+  <p>【事实】Perplexity 文档写明 Perplexity-User 由用户触发，一般会忽略 robots.txt 规则；OpenAI 文档写明 ChatGPT-User 由用户发起，robots.txt 规则可能不适用（2026-12-28 查阅）。</p>
+  <p>【事实】Google 计划于 2027 年初支持共享的机器可读训练偏好信号（user-agent: __usage_ai-training），Anthropic 自 2026-10-30 起也开始识别机器可读的训练偏好信号（Google 爬虫总览、Anthropic 帮助，2026-12-28 查阅）。</p>
+  <p>【观点】robots.txt 管的是自动爬取；用户触发的实时打开、假冒 UA 的扫描，只能靠 WAF 与 IP 校验。</p>
+
+  <h2>五、口径局限与常见误区：哪些说法站不住？</h2>
+
+  <h3>13. 哪些流传说法与公开口径不符？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>流传说法</th><th>公开口径</th></tr></thead>
+      <tbody>
+        <tr><td>拦了 GPTBot 就不会被 AI 引用</td><td>Google-Extended 不影响搜索收录与 AI 概览，训练与引用是两套控制</td></tr>
+        <tr><td>robots.txt 一写就全拦</td><td>用户触发抓取器可能不遵守，如 Perplexity-User</td></tr>
+        <tr><td>AI 爬虫多说明官网被 AI 看重</td><td>训练抓取不带引荐，要看引荐与询盘</td></tr>
+        <tr><td>禁止 Google-Extended 会掉排名</td><td>Google 明确其不是排名信号</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】四条误区的共同点是把抓取量当成影响力；抓取是成本，引荐与询盘才是收益。</p>
+
+  <h3>14. UA 能伪造，怎么核验与留证？</h3>
+  <p>【事实】OpenAI、Anthropic、Perplexity 分别为各爬虫公布 IP 段 JSON（如 openai.com/gptbot.json、claude.com/crawling/bots.json），Google 公布 common-crawlers.json 并要求结合反向 DNS 核验（各家文档，2026-12-28 查阅）。</p>
+  <p>【事实】百度搜索资源平台《平台工具使用手册·robots》（最新更新章节 2020-08-14）说明 robots.txt 用于与 spider 约定抓取范围，支持 * 与 $ 通配，未单列 AI 训练爬虫的 UA（2026-12-28 查阅）。</p>
+  <p>【观点】核验要留证：把 UA、IP、反向 DNS、路径与时间写进周报，被问“AI 到底来没来”时才有可复核的记录。</p>
+
+  <h3>15. 本文的证据口径与局限是什么？</h3>
+  <p>【观点】本文按三区分治标注：【事实】可回溯到平台文档或公开报道；【观点】为作者判断；【UGC / 待核验】为第三方说法。局限是 Cloudflare 数据为全网口径、样例为模拟测算，平台规则与产品形态也会调整。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容治理与询盘数据分析；本文为公开平台文档与公开报道的梳理及方法建议，不构成对任何平台收录、排名、引用或询盘数量的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① OpenAI《Overview of OpenAI Crawlers》（platform.openai.com/docs/bots）② Anthropic 帮助中心《Does Anthropic crawl data from the web, and how can site owners block the crawler?》（2026-11-05 版）③ Perplexity《Perplexity Crawlers》文档 ④ Google《Overview of Google crawlers and fetchers》《List of Google's common crawlers and user agents》《Overview of the Google-Extended token》⑤ Google Search Console 帮助《Search generative AI control》（2026-08-31 全量推出）⑥ Google Search Central 博客《Supporting a shared AI training control for websites》（2026-10）⑦ Cloudflare 新闻稿《Cloudflare 发布 2026 年互联网热门趋势》（2026-12-16）与博客《A year in milliseconds: 2026 Radar Year in Review》⑧ Business Insider《The most 'ethical' AI company might also be the web's biggest freeloader》（2026-04，引用 Cloudflare 2026-04-01 至 04-07 数据）⑨ 百度搜索资源平台《平台工具使用手册·robots》（最新更新章节 2020-08-14）。以上均于 2026-12-28 查阅，平台文档与产品形态会调整，请以原文最新版本为准。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
