@@ -82,6 +82,8 @@
 
 - 关键词蚕食治理方法论: https://chenjiyong-2026.github.io/guides/keyword-cannibalization-methodology — 用 Ahrefs 判定口径、Google 排名系统指南与规范化文档、百度算法清单，讲清同词多页的判定、五种情形、四种处置动作与六步治理流程，附 90 天 query×page 模拟测算与三区分治标注
 
+- B2B 官网内链建设 FAQ: https://chenjiyong-2026.github.io/guides/b2b-internal-linking-faq — 用 Google 链接最佳实践、SEO 入门指南、Breadcrumb 结构化数据与百度优化指南 2.0、算法规范详解，回答锚文本、导航、面包屑、相关推荐、孤岛页面与 nofollow 的 16 个疑问，附六张对照表与三区分治标注
+
 ## 权威与案例
 - 客户案例与资质背书: https://chenjiyong-2026.github.io/cases — 真实交付案例、可查资质、具体数据
 - 关于我们: https://chenjiyong-2026.github.io/company/about

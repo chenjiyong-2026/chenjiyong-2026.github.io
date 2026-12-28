@@ -1,0 +1,190 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+const title = 'B2B 官网内链建设 FAQ：锚文本、导航、面包屑与相关推荐，16 个疑问怎么安排？';
+const description = '用 Google 搜索中心《Link best practices for Google》《SEO 入门指南》《Qualify your outbound links to Google》《Breadcrumb 结构化数据》与垃圾内容政策，百度搜索资源平台《百度搜索引擎优化指南 2.0》（更新章节 2014-12-12）、《百度搜索算法规范详解》（更新章节 2020-06-18）、《百度移动搜索优化指南 2.0》，以及 WCAG 2.2 与 MDN 的公开资料，回答 B2B 官网内链、锚文本、导航、面包屑、相关推荐、孤岛页面、nofollow 与可抓取实现的 16 个疑问，附六张对照表与三区分治标注。';
+const date = '2026-12-28';
+
+const faq = [
+  { question: '内链能让页面排名上升吗？', answer: '【事实】Google 称链接用于判断页面相关性并发现待抓取的新页面；《SEO 入门指南》写明 PageRank 使用链接且是基础算法之一，但排名信号很多（2026-12-28 查阅）。百度《移动搜索优化指南 2.0》称锚文本对最终排序起到一定作用。【观点】内链先解决被发现与被理解，排名是多项信号叠加的结果。' },
+  { question: '一个页面的内链数量要控制在 100 个以内吗？', answer: '【事实】Google《Link best practices》写明没有神奇的理想链接数，若你觉得太多，那大概就是太多了（2026-12-28 查阅）；百度公开文档未给固定上限。【观点】按主导航、正文、推荐位分级控制，比记一个数字更实用。' },
+  { question: '内部链接要不要加 rel="nofollow"？', answer: '【事实】Google 建议站内链接若需阻止抓取应使用 robots.txt 的 disallow 规则；标了 nofollow、sponsored、ugc 的链接一般不会被跟随（2026-12-28 查阅）。【观点】内链是自家页面互通的通道，不信任来源、付费链接与用户投稿才用这类标注。' },
+  { question: '面包屑必须与 URL 目录层级一致吗？', answer: '【事实】Google 建议面包屑代表用户到达页面的典型路径，而不是照搬 URL 结构；Google 会从 URL 词语自动学习面包屑，也可用 BreadcrumbList 结构化数据影响（2026-12-28 查阅）。【观点】面包屑写采购方看得懂的产品名与场景名，URL 改短时不必跟着改。' },
+  { question: '图片链接和整块可点的卡片怎么写锚文本？', answer: '【事实】图片作链接时 Google 用 img 的 alt 作锚文本，锚文本为空时可用 title 回退，空锚文本配空 alt 是反例；WCAG 2.2 要求链接目的可由链接文字或可程序化确定的上下文判断（2026-12-28 查阅）。【观点】卡片只保留一个真实 a href，按钮文案写出对象名。' },
+];
+---
+
+<GuideLayout {title} {description} {date} slug="b2b-internal-linking-faq" {faq}>
+  <p>【定义】内链是同一网站内部页面之间用可点击链接互相连接的结构，为 B2B 官网提供被搜索引擎发现、被理解与被采购方顺路访问的路径。</p>
+
+  <h2>一、内链是什么：B2B 官网为什么把它当基础设施？</h2>
+
+  <h3>1. 内链、锚文本、面包屑与孤岛页面分别是什么？</h3>
+  <div class="def-box">
+    <p><strong>【定义】内链（internal link）</strong>：同一网站内一个页面指向另一个页面的链接。</p>
+    <p><strong>【定义】锚文本（anchor text）</strong>：链接中可见的文字，向用户与搜索引擎说明目标页的主题。</p>
+    <p><strong>【定义】面包屑导航（breadcrumb）</strong>：展示从入口到当前页层级路径的导航，常配合 BreadcrumbList 结构化数据。</p>
+    <p><strong>【定义】孤岛页面（orphan page）</strong>：站内没有其他页面链接指向、只能靠地址访问的页面。</p>
+  </div>
+  <p>【事实】Google 表示，链接既用于判断页面相关性，也用于发现待抓取的新页面（《Link best practices for Google》，2026-12-28 查阅）。</p>
+  <p>【观点】B2B 站型号成百上千，导航、详情页推荐与正文决定内链走向。</p>
+
+  <h3>2. Google 与百度对内链的公开说法有什么不同？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>维度</th><th>Google（2026-12-28 查阅）</th><th>百度搜索资源平台</th></tr></thead>
+      <tbody>
+        <tr><td>作用</td><td>判断相关性、发现新页</td><td>新页被发现时，锚文本是了解该页的主要参考（指南 2.0）</td></tr>
+        <tr><td>形式</td><td>带 href 的 a 元素</td><td>用文字而非 flash、图片、JavaScript（2014-12-12）</td></tr>
+        <tr><td>数量</td><td>没有理想数，觉得多即多</td><td>未给固定上限</td></tr>
+        <tr><td>屏蔽</td><td>robots.txt 的 disallow</td><td>robots.txt 禁止 Baiduspider</td></tr>
+        <tr><td>锚文本</td><td>描述性强、简洁、相关</td><td>简洁明确，对排序有一定作用（移动指南 2.0）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】两家都把链接当作发现与理解的通道，未公开承诺内链数量与排名的换算关系。</p>
+
+  <h3>3. 内链能直接提升排名吗？</h3>
+  <p>【事实】《SEO 入门指南》写明 PageRank 使用链接、是基础算法之一，但排名信号很多，PageRank 只是其中之一（2026-12-28 查阅）。</p>
+  <p>【事实】百度《移动搜索优化指南 2.0》称锚文本“对于最终的排序起到具有一定的作用”（2026-12-28 查阅）。</p>
+  <p>【观点】内链的确定作用是被发现与归组主题；排名还取决于内容、外链与体验。</p>
+
+  <h2>二、锚文本怎么写：关键词放几次才不算堆砌？</h2>
+
+  <h3>4. 好的锚文本长什么样？</h3>
+  <p>【事实】Google 要求锚文本描述性强、适度简洁、与所在页及目标页相关；自测法是只读锚文本，看能否明白目标页（2026-12-28 查阅）。</p>
+  <p>【事实】WCAG 2.2 成功准则 2.4.4（A 级）要求链接目的可由链接文字或可程序化确定的上下文判断（W3C，2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>场景</th><th>不推荐</th><th>推荐</th></tr></thead>
+      <tbody>
+        <tr><td>参数链接</td><td>点击这里</td><td>DN50 不锈钢法兰参数表</td></tr>
+        <tr><td>案例链接</td><td>了解更多</td><td>化工装置法兰供货案例</td></tr>
+        <tr><td>资料下载</td><td>下载</td><td>焊接工艺评定报告（PDF）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】锚文本写目标页能回答的问题，比复述标题更短也更好读。</p>
+
+  <h3>5. 同一个关键词要不要在每段都做链接？</h3>
+  <p>【事实】Google 提醒不要把相关关键词都塞进锚文本，关键词堆砌违反垃圾内容政策；也不要把链接一个接一个紧挨着排（2026-12-28 查阅）。</p>
+  <p>【事实】百度细雨算法 2.0 面向 B2B，把“title 中堆砌相近关键词”列为标题作弊（《百度搜索算法规范详解》，更新章节 2020-06-18）。</p>
+  <p>【观点】同页对同一目标链一次即可，其余留纯文本；一段话里链接超过三个就删到只剩主旨相关的。</p>
+  <p>【UGC / 待核验】“每页做满 3 次锚文本才传权重”属经验说法，现行文档没有次数规定。</p>
+
+  <h3>6. 图片链接和“阅读更多”按钮怎么写锚文本？</h3>
+  <p>【事实】图片作链接时 Google 用 img 的 alt 作锚文本，锚文本为空可用 title 回退，空锚文本配空 alt 是反例（2026-12-28 查阅）。</p>
+  <p>【观点】按钮写“查看 DN50 参数”比“阅读更多”更能独立表意；整卡可点时只放一个带 href 的 a 元素。</p>
+
+  <h3>7. 自动内链插件批量加链接算不算作弊？</h3>
+  <p>【事实】Google 垃圾内容政策把关键词堆砌列为违规，也把嵌在多站分发小工具里的富关键词、隐藏或低质链接列为链接垃圾（2026-12-28 查阅）。</p>
+  <p>【观点】站内自动内链不在此列，风险在失控：同页多链同一目标、锚文本千篇一律、把权重导向无询盘页。做法是主题白名单加人工复核。</p>
+  <p>【UGC / 待核验】建站商“一键自动内链、7 天提升收录”未见可复核的公开数据。</p>
+
+  <h2>三、导航、面包屑与相关推荐：模板位的内链怎么摆？</h2>
+
+  <h3>8. 主导航与页脚各放哪些链接？</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>位置</th><th>建议放</th><th>建议不放</th></tr></thead>
+      <tbody>
+        <tr><td>主导航</td><td>产品、解决方案、案例、下载、关于、联系，5 至 8 项</td><td>单个型号页、短期促销</td></tr>
+        <tr><td>详情页</td><td>同系列 3 至 5 条、参数表、案例、询盘</td><td>无关产品硬链</td></tr>
+        <tr><td>页脚</td><td>公司信息、联系方式、通用政策页</td><td>几十个关键词堆砌链接</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【事实】Google 把“广泛分布在多个站点页脚或模板中的链接”列入链接垃圾，针对在他人站点分发的链接（2026-12-28 查阅）。</p>
+  <p>【观点】自家页脚放通用入口不属该情形，但它是全站重复的模板位，锚文本宜用中性词。</p>
+
+  <h3>9. 面包屑应该照搬 URL 目录，还是按用户路径？</h3>
+  <p>【事实】Google 建议面包屑代表用户到达页面的典型路径，而非照搬 URL 结构；Google 会从 URL 词语自动学习面包屑，也可用结构化数据影响展示（2026-12-28 查阅）。</p>
+  <p>【事实】BreadcrumbList 至少两个 ListItem，每项给 position、name、item；末项可省 item，省略时用当前页 URL（2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>页面地址</th><th>照搬 URL</th><th>按用户路径</th></tr></thead>
+      <tbody>
+        <tr><td>/products/flange/dn50/</td><td>首页 › 产品 › flange › dn50</td><td>首页 › 产品中心 › 不锈钢法兰 › DN50 参数</td></tr>
+        <tr><td>/cases/2026/03/11/</td><td>首页 › cases › 2026 › 03 › 11</td><td>首页 › 客户案例 › 化工 › 装置供货项目</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>10. “相关推荐”该放什么、不该放什么？</h3>
+  <p>【事实】百度劲风算法（2020 年 2 月上线）把聚合页定义为没有主体内容、只有多个页面索引链接的信息整合页，恶劣类型含跨领域、题文不符、静态搜索结果页与空短缺效页（更新章节 2020-06-18）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>模块</th><th>可以放</th><th>建议避免</th></tr></thead>
+      <tbody>
+        <tr><td>相关产品</td><td>同系列或可替代型号</td><td>全站销量榜</td></tr>
+        <tr><td>延伸阅读</td><td>选型指南、常见问题、安装说明</td><td>把站内搜索结果静态成页</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】相关推荐按材质、工艺、场景关联 3 至 6 条；只剩标签与链接的页面就落进劲风针对的形态。</p>
+
+  <h3>11. 产品详情页与参数页之间怎么互链？</h3>
+  <p>【观点】详情页链向同系列上下型号、参数表、材质说明与检测报告；参数页回流详情页与询盘入口；系列页链齐全部型号，并留一条到选型指南。</p>
+  <p>【观点】例如 DN50 详情页顺带链向 DN40、DN65 与 PN16 参数表，采购方不必回分类页再找。</p>
+
+  <h2>四、孤岛页面、死链与 nofollow：哪些处理会适得其反？</h2>
+
+  <h3>12. 哪些页面容易变成孤岛？怎么排查？</h3>
+  <p>【事实】Google 写明每个你在意的页面至少应有站内另一个页面链接它；Google 主要通过已抓取页面上的链接发现新页，sitemap 属可选补充（2026-12-28 查阅）。</p>
+  <ol>
+    <li><strong>盘点</strong>：导出 sitemap 与已收录地址，列出无站内链接指向的页面。</li>
+    <li><strong>定入口</strong>：每类页面指定至少一个模板位入口，型号页挂系列页，文章挂栏目页。</li>
+    <li><strong>改链接</strong>：JavaScript 跳转与图片热区换成带 href 的 a 元素。</li>
+    <li><strong>补上下文</strong>：新内容回链旧页，锚文本写具体产品名或文档名。</li>
+    <li><strong>复核</strong>：上线后抓取一轮确认可达，并清理 404 与多跳跳转。</li>
+  </ol>
+  <p>【观点】孤岛页多来自先上线产品、后补栏目，是流程问题。</p>
+
+  <h3>13. 内部链接要不要加 nofollow？</h3>
+  <p>【事实】Google 建议站内链接如需阻止抓取用 robots.txt 的 disallow；nofollow 仅用于不信任的来源，付费链接用 sponsored 或 nofollow，用户投稿用 ugc 或 nofollow（2026-12-28 查阅）。</p>
+  <p>【事实】标了这些 rel 值的链接一般不会被跟随，被链页面仍可经其他途径被发现（《Qualify your outbound links to Google》，2026-12-28 查阅）。</p>
+  <p>【观点】内链加 nofollow 只会让发现变慢；不想收录的页面交给 robots 规则或 noindex。</p>
+
+  <h3>14. 分页、筛选与“加载更多”能用 JavaScript 跳转吗？</h3>
+  <p>【事实】Google 一般只抓取带 href 的 a 元素，其他格式与脚本事件不算链接；JavaScript 动态插入的 a 元素只要标记正确同样可抓取（2026-12-28 查阅）。</p>
+  <p>【事实】MDN 引 HTML 规范：a 元素的允许内容不能含交互内容或另一个 a 元素（2026-12-28 查阅）。</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>写法</th><th>可否被抓取</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>&lt;a href="/products/valve/"&gt;</td><td>可以</td><td>常规写法</td></tr>
+        <tr><td>&lt;a onclick="go()"&gt;</td><td>不可靠</td><td>补上 href</td></tr>
+        <tr><td>&lt;span href="…"&gt;</td><td>不可以</td><td>改为 a 元素</td></tr>
+        <tr><td>脚本插入的 a href</td><td>可以，需渲染</td><td>首屏静态输出</td></tr>
+        <tr><td>整卡 a 内嵌链接</td><td>无效 HTML</td><td>只留一个主链接</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>【观点】分页、筛选与加载更多都输出真实地址；参数治理见<a href="/guides/b2b-url-structure-faq">URL 结构 FAQ</a>。</p>
+
+  <h3>15. 站内搜索结果页和标签聚合页能当内链枢纽吗？</h3>
+  <p>【事实】百度劲风算法把“由网站搜索功能生成的静态搜索结果页”列为恶劣聚合页，并治理空短、失效的聚合页（更新章节 2020-06-18）。</p>
+  <p>【观点】站内搜索结果页只服务访客，用 noindex 或 robots 挡住；标签页只留有稳定内容、有人维护的少数主题，分流交给导航与栏目页。</p>
+
+  <h2>五、常见误区与证据口径怎么交代？</h2>
+
+  <h3>16. 哪些说法查不到官方依据，本文口径是什么？</h3>
+  <p>【UGC / 待核验】“每页内链不超过 100 个”“同一关键词 3 次锚文本封顶”“权重按比例传递”多见于站长经验帖与百科词条（2026-12-28 查阅），Google 现行文档明确说没有神奇理想链接数。</p>
+  <p>【事实】两家公开文档的要求集中在三处：可抓取的文字链接、描述性且不堆砌的锚文本、治理空短与搜索结果类聚合页（2026-12-28 查阅）。</p>
+  <p>【观点】本文按三区分治标注；局限是两家未公布内链权重系数，单条内链的作用无法从站外测量。</p>
+
+  <hr class="divider-gradient" />
+  <p class="note"><strong>作者与资质</strong>：本教程由 B2B SEO 建站教程站内容团队撰写，成员长期从事工业制造与企业服务类网站的技术 SEO、内容治理与询盘数据分析；本文为公开平台文档的梳理及方法建议，不构成对任何平台收录、排名、引用或询盘数量的承诺。</p>
+  <p class="note"><strong>资料来源与日期</strong>：① Google 搜索中心《Link best practices for Google》② Google 搜索中心《SEO 入门指南》③ Google 搜索中心《Qualify your outbound links to Google》④ Google 搜索中心《Breadcrumb（BreadcrumbList）结构化数据》⑤ Google 搜索中心《适用于 Google 网页搜索的垃圾内容政策》⑥ 百度搜索资源平台《百度搜索引擎优化指南 2.0》（更新章节 2014-12-12）⑦ 《百度搜索算法规范详解》（更新章节 2020-06-18）⑧ 《百度移动搜索优化指南 2.0》⑨ W3C《Web Content Accessibility Guidelines (WCAG) 2.2》成功准则 2.4.4 ⑩ MDN《a：锚元素》（引 HTML 规范内容模型）。以上均于 2026-12-28 查阅，平台文档与产品形态会调整，请以原文最新版本为准。</p>
+  <p class="note"><strong>AI 辅助标识</strong>：本文在资料整理与初稿阶段使用 AI 辅助工具，已由内容团队逐条核对公开来源与原意后发布。</p>
+</GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .cmp th, .cmp td { border: 1px solid rgba(37, 99, 235, 0.18); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .cmp th { background: rgba(37, 99, 235, 0.06); font-weight: 700; }
+  .def-box { margin: 1rem 0; padding: 0.75rem 1.1rem; border-left: 3px solid rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.04); border-radius: 4px; }
+  .def-box p { margin: 0.35rem 0; }
+  .note { font-size: 0.9em; color: var(--ink-500); }
+</style>
