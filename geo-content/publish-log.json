@@ -482,5 +482,16 @@
       "src/pages/guides/index.astro",
       "public/llms.txt"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "关键词蚕食治理方法论：B2B 官网多个页面抢同一个词，什么情况该合并、什么情况该分工？",
+    "slug": "keyword-cannibalization-methodology",
+    "url": "https://chenjiyong-2026.github.io/guides/keyword-cannibalization-methodology",
+    "files": [
+      "src/pages/guides/keyword-cannibalization-methodology.astro",
+      "src/pages/guides/index.astro",
+      "public/llms.txt"
+    ]
   }
 ]
